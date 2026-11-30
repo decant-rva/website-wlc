@@ -2404,6 +2404,47 @@ picture>source{display:none}
 /* email sign-up */
 .subscribe{max-width:28rem;margin:1.5rem auto;padding:0 var(--gut)}
 .prose .subscribe{margin-left:0;padding:0}
+/* stage builder on /stages (src/lib/stage-view.js): a navy band that carries on from the page header,
+   a floor grid on the left and a paper card with the read-out on the right */
+.stgp .ph.stg-head{clip-path:none;padding-bottom:1.5rem}
+.stg{position:relative;margin-top:-1px;padding:1rem var(--gut) calc(var(--cut) + 4.5rem);background:var(--navy);color:var(--white);clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cut)),0 100%)}
+.stg-in{display:grid;gap:2.5rem;max-width:var(--max);margin:0 auto}
+@media(min-width:60rem){.stg-in{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:start}}
+.stg p{margin:0}
+.stg-floor{display:grid;gap:.75rem;min-width:0}
+.stg-how{max-width:38rem;margin-bottom:.75rem!important;color:var(--pale)}
+.stg-ends,.stg-aud,.stg-k{font:700 .875rem/1.2 "League Spartan",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.stg-ends{display:flex;justify-content:space-between;color:var(--pale)}
+.stg-aud{text-align:center;color:var(--amber)}
+.stg-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.375rem;padding:.75rem;background:#0B102B;border:2px solid var(--slate)}
+.stg-c{aspect-ratio:1;min-height:2.75rem;padding:0;background:none;border:2px dashed var(--slate);cursor:pointer}
+.stg-c:hover{border-color:var(--pale)}
+.stg-c[aria-pressed="true"]{background:#22252E;border:2px solid var(--amber);box-shadow:inset 0 0 0 4px #141518}
+.stg-menu{display:none;gap:.4rem;margin-top:.5rem}
+.stg-menu span,.stg-pre span{font:700 1.1875rem/1.2 Kalam,cursive;color:var(--amber)}
+.stg-menu select{width:100%;min-height:3.25rem;padding:.6rem .9rem;font:700 1.125rem/1.2 "League Spartan",sans-serif;color:var(--navy);background-color:var(--amber);border:2px solid var(--amber);border-radius:0;cursor:pointer}
+.stg-pre{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-top:.5rem}
+.stg-p{min-height:2.75rem;padding:.6rem 1rem .45rem;font:700 1rem/1.1 "League Spartan",sans-serif;color:var(--white);background:none;border:2px solid var(--blue);cursor:pointer}
+.stg-p:hover{background:var(--blue);color:var(--navy)}
+/* on a phone the presets are one drop-down instead of a stack of buttons */
+@media(max-width:43.75rem){.stg-menu{display:grid}.stg-pre{display:none}}
+.stg-card{display:grid;gap:1.25rem;padding:1.75rem;background:var(--paper);color:var(--navy);min-width:0}
+.stg-card .stg-k{color:var(--slate)}
+.stg-size{margin-top:-1rem!important;font:800 clamp(2.25rem,5vw,3.25rem)/1.05 "League Spartan",sans-serif}
+.stg-det{margin-top:-1rem!important;color:var(--slate)}
+.stg-fit{justify-self:start;padding:.6rem .9rem .35rem;font:700 1.3125rem/1.3 Kalam,cursive;background:var(--amber);transform:rotate(-1deg)}
+.stg-g{display:grid;gap:.5rem}
+.stg-os{display:flex;flex-wrap:wrap;gap:.5rem}
+.stg-o{min-width:4.5rem;min-height:2.75rem;padding:.6rem .9rem .45rem;font:700 1.0625rem/1.1 "League Spartan",sans-serif;color:var(--navy);background:none;border:2px solid var(--navy);cursor:pointer}
+.stg-o[aria-pressed="true"]{background:var(--navy);color:var(--white)}
+.stg-n{font-size:.9375rem;color:var(--slate)}
+.stg-fr{display:flex;align-items:flex-end;justify-content:center;height:4rem;border-bottom:3px solid var(--navy)}
+.stg-fv{display:block;box-sizing:border-box;width:calc(var(--w) * .55rem);max-width:100%;height:calc(var(--h) * .08rem);border:2px solid var(--navy);border-top-width:5px;border-bottom:0;background:#1B1C22}
+.stg-fv[data-skirt="white"]{background:#fff}
+.stg-fv[data-skirt="none"]{background:repeating-linear-gradient(90deg,#8E97AE 0 4px,transparent 4px 36px)}
+.stg-send{background:var(--navy);border-color:var(--navy);color:var(--white);text-align:center}
+.stg :focus-visible{box-shadow:none}
+@media(prefers-reduced-motion:no-preference){.stg-c,.stg-fv{transition:background .15s,width .2s,height .2s}}
 /* drape swatchbook on /drapery (src/lib/drape-view.js). Classes start dsw- so tools/prune-css.js keeps them. */
 .dsw{max-width:var(--max);margin:1.5rem auto 3rem;padding:0 var(--gut);display:flex;flex-direction:column;gap:2rem;color:var(--navy)}
 .dsw ul{list-style:none;margin:0;padding:0}
