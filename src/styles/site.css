@@ -2404,3 +2404,97 @@ picture>source{display:none}
 /* email sign-up */
 .subscribe{max-width:28rem;margin:1.5rem auto;padding:0 var(--gut)}
 .prose .subscribe{margin-left:0;padding:0}
+/* LED dance floor (/led-dance-floor): the four floors as drawn panels, then a floor that grows with the guest count.
+   Navy all the way down. --c and --r are the floor's panels across and deep; --mc and --mr the largest floor. */
+.dfp main{background:var(--navy)}
+.dfp .ph{clip-path:none;padding-bottom:1.5rem}
+.df{--gl:#5E93FB;overflow-x:clip;padding:1rem var(--gut) 4rem;color:var(--pale)}
+.df-defs{position:absolute}
+.df h2{color:var(--white);font:800 clamp(1.7rem,4vw,2.8rem)/1.1 "League Spartan",sans-serif;text-align:center}
+.df-opts,.df-sz{max-width:var(--max);margin:0 auto}
+.df-opts{padding-top:1.5rem}
+.df-ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem;margin-top:2rem}
+.df-o{position:relative;display:flex;flex-direction:column;align-items:center;gap:.35rem;padding:1.5rem 1rem 1.25rem;border:2px solid rgba(201,211,238,.22);text-align:center;cursor:pointer;transition:border-color .2s,background-color .2s}
+.df-o:hover{border-color:var(--pale)}
+.df-o:has(input:checked){border-color:var(--amber);background:#1D2757}
+.df-o:has(input:focus-visible){outline:3px solid var(--amber);outline-offset:3px}
+.df-o input{position:absolute;opacity:0;width:1px;height:1px}
+.df-o:has(input:checked)::after{content:"On the floor below";position:absolute;top:-.85rem;left:50%;padding:.2rem .7rem .05rem;background:var(--amber);color:var(--navy);font:700 .95rem/1.4 Kalam,cursive;white-space:nowrap;transform:translateX(-50%) rotate(-2deg)}
+.df-tile{display:block;width:min(70%,11rem);aspect-ratio:1;margin:.25rem 0 1.5rem;transform:perspective(34rem) rotateX(54deg) rotateZ(-32deg);box-shadow:.35rem .35rem 0 #04050c,0 0 2.5rem var(--tg,#5E93FB);transition:transform .35s}
+.df-o:hover .df-tile,.df-o:has(input:checked) .df-tile{transform:perspective(34rem) rotateX(46deg) rotateZ(-32deg) translateZ(.6rem)}
+.df-tile svg{display:block;width:100%;height:100%}
+.df-k-infinity{--tg:rgba(94,147,251,.75)}
+.df-k-glow{--tg:rgba(238,243,255,.8)}
+.df-k-video{--tg:rgba(214,36,159,.7)}
+.df-k-neon{--tg:rgba(255,63,180,.7)}
+.df-k-video,.df-vid{background:radial-gradient(circle at 28% 34%,#fff36b 0 6%,transparent 26%),radial-gradient(circle at 74% 70%,#19c5ff 0 5%,transparent 30%),conic-gradient(from 40deg at 56% 46%,#ff2e7e,#ffb627,#2bd67b,#19c5ff,#5e3bff,#c12bff,#ff2e7e)}
+.df-n{color:var(--white);font:800 1.5rem/1.1 "League Spartan",sans-serif;letter-spacing:.02em;text-transform:uppercase}
+.df-s{font-size:.9375rem;line-height:1.45;max-width:16rem}
+.df-sz{padding-top:4.5rem;text-align:center}
+.df-gc{margin:1rem 0 0;color:var(--amber);font:800 clamp(2.6rem,8vw,4.5rem)/1 "League Spartan",sans-serif}
+.df-ctl{max-width:44rem;margin:1.25rem auto 0}
+.df-lb,.df-sz input[type=range]{display:none}
+.df-js .df-lb{display:block;font-size:.9375rem}
+.df-js input[type=range]{display:block;width:100%;height:3rem;margin:0;background:none;accent-color:var(--amber);-webkit-appearance:none;appearance:none;cursor:pointer}
+.df-sz input[type=range]::-webkit-slider-runnable-track{height:.5rem;border-radius:.25rem;background:#33407a}
+.df-sz input[type=range]::-moz-range-track{height:.5rem;border-radius:.25rem;background:#33407a}
+.df-sz input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:2.25rem;height:2.25rem;margin-top:-.875rem;border:.3rem solid var(--navy);border-radius:50%;background:var(--amber);box-shadow:0 0 0 2px var(--amber),0 0 1.5rem rgba(255,182,39,.6)}
+.df-sz input[type=range]::-moz-range-thumb{width:1.65rem;height:1.65rem;border:.3rem solid var(--navy);border-radius:50%;background:var(--amber);box-shadow:0 0 0 2px var(--amber),0 0 1.5rem rgba(255,182,39,.6)}
+.df-sz input[type=range]:focus-visible{outline:3px solid var(--amber);outline-offset:3px;box-shadow:none}
+.df-bands{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5rem;list-style:none;margin:.75rem 0 0;padding:0}
+.df-bands li{display:flex;flex-direction:column;gap:.3rem}
+.df-bands button{min-height:2.75rem;padding:.35rem .25rem .2rem;border:2px solid rgba(201,211,238,.35);background:none;color:var(--white);font:700 1rem/1 "League Spartan",sans-serif;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}
+.df-bands button:hover{border-color:var(--pale)}
+.df-bands button[aria-pressed=true]{border-color:var(--amber);background:var(--amber);color:var(--navy)}
+.df-bs{font-size:.8125rem;line-height:1.3}
+.df-stage{--z:calc((.5 + .5 * (var(--c) - 4) / (var(--mc) - 4)) * var(--mc) / var(--c));position:relative;max-width:58rem;margin:1.5rem auto 0;aspect-ratio:13/6.2;perspective:64rem;perspective-origin:50% 0}
+.df-plane{position:absolute;left:11%;bottom:13%;width:78%;aspect-ratio:13/12;display:grid;place-items:center;transform:rotateX(60deg);transform-origin:50% 100%}
+.df-zoom{display:grid;place-items:center;width:100%;height:100%;scale:var(--z);transition:scale .5s cubic-bezier(.2,.8,.2,1)}
+.df-fw{position:relative;width:calc(var(--c) / var(--mc) * 100%);height:calc(var(--r) / var(--mr) * 100%);box-shadow:0 .45rem 0 #04050c,0 0 5rem var(--gl),0 0 1.25rem var(--gl);transition:width .5s cubic-bezier(.2,.8,.2,1),height .5s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.df-fl{position:absolute;inset:0;overflow:hidden;background:#04050c}
+.df-sv{position:absolute;left:0;top:0;width:calc(var(--mc) / var(--c) * 100%);height:calc(var(--mr) / var(--r) * 100%);transition:width .5s cubic-bezier(.2,.8,.2,1),height .5s cubic-bezier(.2,.8,.2,1)}
+.df-vid{position:absolute;inset:0;display:none}
+.df-sv rect{display:none}
+.df:has(#df-s-infinity:checked) .df-r-infinity,.df:has(#df-s-glow:checked) .df-r-glow,.df:has(#df-s-video:checked) .df-r-video,.df:has(#df-s-neon:checked) .df-r-neon{display:inline}
+.df:has(#df-s-video:checked) .df-vid{display:block}
+.df:has(#df-s-glow:checked){--gl:rgba(238,243,255,.75)}
+.df:has(#df-s-video:checked){--gl:rgba(214,36,159,.7)}
+.df:has(#df-s-neon:checked){--gl:rgba(255,63,180,.65)}
+.df-w,.df-d{position:absolute;color:var(--white);font:700 calc(1.5rem / var(--z))/1 "League Spartan",sans-serif;white-space:nowrap}
+.df-w{top:calc(100% + 1.1rem / var(--z));left:50%;transform:translateX(-50%)}
+.df-d{left:calc(100% + .9rem / var(--z));top:50%;transform:translateY(-50%)}
+.df-out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;max-width:44rem;margin:1.5rem auto 0}
+.df-out div{display:flex;flex-direction:column-reverse;gap:.3rem;padding:1rem .5rem .8rem;background:#1D2757}
+.df-out dt{font-size:.8125rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+.df-out dd{margin:0;color:var(--white);font:800 clamp(1.5rem,4.5vw,2.4rem)/1 "League Spartan",sans-serif}
+.df-how{max-width:38rem;margin:1.5rem auto 0;font-size:1rem}
+.df-act{justify-content:center}
+.dfp .sv-film{margin-top:0}
+.dfp .bq-ch,.dfp .bq-ch:nth-child(n){background:var(--navy);color:var(--pale)}
+.dfp .bq-ch:nth-child(even){background:#1D2757}
+.dfp .bq-ch h2,.dfp .bq-ch h3,.dfp .bq-ch li b,.dfp .bq-ch figcaption{color:var(--white)}
+.dfp .bq-ch a{color:var(--amber)}
+.dfp .sv-act,.dfp .rel{color:var(--white)}
+.dfp .rel h2{color:var(--white)}
+@media(prefers-reduced-motion:no-preference){
+ .df:has(#df-s-infinity:checked) .df-fl,.df-o:has(input:checked) .df-k-infinity svg{animation:df-hue 18s linear infinite}
+ .df:has(#df-s-video:checked) .df-fl{animation:df-hue 24s linear infinite}
+}
+@keyframes df-hue{to{filter:hue-rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.df-zoom,.df-fw,.df-sv,.df-tile{transition:none}}
+@media(max-width:61.99rem){
+ .df-ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem .75rem}
+ .df-o{padding:1.25rem .6rem 1rem}
+ .df-n{font-size:1.25rem}
+ .df-s{font-size:.875rem}
+ .df-stage{aspect-ratio:13/8.2}
+ .df-plane{left:11%;width:72%}
+ .df-tile{width:min(64%,9rem);margin-bottom:1rem}
+ .df-out dd{font-size:1.2rem;white-space:nowrap}
+ .df-w,.df-d{font-size:calc(1.9rem / var(--z))}
+ .df-bands{gap:.3rem}
+ .df-bands button{font-size:.875rem;padding-left:0;padding-right:0}
+ .df-bs{font-size:.75rem}
+ .df-out{gap:.5rem}
+ .df-out dt{font-size:.6875rem;letter-spacing:.08em}
+}
