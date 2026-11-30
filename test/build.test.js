@@ -46,3 +46,26 @@ test('share and structured-data images are our own photo files', () => {
   }
   assert.ok(og > 200, `only ${og} pages have a share image`);
 });
+
+test('the LED Lighting catalog hangs every light in its list on the truss', () => {
+  const html = pages.find(([f]) => f === 'led-lighting-catalog.html')?.[1];
+  assert.ok(html, 'led-lighting-catalog.html was not built');
+  const list = fs.readFileSync(path.resolve(import.meta.dirname, '..', 'content/pages/led-lighting-catalog.md'), 'utf8').split(/\r?\n/).filter((l) => l.startsWith('- '));
+  const linked = list.map((l) => l.match(/\]\((\/product-page\/[^)]+)\)$/)?.[1]).filter(Boolean);
+  assert.ok(list.length >= 3 && linked.length >= 3);
+  assert.equal((html.match(/class="ltr-lamp"/g) || []).length, list.length);
+  // every light with a product page links to it, exactly once, and only those
+  const hrefs = [...html.matchAll(/<div class="ltr-pg ltr-b">.*?<\/div>/g)].flatMap((m) => [...m[0].matchAll(/href="([^"]+)"/g)].map((x) => x[1]));
+  assert.deepEqual(hrefs, linked);
+  // every light has a photo, and each photo the page names in /img/led is in the build
+  assert.equal((html.match(/<button class="ltr-lamp"[^>]*>(?:<span[^>]*><\/span>)+<(?:picture|img)/g) || []).length, list.length);
+  for (const m of html.matchAll(/src="\/(img\/led\/[^"]+)"/g)) assert.ok(fs.existsSync(path.join(DIST, m[1])), m[1]);
+  // each light is a button with a name, and starts unpressed
+  assert.equal((html.match(/<button class="ltr-lamp" type="button" aria-pressed="false" aria-label="[^"]+"/g) || []).length, list.length);
+});
+
+test('the pruned stylesheet keeps the rules the LED catalog script switches on', () => {
+  const dir = path.join(DIST, '_astro');
+  const css = fs.readdirSync(dir).filter((f) => f.endsWith('.css')).map((f) => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n');
+  for (const needle of ['@property --ltr-lv', '.ltr-on', '.ltr-js .ltr-b']) assert.ok(css.includes(needle), needle);
+});

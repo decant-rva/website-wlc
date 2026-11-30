@@ -11,11 +11,10 @@ og: {"og:title": "LED Lighting Catalog | Wedding Lighting Co", "og:description":
 
 - [Chauvet Rogue R2x](/product-page/chauvet-rogue-r2x)
 - [Astera AX3](/product-page/astera-ax3)
+- Astera AX5
 - [EZPin Zoom](/product-page/ezpin-zoom)
-- [LED Dance Floor](/product-page/led-dance-floor)
 - [RGB LED Flowers](/product-page/rgb-led-flowers)
 - [LED Globe Light](/product-page/led-globe-light)
-- [Fairy Light Curtain](/product-page/fairy-light-curtain)
 - [Flex Wireless Pin Wash](/product-page/flex-wireless-pin-wash)
 - [LED Spotlight](/product-page/led-spotlight)
 - [Chauvet ColorBAND RGB LED Batton](/product-page/chauvet-colorband-rgb-led-batton)
@@ -25,5 +24,9 @@ og: {"og:title": "LED Lighting Catalog | Wedding Lighting Co", "og:description":
 - [Chauvet ColorDASH 12 IP](/product-page/chauvet-colordash-12-ip)
 - [ADJ Jolt](/product-page/adj-jolt)
 - [Chauvet Intimidator 375z](/product-page/chauvet-intimidator-375z)
+- Intimidator 375z Spot
 - [Astera Titan Tube](/product-page/astera-titan-tube)
 - [RGB Wireless LED Lighting Pucks](/product-page/rgb-wireless-led-lighting-pucks)
+- Retro Cob Light
+- Kinetic Light
+- Black Neon Flex Lights

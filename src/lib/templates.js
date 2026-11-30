@@ -10,6 +10,7 @@ import { photos, capDensity } from './photos.js';
 import { blocks, cleanAlt, crumbs, cta, esc, fmtDate, friends, inline, pageHead, pic, prose } from './html.js';
 import { BOOKING_SCALE, SUBSCRIBE_FORM, serviceGroup } from '../../server/lib/quote-form-data.js';
 import { drapeSwatchbook, quotePrefill } from './drape-swatchbook.js';
+import { ledTruss, slug } from './led-truss.js';
 
 const sentences = (s) => s.split(/(?<=[.?!])\s+/);
 
@@ -483,6 +484,30 @@ async function productList(entry, trail, h) {
   return { html: `${pageHead(h.text, trail, { lede, tag: h.tag })}<ul class="prods">${cards.map(productCard).join('')}</ul>` };
 }
 
+// ---- LED Lighting catalog: the page's Markdown list, as lights on a truss (src/lib/led-truss.js).
+// A list item that links to a product page is that product. A plain item is a light with no product page yet:
+// it gets a tile with no link, and its photo is public/img/led/<name as a slug>.webp if that file is there.
+async function ledCatalog(entry, trail, h) {
+  const entries = await allEntries();
+  const rows = blocks(entry.body).filter((b) => b[0] === 'ul').flatMap((b) => b[1]).map((x) => x.trim()).filter(Boolean);
+  const sizes = '(min-width: 62rem) 10rem, (min-width: 40rem) 22vw, 33vw';
+  const lights = rows.map((x, k) => {
+    const m = x.match(/^\[(.+)\]\(([^)]+)\)$/);
+    if (!m) {
+      const key = slug(x);
+      const file = `img/led/${key}.webp`;
+      const has = fs.existsSync(path.resolve(process.cwd(), 'public', file));
+      return { name: x, key, photo: has ? `<img src="/${file}" alt="" width="520" height="520" loading="lazy" decoding="async">` : '' };
+    }
+    const e = entries.get(decodeURI(m[2])) || entries.get(m[2]);
+    if (!e) return null;
+    const id = firstPhoto(e) || cardPhoto(e);
+    return { name: e.data.h1[0] || m[1], key: e.data.path.split('/').pop(), href: e.data.path, photo: id ? pic(id, { alt: '', sizes, eager: k < 2 }) : '' };
+  }).filter(Boolean);
+  if (lights.length < 3) return null;
+  return { html: `${pageHead(h.text, trail, { tag: h.tag, lede: entry.data.description })}${ledTruss(lights)}`, bodyClass: 'ltrp' };
+}
+
 // ---- get a quote: what to know on the left, the form on the right, then reviews, services, featured and FAQ
 // One line from each review on /reviews.
 const QUOTE_REVIEWS = [
@@ -612,6 +637,7 @@ const BY_PATH = {
   '/get-a-quote': quote,
   '/catalog': catalog,
   '/chandelier-pendant-catalog': chandeliers,
+  '/led-lighting-catalog': ledCatalog,
   '/about-wedding-lighting-co': about,
   '/faq': faq,
   '/wedding-decor-package-cost': packages,
