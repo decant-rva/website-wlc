@@ -2426,7 +2426,7 @@ picture>source{display:none}
 .df-k-infinity{--tg:rgba(94,147,251,.75)}
 .df-k-glow{--tg:rgba(238,243,255,.8)}
 .df-k-video{--tg:rgba(214,36,159,.7)}
-.df-k-neon{--tg:rgba(255,63,180,.7)}
+.df-k-sparkle{--tg:rgba(255,196,92,.7)}
 .df-k-video,.df-vid{background:radial-gradient(circle at 28% 34%,#fff36b 0 6%,transparent 26%),radial-gradient(circle at 74% 70%,#19c5ff 0 5%,transparent 30%),conic-gradient(from 40deg at 56% 46%,#ff2e7e,#ffb627,#2bd67b,#19c5ff,#5e3bff,#c12bff,#ff2e7e)}
 .df-n{color:var(--white);font:800 1.5rem/1.1 "League Spartan",sans-serif;letter-spacing:.02em;text-transform:uppercase}
 .df-s{font-size:.9375rem;line-height:1.45;max-width:16rem}
@@ -2455,11 +2455,11 @@ picture>source{display:none}
 .df-sv{position:absolute;left:0;top:0;width:calc(var(--mc) / var(--c) * 100%);height:calc(var(--mr) / var(--r) * 100%);transition:width .5s cubic-bezier(.2,.8,.2,1),height .5s cubic-bezier(.2,.8,.2,1)}
 .df-vid{position:absolute;inset:0;display:none}
 .df-sv rect{display:none}
-.df:has(#df-s-infinity:checked) .df-r-infinity,.df:has(#df-s-glow:checked) .df-r-glow,.df:has(#df-s-video:checked) .df-r-video,.df:has(#df-s-neon:checked) .df-r-neon{display:inline}
+.df:has(#df-s-infinity:checked) .df-r-infinity,.df:has(#df-s-glow:checked) .df-r-glow,.df:has(#df-s-video:checked) .df-r-video,.df:has(#df-s-sparkle:checked) .df-r-sparkle{display:inline}
 .df:has(#df-s-video:checked) .df-vid{display:block}
 .df:has(#df-s-glow:checked){--gl:rgba(238,243,255,.75)}
 .df:has(#df-s-video:checked){--gl:rgba(214,36,159,.7)}
-.df:has(#df-s-neon:checked){--gl:rgba(255,63,180,.65)}
+.df:has(#df-s-sparkle:checked){--gl:rgba(255,196,92,.7)}
 .df-w,.df-d{position:absolute;color:var(--white);font:700 calc(1.5rem / var(--z))/1 "League Spartan",sans-serif;white-space:nowrap}
 .df-w{top:calc(100% + 1.1rem / var(--z));left:50%;transform:translateX(-50%)}
 .df-d{left:calc(100% + .9rem / var(--z));top:50%;transform:translateY(-50%)}
@@ -2479,8 +2479,11 @@ picture>source{display:none}
 @media(prefers-reduced-motion:no-preference){
  .df:has(#df-s-infinity:checked) .df-fl,.df-o:has(input:checked) .df-k-infinity svg{animation:df-hue 18s linear infinite}
  .df:has(#df-s-video:checked) .df-fl{animation:df-hue 24s linear infinite}
+ .df-tw1{animation:df-tw 2.6s ease-in-out infinite}
+ .df-tw2{animation:df-tw 2.6s ease-in-out -1.3s infinite}
 }
 @keyframes df-hue{to{filter:hue-rotate(360deg)}}
+@keyframes df-tw{50%{opacity:.25}}
 @media(prefers-reduced-motion:reduce){.df-zoom,.df-fw,.df-sv,.df-tile{transition:none}}
 @media(max-width:61.99rem){
  .df-ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem .75rem}

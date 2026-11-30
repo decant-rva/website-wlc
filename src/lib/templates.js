@@ -387,22 +387,36 @@ const DF_KINDS = [
   ['infinity', 'Infinity', 'Mirrored panels. The lights look like they run down forever.'],
   ['glow', 'Glow', 'Frosted panels, lit edge to edge.'],
   ['video', 'Video', 'A screen you dance on.'],
-  ['neon', 'Neon', 'Bright lines on a dark floor.'],
+  ['sparkle', 'Sparkle', 'Warm white twinkle under your feet.'],
 ];
 // The largest floor the slider reaches; the drawing is laid out against it.
 const DF_MAX = floorFor(BANDS[BANDS.length - 1].max);
 const dfBox = (inset) => `x="${inset}" y="${inset}" width="${100 - 2 * inset}" height="${100 - 2 * inset}" fill="none"`;
 // A square of round dots: a dashed outline whose dashes have no length and round ends. Nine dots a side.
 const dfRing = (inset, w, op) => `<rect ${dfBox(inset)} stroke="#8fb6ff" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="0 ${((100 - 2 * inset) / 9).toFixed(3)}" opacity="${op}"/>`;
-// A neon tube: two soft wide strokes for the glow, the tube, and a white core.
-const dfTube = (inset, rx, col) => [[9, 0.16, col], [5.5, 0.3, col], [2.6, 1, col], [0.8, 0.85, '#fff']].map(([w, o, c]) => `<rect ${dfBox(inset)} rx="${rx}" stroke="${c}" stroke-width="${w}" opacity="${o}"/>`).join('');
+// The sparkle panel: warm white points scattered over a mirror, each with a short reflection trailing below it.
+// The scatter is the same on every build (a fixed seed). The points are in two groups that twinkle in turn.
+const dfSparkle = () => {
+  let s = 20261130;
+  const rnd = () => (s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296;
+  const groups = ['', ''];
+  for (let n = 0; n < 54; n++) {
+    const x = (6 + rnd() * 88).toFixed(1);
+    const y = 5 + rnd() * 80;
+    const r = 0.8 + rnd() * 1.5;
+    const tail = 3 + rnd() * 9;
+    const col = rnd() < 0.35 ? '#fff6dc' : '#ffd27a';
+    groups[n % 2] += `<path d="M${x} ${y.toFixed(1)}v${tail.toFixed(1)}" stroke="${col}" stroke-width="${(r * 0.9).toFixed(2)}" stroke-linecap="round" opacity=".3"/><circle cx="${x}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" fill="${col}"/>`;
+  }
+  return groups.map((g, k) => `<g class="df-tw${k + 1}">${g}</g>`).join('');
+};
 const dfPattern = (k, inner) => `<pattern id="df-p-${k}" width="1" height="1" patternUnits="userSpaceOnUse" viewBox="0 0 100 100">${inner}</pattern>`;
 const DF_RINGS = [[8, 5.6, 1], [18, 4.5, 0.92], [26, 3.6, 0.78], [32.5, 2.8, 0.62], [37.5, 2.1, 0.45], [41, 1.5, 0.3]];
-const DF_DEFS = `<svg class="df-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><radialGradient id="df-g-glow"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#eef3ff"/><stop offset="1" stop-color="#c9d8fb"/></radialGradient>${[
+const DF_DEFS = `<svg class="df-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><radialGradient id="df-g-glow"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#eef3ff"/><stop offset="1" stop-color="#c9d8fb"/></radialGradient><radialGradient id="df-g-sparkle"><stop offset="0" stop-color="#4a3410"/><stop offset="1" stop-color="#1c1305"/></radialGradient>${[
   dfPattern('infinity', `<rect width="100" height="100" fill="#04050c"/>${DF_RINGS.map((r) => dfRing(...r)).join('')}<rect ${dfBox(1)} stroke="#000" stroke-width="2.5"/>`),
   dfPattern('glow', `<rect width="100" height="100" fill="url(#df-g-glow)"/><rect ${dfBox(0.6)} stroke="#8d9bc4" stroke-width="1.2"/>`),
   dfPattern('video', `<rect ${dfBox(0.4)} stroke="#000" stroke-opacity=".4" stroke-width=".8"/>`),
-  dfPattern('neon', `<rect width="100" height="100" fill="#07081a"/>${dfTube(13, 9, '#ff3fb4')}${dfTube(31, 6, '#35e0ff')}<rect ${dfBox(1)} stroke="#000" stroke-width="2"/>`),
+  dfPattern('sparkle', `<rect width="100" height="100" fill="url(#df-g-sparkle)"/>${dfSparkle()}<rect ${dfBox(1.2)} stroke="#0d0903" stroke-width="2.4"/>`),
 ].join('')}</defs></svg>`;
 // Sizes the floor from the slider. F is floorFor, the same function the build uses, inlined. Without
 // scripting the slider is hidden and the five party sizes are listed with their floors.
