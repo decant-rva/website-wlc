@@ -2404,3 +2404,45 @@ picture>source{display:none}
 /* email sign-up */
 .subscribe{max-width:28rem;margin:1.5rem auto;padding:0 var(--gut)}
 .prose .subscribe{margin-left:0;padding:0}
+/* ---- hanging decor (hg): each product hangs on a cord from a batten and is lowered in as its row scrolls into view.
+   Two to a row on a phone, three from 48rem. The photos are cut to each product's shape, so they sit on navy. */
+.ph.hg-head{clip-path:none;padding-bottom:2rem}
+.hg{position:relative;padding:1.5rem var(--gut) calc(var(--cut) + 3rem);background:radial-gradient(60rem 26rem at 50% 0,rgba(94,147,251,.2),transparent 70%),var(--navy);color:var(--white);clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cut)),0 100%);overflow:hidden}
+.hg-l{--n:2;list-style:none;display:flex;flex-wrap:wrap;justify-content:center;max-width:var(--max);margin:0 auto;padding:0}
+.hg-l>li{--l:2.5rem;--w:76%;position:relative;flex:0 0 calc(100% / var(--n));min-width:0;padding:0 .6rem 3rem;text-align:center;clip-path:inset(0 -3rem -3rem -3rem)}
+.hg-l>li:nth-child(5n+2){--l:5.5rem}.hg-l>li:nth-child(5n+3){--l:3.5rem}.hg-l>li:nth-child(5n+4){--l:6.5rem}.hg-l>li:nth-child(5n){--l:4.25rem}
+/* the batten: one pipe per row, drawn a cell at a time */
+.hg-l>li::before{content:"";position:absolute;z-index:2;left:0;right:0;top:0;height:.5rem;background:linear-gradient(#EEF2FB,var(--pale) 40%,var(--slate))}
+.hg-l>li::after{content:"";position:absolute;z-index:3;left:50%;top:-.1rem;width:.9rem;height:.7rem;margin-left:-.45rem;border-radius:.15rem;background:var(--amber)}
+.hg-a{display:block;text-decoration:none;transform-origin:50% 0}
+.hg-sw{display:flex;flex-direction:column;align-items:center;transform-origin:50% 0}
+.hg-cord{display:block;width:2px;height:calc(var(--l) + .5rem);background:var(--pale)}
+.hg-gl{display:block;width:var(--w);filter:drop-shadow(0 0 1.4rem rgba(94,147,251,.45))}
+.hg-ph{position:relative;display:block;overflow:hidden;aspect-ratio:1;background:var(--white)}
+.hg-ph img{position:absolute;left:var(--x,0);top:var(--y,0);width:var(--iw,100%);max-width:none;height:auto}
+.hg-card .hg-ph{border-radius:.5rem}.hg-card .hg-ph img{inset:0;width:100%;height:100%;object-fit:cover}
+/* photo cut-outs: the box is the product's bounding box in its photo, the image is slid and scaled to match */
+.hg-ball{--w:90%}.hg-ball .hg-ph{--iw:160%;--x:-16.7%;--y:-20%;clip-path:circle(48.5%)}
+.hg-disco{--w:66%}.hg-disco .hg-ph{--iw:100.4%;--x:-.2%;--y:-4.2%;clip-path:circle(49.4%)}
+.hg-globe{--w:74%}.hg-globe .hg-ph{aspect-ratio:807/738;--iw:123.9%;--x:-11.9%;--y:-17.6%;clip-path:ellipse(49.6% 49.6%)}
+.hg-barrel{--w:36%}.hg-barrel .hg-ph{aspect-ratio:569/920;--iw:175.7%;--x:-39.7%;--y:-5.3%;clip-path:inset(0 round 44%/17%)}
+.hg-star{--w:86%}.hg-star .hg-ph{aspect-ratio:438/465;--iw:165.5%;--x:-29.7%;--y:-5.8%;clip-path:polygon(17.5% 8.5%,47.9% 32.5%,47.9% 0,50.9% 0,50.9% 32.9%,80.3% 8.5%,67.4% 45.8%,100% 63.4%,59.8% 62.6%,51.8% 100%,41.1% 64.1%,0 68%,30.1% 45.8%)}
+/* paper lanterns are lit from inside */
+.hg-globe .hg-gl,.hg-barrel .hg-gl,.hg-star .hg-gl{filter:drop-shadow(0 0 1.6rem rgba(255,182,39,.55))}
+.hg-globe .hg-ph::after,.hg-barrel .hg-ph::after,.hg-star .hg-ph::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 55%,rgba(255,182,39,.34),rgba(255,182,39,.1) 75%);mix-blend-mode:multiply}
+/* the name, on a strip of tape tied under the piece */
+.hg-tag{position:relative;isolation:isolate;display:inline-block;margin-top:1rem;padding:.55rem 1.1rem .35rem;color:var(--navy);font:700 clamp(1rem,2.2vw,1.35rem)/1.2 Kalam,"League Spartan",cursive;transform:rotate(-1.5deg)}
+.hg-l>li:nth-child(even) .hg-tag{transform:rotate(1.2deg)}
+.hg-tag::before{content:"";position:absolute;z-index:-1;inset:0;background:repeating-linear-gradient(90deg,rgba(20,28,64,.06) 0 1px,transparent 1px 5px),var(--amber);clip-path:polygon(0 12%,.32rem 0,.14rem 24%,.4rem 37%,.06rem 50%,.34rem 64%,.1rem 78%,.36rem 90%,0 100%,100% 100%,calc(100% - .3rem) 88%,calc(100% - .08rem) 74%,calc(100% - .38rem) 60%,calc(100% - .1rem) 46%,calc(100% - .34rem) 30%,calc(100% - .06rem) 16%,calc(100% - .3rem) 0)}
+.hg-s{max-width:19rem;margin:.9rem auto 0;font-size:.9375rem;line-height:1.5;color:var(--pale)}
+.hg-act{justify-content:center;margin-top:.5rem}
+.hg-a:focus-visible{outline-offset:.5rem;box-shadow:none}
+@media(min-width:48rem){.hg-l{--n:3}.hg-l>li{padding:0 1.25rem 4rem}.hg-l>li:nth-child(5n+2){--l:8rem}.hg-l>li:nth-child(5n+3){--l:4.5rem}.hg-l>li:nth-child(5n+4){--l:9rem}.hg-l>li:nth-child(5n){--l:6rem}.hg-s{font-size:1rem}}
+@media(hover:hover){.hg-a:hover .hg-sw{animation:hg-sway 1.8s ease-in-out}}
+.hg-js .hg-l>li:not(.in) .hg-a{transform:translateY(-102%)}
+.hg-js .hg-l>li:not(.in) .hg-s{opacity:0}
+.hg-js .hg-l>li.in .hg-a{animation:hg-drop 1.5s cubic-bezier(.22,.8,.3,1) var(--dl,0ms) both}
+.hg-js .hg-l>li.in .hg-s{animation:hg-fade .6s ease-out calc(var(--dl,0ms) + .5s) both}
+@keyframes hg-drop{0%{transform:translateY(-102%)}38%{transform:translateY(1.2%) rotate(2.4deg)}54%{transform:translateY(0) rotate(-1.7deg)}70%{transform:rotate(1deg)}85%{transform:rotate(-.45deg)}100%{transform:none}}
+@keyframes hg-sway{0%,100%{transform:none}20%{transform:rotate(2.2deg)}45%{transform:rotate(-1.6deg)}68%{transform:rotate(.9deg)}86%{transform:rotate(-.4deg)}}
+@keyframes hg-fade{from{opacity:0}to{opacity:1}}

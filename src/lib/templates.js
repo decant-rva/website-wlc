@@ -470,6 +470,37 @@ async function chandeliers(entry, trail, h) {
   return { html, bodyClass: 'kcat kcat3 chx', closing: false };
 }
 
+// ---- hanging decor: every product hangs on a cord from a batten and is lowered in as its row scrolls into view
+// How each product's photo is cut to its shape (the rules are .hg-<shape> in site.css). A product
+// that is not listed here hangs as a plain framed photo, so adding one to the page needs no code.
+const HANG_SHAPE = {
+  '/product-page/big-shiney-ball': 'ball',
+  '/product-page/star-lantern': 'star',
+  '/product-page/globe-paper-lantern': 'globe',
+  '/product-page/melon-paper-lantern': 'barrel',
+  '/product-page/mirror-disco-ball': 'disco',
+};
+// Lowers each item when it comes into view, one after another across a row. Without scripting,
+// or with reduced motion, everything simply hangs in place.
+const HANG_JS = `<script>(()=>{const s=document.querySelector('.hg');if(!s||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;s.classList.add('hg-js');const o=new IntersectionObserver(es=>{let n=0;es.forEach(e=>{if(!e.isIntersecting)return;e.target.style.setProperty('--dl',n++*140+'ms');e.target.classList.add('in');o.unobserve(e.target)})},{threshold:.2});s.querySelectorAll('.hg-l>li').forEach(li=>o.observe(li))})()</script>`;
+async function hanging(entry, trail, h) {
+  const entries = await allEntries();
+  const items = blocks(entry.body).filter((b) => b[0] === 'ul').flatMap((b) => b[1]).map((x) => x.trim().match(/^\[(.+)\]\(([^)]+)\)$/)).filter(Boolean)
+    .map((m) => entries.get(decodeURI(m[2])) || entries.get(m[2])).filter(Boolean);
+  if (!items.length) return null;
+  const lis = items.map((e, k) => {
+    const d = e.data;
+    const id = firstPhoto(e) || cardPhoto(e);
+    const name = d.h1[0] || d.title.split(' | ')[0];
+    const shape = HANG_SHAPE[d.path] || 'card';
+    const blurb = sentences(d.description || '')[0] || '';
+    return `<li class="hg-${shape}"><a class="hg-a" href="${d.path}"><span class="hg-sw"><span class="hg-cord"></span><span class="hg-gl"><span class="hg-ph">${id ? pic(id, { alt: '', sizes: '(min-width: 48rem) 22rem, 45vw', eager: k < 2 }) : ''}</span></span><span class="hg-tag">${esc(name)}</span></span></a>${blurb ? `<p class="hg-s">${esc(blurb)}</p>` : ''}</li>`;
+  }).join('');
+  const head = pageHead(h.text, trail, { tag: h.tag, lede: entry.data.description, cls: 'hg-head' });
+  const html = `${head}<section class="hg" aria-label="${esc(h.text)}"><ul class="hg-l">${lis}</ul><div class="actions hg-act"><a class="btn solid" href="/get-a-quote">Get A Quote</a><a class="btn" href="/catalog">Browse Catalog</a></div></section>${HANG_JS}`;
+  return { html, bodyClass: 'hgp' };
+}
+
 // ---- catalog sub-pages: a Markdown list of product links becomes a product grid
 async function productList(entry, trail, h) {
   const entries = await allEntries();
@@ -609,6 +640,7 @@ const BY_PATH = {
   '/get-a-quote': quote,
   '/catalog': catalog,
   '/chandelier-pendant-catalog': chandeliers,
+  '/hanging-decor': hanging,
   '/about-wedding-lighting-co': about,
   '/faq': faq,
   '/wedding-decor-package-cost': packages,

@@ -106,5 +106,40 @@
   "to": "/blog",
   "status": "approved",
   "note": "Blog listing page on the previous site; the new blog lists every post on one page. Approved by the owner, 30 November 2026"
+ },
+ {
+  "from": "/profile/admin/profile",
+  "to": "/about-wedding-lighting-co",
+  "status": "approved",
+  "dropped": true,
+  "note": "Page dropped by the owner, 30 November 2026"
+ },
+ {
+  "from": "/profile/dylan/profile",
+  "to": "/about-wedding-lighting-co",
+  "status": "approved",
+  "dropped": true,
+  "note": "Page dropped by the owner, 30 November 2026"
+ },
+ {
+  "from": "/search",
+  "to": "/catalog",
+  "status": "approved",
+  "dropped": true,
+  "note": "Page dropped by the owner, 30 November 2026"
+ },
+ {
+  "from": "/site-search",
+  "to": "/catalog",
+  "status": "approved",
+  "dropped": true,
+  "note": "Page dropped by the owner, 30 November 2026"
+ },
+ {
+  "from": "/book-online",
+  "to": "/get-a-quote",
+  "status": "approved",
+  "dropped": true,
+  "note": "Page dropped by the owner, 30 November 2026"
  }
 ]

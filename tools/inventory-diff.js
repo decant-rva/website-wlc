@@ -6,6 +6,10 @@
 // tag (googlebot, bingbot), on noindex on a page the inventory does not cover, and on
 // a served redirect whose source is an inventoried URL.
 //
+// The one exception is a page the owner dropped: an approved redirect marked
+// "dropped": true in content/redirects.json. That URL must not be built, and its
+// redirect is expected.
+//
 //   node tools/inventory-diff.js          summary and first differences
 //   node tools/inventory-diff.js --all    every difference
 import fs from 'node:fs';
@@ -14,6 +18,8 @@ import path from 'node:path';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const inventory = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/phase-1/inventory.json'), 'utf8'));
 const showAll = process.argv.includes('--all');
+const redirects = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/redirects.json'), 'utf8'));
+const dropped = new Set(redirects.filter((r) => r.dropped === true && r.status === 'approved').map((r) => r.from));
 
 const decode = (s) => s
   .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
@@ -47,6 +53,10 @@ const problems = [];
 let checked = 0;
 for (const [url, want] of Object.entries(inventory)) {
   const file = path.join(ROOT, 'dist', url === '/' ? 'index.html' : `${url.slice(1)}.html`);
+  if (dropped.has(url)) {
+    if (fs.existsSync(file)) problems.push([url, 'dropped page is still built', '', '']);
+    continue;
+  }
   if (!fs.existsSync(file)) { problems.push([url, 'missing', '', '']); continue; }
   checked++;
   const got = read(fs.readFileSync(file, 'utf8'));
@@ -84,13 +94,14 @@ const MEANT_NOINDEX = new Set(['/404', '/quote-sent', '/quote-problem']);
 })(path.join(ROOT, 'dist'));
 
 // A redirect away from a URL the previous site served as a page would take that page out of search.
-for (const r of JSON.parse(fs.readFileSync(path.join(ROOT, 'content/redirects.json'), 'utf8'))) {
-  if (inventory[r.from] && r.status !== 'rejected') problems.push([r.from, `redirect (${r.status})`, '', `-> ${r.to}`]);
+for (const r of redirects) {
+  if (inventory[r.from] && r.status !== 'rejected' && !dropped.has(r.from)) problems.push([r.from, `redirect (${r.status})`, '', `-> ${r.to}`]);
 }
 
 const total = Object.keys(inventory).length;
+const kept = total - [...dropped].filter((u) => inventory[u]).length;
 const bad = new Set(problems.map((p) => p[0]));
-console.log(`${total} URLs in inventory, ${checked} built, ${total - bad.size} match on every field, ${bad.size} differ`);
+console.log(`${total} URLs in inventory, ${total - kept} dropped by the owner, ${checked} built, ${kept - [...bad].filter((u) => inventory[u] && !dropped.has(u)).length} match on every field, ${bad.size} differ`);
 const byField = {};
 for (const p of problems) byField[p[1]] = (byField[p[1]] || 0) + 1;
 if (problems.length) console.log('differences by field:', JSON.stringify(byField));
