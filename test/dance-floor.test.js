@@ -1,31 +1,35 @@
 // Sizing for the LED dance floor page: how big a floor a party of a given size needs.
 // Rule of thumb (see src/lib/dance-floor.js): 45% of guests dance at once, 4.5 sq ft each,
-// built from 2 ft panels, never smaller than 8 ft x 8 ft, as square as the panels allow.
+// built from 2 ft panels, never smaller than 8 ft x 8 ft or larger than 20 ft x 20 ft, as square as the panels allow.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { BANDS, bandFor, floorFor } from '../src/lib/dance-floor.js';
 
 test('floorFor: known party sizes', () => {
   const cases = [
-    // guests, dancers, cols, rows, width ft, depth ft, area sq ft
-    [20, 9, 4, 4, 8, 8, 64],
-    [50, 23, 6, 5, 12, 10, 120],
-    [100, 45, 8, 7, 16, 14, 224],
-    [150, 68, 9, 9, 18, 18, 324],
-    [250, 113, 12, 11, 24, 22, 528],
-    [300, 135, 13, 12, 26, 24, 624],
+    // guests, dancers, cols, rows, width ft, depth ft, area sq ft, capped
+    [20, 9, 4, 4, 8, 8, 64, false],
+    [50, 23, 6, 5, 12, 10, 120, false],
+    [100, 45, 8, 7, 16, 14, 224, false],
+    [150, 68, 9, 9, 18, 18, 324, false],
+    [196, 88, 10, 10, 20, 20, 400, false],
+    [197, 89, 10, 10, 20, 20, 400, true],
+    [250, 113, 10, 10, 20, 20, 400, true],
+    [300, 135, 10, 10, 20, 20, 400, true],
   ];
-  for (const [guests, dancers, cols, rows, width, depth, area] of cases) {
-    assert.deepEqual(floorFor(guests), { guests, dancers, cols, rows, width, depth, area }, `${guests} guests`);
+  for (const [guests, dancers, cols, rows, width, depth, area, capped] of cases) {
+    assert.deepEqual(floorFor(guests), { guests, dancers, cols, rows, width, depth, area, capped }, `${guests} guests`);
   }
 });
 
-test('floorFor: the floor always holds the dancers and is never smaller than 8 x 8', () => {
+test('floorFor: the floor holds the dancers unless it is capped, and stays between 8 x 8 and 20 x 20', () => {
   for (let g = 1; g <= 400; g++) {
     const f = floorFor(g);
     assert.equal(f.dancers, Math.round((g * 45) / 100), `dancers for ${g}`);
-    assert.ok(f.area >= f.dancers * 4.5, `area for ${g}`);
+    assert.equal(f.capped, f.area < f.dancers * 4.5, `capped for ${g}`);
+    if (f.capped) assert.deepEqual([f.cols, f.rows], [10, 10], `a capped floor is the largest, ${g}`);
     assert.ok(f.rows >= 4 && f.cols >= 4, `minimum for ${g}`);
+    assert.ok(f.rows <= 10 && f.cols <= 10, `maximum for ${g}`);
     assert.ok(f.cols === f.rows || f.cols === f.rows + 1, `near square for ${g}`);
     assert.equal(f.width, f.cols * 2);
     assert.equal(f.depth, f.rows * 2);
@@ -53,7 +57,7 @@ test('floorFor: never shrinks as the party grows', () => {
 });
 
 test('floorFor: odd input', () => {
-  assert.deepEqual(floorFor(0), { guests: 1, dancers: 0, cols: 4, rows: 4, width: 8, depth: 8, area: 64 });
+  assert.deepEqual(floorFor(0), { guests: 1, dancers: 0, cols: 4, rows: 4, width: 8, depth: 8, area: 64, capped: false });
   assert.deepEqual(floorFor(-5), floorFor(1));
   assert.deepEqual(floorFor(NaN), floorFor(1));
   assert.deepEqual(floorFor('100'), floorFor(100));
