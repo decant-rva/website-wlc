@@ -12,7 +12,7 @@ items: ["/post/best-richmond-wedding-decor-ideas", "/post/commonwealth-club-wedd
 
 # BLOG
 
-[![](wix:a16fb7_37a2b249f6c04af4ad28e2cdf9d7a831~mv2.jpg)](/post/best-richmond-wedding-decor-ideas)
+[![Warm uplighting highlights wrought iron chandeliers and drapery in a historic ballroom at Dover Hall](wix:a16fb7_37a2b249f6c04af4ad28e2cdf9d7a831~mv2.jpg)](/post/best-richmond-wedding-decor-ideas)
 
 Dec 10, 20244 min read
 

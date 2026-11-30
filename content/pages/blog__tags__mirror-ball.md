@@ -12,7 +12,7 @@ items: ["/post/disco-ball-ideas-for-your-wedding"]
 
 # BLOG
 
-[![](wix:a16fb7_c32b05c40bb04197b254072b3ef6ae61~mv2.jpg)](/post/disco-ball-ideas-for-your-wedding)
+[![Warm string lights and mirrored disco balls illuminate a white tent wedding reception](wix:a16fb7_c32b05c40bb04197b254072b3ef6ae61~mv2.jpg)](/post/disco-ball-ideas-for-your-wedding)
 
 Aug 1, 20243 min read
 

@@ -15,4 +15,4 @@ You're one or two searches away from the decor of your dreams! Use the search bo
 
 <!-- form -->
 
-![Maymont Nature Center Wedding (4).jpg](wix:a16fb7_36c036f4c13848dbadff5b21896dc4a2~mv2.jpg)
+![Woven dome pendants and pink uplighting illuminate a tented reception with white linen tables](wix:a16fb7_36c036f4c13848dbadff5b21896dc4a2~mv2.jpg)

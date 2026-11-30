@@ -48,7 +48,7 @@ Some venues are already magnificent and just need a small change to help make yo
 
 Pictured: White Drape Transformation at [Dover Hall](https://dover-hall-weddings.weddinglightingco.com/)
 
-![](wix:a16fb7_d8037013300e47ddadbff8776eed30f2~mv2.jpg)
+![Red drapes and uplighting illuminate fireplace and tables in a grand hall at Dover Hall](wix:a16fb7_d8037013300e47ddadbff8776eed30f2~mv2.jpg)
 
 ![Brett Denfield Photography](wix:a16fb7_dee3fcc84949423eb7fcab19b36af9f1~mv2.jpg)
 

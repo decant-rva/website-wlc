@@ -20,7 +20,7 @@ Obviously, there are a few things you’ll need to have together before your lig
 
 Different spaces require different designs, and some have special requirements. For example, the Rotunda at the Science Museum of Virginia is a popular wedding venue in Richmond, Virginia. The public section of the Museum doesn’t close until 5 p.m., which leaves an hour before the typically cocktail hour start time of 6 p.m. This means we need more crew to make up for the lack of time.
 
-![](wix:337130_b46d0fdd4a404db6af74f433982a8a44~mv2.jpg)
+![Blue purple uplight and orange wall washes illuminate vaulted hall with banquet tables](wix:337130_b46d0fdd4a404db6af74f433982a8a44~mv2.jpg)
 
 Loading in weddings at The Science Museum of Virginia usually takes only an hour or so. An experienced crew can get the job done quickly.
 
@@ -30,7 +30,7 @@ You’ll also need a good idea of what you want—or, at the very least, a start
 
 Setting up a meeting with wedding pros is easy. We meet all the time! Ensure you coordinate with the venue to find out when you can stop by. This can be done before contacting other vendors. Also, you’ll want to loop in your planner if you have one. Find a time that works with everyone and confirm with the venue. Larger meetings are often unproductive. You’ll want to meet separately with your vendors. Vendors working together (usually lighting/decor/florals/rentals) should consider meeting.
 
-![](wix:337130_4dacfc6cd94c4feeb7057aa09bcd8daa~mv2.jpg)
+![Purple uplighting and warm string lights illuminate bride and groom cutting cake](wix:337130_4dacfc6cd94c4feeb7057aa09bcd8daa~mv2.jpg)
 
 The best wedding designs are created by vendors that work as a team.
 
