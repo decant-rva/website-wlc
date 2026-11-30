@@ -11,6 +11,7 @@ import { blocks, cleanAlt, crumbs, cta, esc, fmtDate, friends, inline, pageHead,
 import { BOOKING_SCALE, SUBSCRIBE_FORM, serviceGroup } from '../../server/lib/quote-form-data.js';
 import { stringLights } from './string-lights.js';
 import { drapeSwatchbook, quotePrefill } from './drape-swatchbook.js';
+import { QUESTIONS, SCREENS, START, pickScreen } from './which-screen.js';
 
 const sentences = (s) => s.split(/(?<=[.?!])\s+/);
 
@@ -481,11 +482,36 @@ async function chandeliers(entry, trail, h) {
 async function productList(entry, trail, h) {
   const entries = await allEntries();
   const bl = blocks(entry.body);
-  const items = bl.filter((b) => b[0] === 'ul').flatMap((b) => b[1]).map((x) => x.match(/^\[(.+)\]\(([^)]+)\)$/)).filter(Boolean);
+  const items = bl.filter((b) => b[0] === 'ul').flatMap((b) => b[1]).map((x) => x.trim().match(/^\[(.+)\]\(([^)]+)\)$/)).filter(Boolean);
   const cards = items.map((m) => entries.get(decodeURI(m[2])) || entries.get(m[2])).filter(Boolean);
   if (cards.length < 3 || cards.length < items.length / 2) return null;
   const lede = bl.find((b) => b[0] === 'p')?.[1];
   return { html: `${pageHead(h.text, trail, { lede, tag: h.tag })}<ul class="prods">${cards.map(productCard).join('')}</ul>` };
+}
+
+// ---- video catalog: "Which screen do you need?" above the product grid.
+// Three questions pick a video wall, a projector or a TV (src/lib/which-screen.js), and a drawn scene
+// follows the answers. The copy is a stand-in until the owner approves it. Without scripting the
+// chooser stays hidden and the page is the product grid, as before.
+// P is pickScreen, the same function the build uses, inlined.
+const WS_JS = `<script>(()=>{const s=document.querySelector('.ws');if(!s)return;const P=${pickScreen.toString()},S=${JSON.stringify(SCREENS)};const f=s.querySelector('form'),q=c=>s.querySelector(c);const up=()=>{const d=new FormData(f),a=d.get('ws-place'),b=d.get('ws-light'),c=d.get('ws-crowd'),r=P(a,b,c),k=S[r.pick];s.dataset.place=a;s.dataset.light=b;s.dataset.crowd=c;s.dataset.pick=r.pick;q('.ws-rn').textContent=k.name;q('.ws-rw').textContent=r.why;q('.ws-ra').textContent=r.also;const l=q('.ws-rl');l.href=k.href;l.textContent=k.cta};f.addEventListener('change',up);s.classList.add('ws-js');up()})()</script>`;
+async function videoCatalog(entry, trail, h) {
+  const out = await productList(entry, trail, h);
+  if (!out) return null;
+  const r = pickScreen(START.place, START.light, START.crowd);
+  const k = SCREENS[r.pick];
+  const qs = QUESTIONS.map(([field, legend, answers], n) => `<fieldset><legend><span class="ws-qn">${n + 1}.</span> ${esc(legend)}</legend><div class="ws-os">${answers.map(([v, label]) => `<label class="ws-o"><input type="radio" name="ws-${field}" value="${v}"${START[field] === v ? ' checked' : ''}><span>${esc(label)}</span></label>`).join('')}</div></fieldset>`).join('');
+  const rep = (n, x) => Array.from({ length: n }, () => x).join('');
+  // The scene: sky or room, then the three screens (one shows), then the crowd.
+  const scene = '<div class="ws-sc" aria-hidden="true"><span class="ws-sun"></span><span class="ws-moon"></span><span class="ws-stars"></span><span class="ws-win ws-w1"></span><span class="ws-win ws-w2"></span><span class="ws-gr"></span>'
+    + `<span class="ws-k ws-k-wall" data-k="wall">${rep(18, '<i></i>')}</span>`
+    + '<span class="ws-k ws-k-proj" data-k="proj"><i class="ws-beam"></i><i class="ws-pj"></i><i class="ws-pjl"></i><i class="ws-scr">AWARDS NIGHT</i><i class="ws-leg ws-l1"></i><i class="ws-leg ws-l2"></i></span>'
+    + '<span class="ws-k ws-k-tv" data-k="tv"><i class="ws-tvs">Welcome!</i><i class="ws-tvp"></i><i class="ws-tvb"></i></span>'
+    + `<span class="ws-pp">${rep(15, '<i></i>')}</span></div>`;
+  const result = `<div class="ws-r" aria-live="polite"><p class="ws-rk">Your best bet</p><p class="ws-rn">${esc(k.name)}</p><p class="ws-rw">${esc(r.why)}</p><p class="ws-ra">${esc(r.also)}</p><div class="actions"><a class="btn solid ws-rl" href="${k.href}">${esc(k.cta)}</a><a class="btn" href="/get-a-quote">Get A Quote</a></div></div>`;
+  const chooser = `<section class="ws" data-place="${START.place}" data-light="${START.light}" data-crowd="${START.crowd}" data-pick="${r.pick}" aria-labelledby="ws-h"><div class="ws-in"><h3 id="ws-h">Which screen do you need?</h3><p class="ws-l">Answer three quick questions and we'll point you to the right one.</p><div class="ws-g"><form class="ws-q">${qs}<p class="ws-ds">Just need a welcome sign, a seating chart or a schedule on a screen? That's <a href="/product-page/digital-signage">Digital Signage</a>, and it can change on its own through the night.</p></form><div class="ws-v">${scene}${result}</div></div></div></section>${WS_JS}`;
+  const html = out.html.replace('<ul class="prods">', `${chooser}<h3 class="ws-all">Or go straight to</h3><ul class="prods">`);
+  return { ...out, html, bodyClass: `${out.bodyClass || ''} wsp`.trim() };
 }
 
 // ---- get a quote: what to know on the left, the form on the right, then reviews, services, featured and FAQ
@@ -618,6 +644,7 @@ const BY_PATH = {
   '/get-a-quote': quote,
   '/catalog': catalog,
   '/chandelier-pendant-catalog': chandeliers,
+  '/catalog/event-wedding-band-video': videoCatalog,
   '/about-wedding-lighting-co': about,
   '/faq': faq,
   '/wedding-decor-package-cost': packages,
