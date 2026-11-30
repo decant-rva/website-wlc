@@ -2543,3 +2543,15 @@ picture>source{display:none}
   .dsw-pv{height:16rem}
 }
 @media(prefers-reduced-motion:reduce){.dsw-s.dsw-on .dsw-hang,.dsw-fall .dsw-hang,.dsw-rehang .dsw-hang{animation:none}.dsw-hang,.dsw-c,.dsw-cb,.dsw-tab{transition:none}}
+/* ---- string lights (sl): a strand for every string light in the catalog, each hung from one edge of the page to the other,
+   on /string-lighting, between the copy panels. A heading per group, a small label per option. The band is cut on the slant
+   top and bottom and tucks under the last panel the way the panels tuck under each other. */
+.sl{position:relative;overflow:hidden;margin-top:calc(var(--cut) * -1);padding:calc(var(--cut) + 1.5rem) 0 calc(var(--cut) + 2.5rem);background:linear-gradient(var(--navy),#0A0E22 22rem);color:var(--white);clip-path:polygon(0 var(--cut),100% 0,100% calc(100% - var(--cut)),0 100%)}
+.sl ul{list-style:none;margin:0;padding:0}
+.sl li{margin-top:2.75rem}
+.sl li:first-child{margin-top:1rem}
+.sl h2{margin:0;padding:0 var(--gut);font-size:clamp(1.25rem,2.4vw,1.625rem);letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
+.sl-o{margin:1rem 0 0;padding:0 var(--gut);font-size:.875rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--pale)}
+.sl h2 a,.sl-o a{display:inline-block;padding:.3rem 0;color:inherit;text-decoration:none}
+.sl h2 a:hover,.sl-o a:hover{text-decoration:underline}
+.sl-s{display:block;width:100%;height:auto;margin-top:.25rem}
