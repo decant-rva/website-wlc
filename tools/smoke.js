@@ -111,7 +111,9 @@ if (staging) {
   });
 } else {
   const inventory = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/phase-1/inventory.json'), 'utf8'));
-  const urls = Object.keys(inventory);
+  // Pages the owner dropped are redirects now, so they are left out of the sample.
+  const dropped = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'content/redirects.json'), 'utf8')).filter((r) => r.dropped === true && r.status === 'approved').map((r) => r.from));
+  const urls = Object.keys(inventory).filter((u) => !dropped.has(u));
   const sample = Array.from({ length: 10 }, (_, i) => urls[Math.floor((i * urls.length) / 10)]);
   for (const u of sample) {
     await check(`${u}: title and robots as on the previous site, no noindex header`, async () => {
