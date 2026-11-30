@@ -41,7 +41,7 @@ Because every event is different, the company offers a diverse selection of upli
 
 For outdoor events, the company provides a wide range of durable, high-powered LED fixtures. These outdoor uplights are designed to withstand the elements and offer vibrant color choices that can become standout features of the overall design.
 
-![Science Musuem of Virginia (10).JPG](wix:a16fb7_6964098a63ec44f2ba66ea27cbf061ef~mv2.jpg)
+![Couple kisses on the dance floor under red and blue purple uplighting in a vaulted hall](wix:a16fb7_6964098a63ec44f2ba66ea27cbf061ef~mv2.jpg)
 
 Uplighting doesn’t have to match the event’s color palette. In fact, one of the most popular options is a warm white, which adds a natural glow that flatters photography, enhances ambiance, and provides functional lighting without clashing with decor.
 

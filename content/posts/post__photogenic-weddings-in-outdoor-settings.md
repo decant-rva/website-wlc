@@ -46,7 +46,7 @@ Bistro lighting is a great aesthetic look on its own or with other features such
 
 Outdoor bistro lighting displays dovetail incredibly well when tied into a tented dinner party featuring a series of chandeliers and pendants. This uniform design curtails any confusion guests might have related to walkable pathways leading to designated restrooms and parking areas, especially once the sun sets. Finding a focal point and highlighting a naturally pleasing detail of landscape can capture the most photogenic moments of your special evening!
 
-![](wix:337130_bcab982e28404d058dfb876710ce419b~mv2.jpg)
+![Bride dances on an outdoor wood dance floor under warm globe string lights](wix:337130_bcab982e28404d058dfb876710ce419b~mv2.jpg)
 
 Bistro Lighting could be the perfect way to illuminate a tent
 

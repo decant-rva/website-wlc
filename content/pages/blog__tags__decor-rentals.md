@@ -12,7 +12,7 @@ items: ["/post/using-decor-rentals-for-weddings"]
 
 # BLOG
 
-[![](wix:a16fb7_42d6ca6bd99d4b86a7b1bafbbc014782~mv2.jpeg)](/post/using-decor-rentals-for-weddings)
+[![Warm white fairy lights and crystal lamps illuminate a sweetheart table with velvet backdrop](wix:a16fb7_42d6ca6bd99d4b86a7b1bafbbc014782~mv2.jpeg)](/post/using-decor-rentals-for-weddings)
 
 Apr 4, 20252 min read
 

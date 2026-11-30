@@ -32,13 +32,13 @@ The stage is the center point of the entire event and was sporadically occupied 
 
 The event entrance—there were plenty of drinks to go around! The entranceway looked gorgeous with our sheer drape touches. An elaborate drape archway is the first thing everyone sees. An ornate sheer backdrop is set up behind the photobooth to add a classy touch.
 
-![](wix:a16fb7_6840b47b06a34ae3b13395800334602c~mv2.jpg)
+![Warm ambient lighting and uplighting on pilasters in ornate ballroom lounge at the Commonwealth Club](wix:a16fb7_6840b47b06a34ae3b13395800334602c~mv2.jpg)
 
 We added a ton of [uplighting](/uplighting) all around the room. The best way to light up this space is to hit every column with uplights. No half-measures, it doesn't look as good.
 
 For this event, the uplights were a bright warm white, but hundreds of other colors are possible. The most popular colors in the Commonwealth Club are this warm white, a candlelight amber, rose, and for party time: Blues and violets.
 
-![](wix:a16fb7_e20aad4c0ef441aabcfac9d485098c3a~mv2.jpg)
+![Warm string lights under a skylight over a cocktail reception in a brick atrium at the Commonwealth Club](wix:a16fb7_e20aad4c0ef441aabcfac9d485098c3a~mv2.jpg)
 
 The finishing touches. [String lights](/string-lighting) were hung from above the atrium to provide some vintage charm to the space. [White drop-down Edison bistro lights](/product-page/drop-down-edison-bistro-white) were the obvious choice for this space.
 

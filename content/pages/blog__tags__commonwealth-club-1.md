@@ -12,7 +12,7 @@ items: ["/post/commonwealth-club-wedding-vendor-event"]
 
 # BLOG
 
-[![](wix:a16fb7_4cb0ef092d7e47c58e9d7d8027e956a4~mv2.jpg)](/post/commonwealth-club-wedding-vendor-event)
+[![Chef serves a guest at a food station in a white ornate ballroom at the Commonwealth Club](wix:a16fb7_4cb0ef092d7e47c58e9d7d8027e956a4~mv2.jpg)](/post/commonwealth-club-wedding-vendor-event)
 
 Nov 24, 20242 min read
 

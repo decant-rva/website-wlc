@@ -12,7 +12,7 @@ items: ["/post/best-wedding-lighting-lighting"]
 
 # BLOG
 
-[![](wix:47fe9c_2236ff4689c14b248b105d63a975bca1~mv2.jpg)](/post/best-wedding-lighting-lighting)
+[![Warm fairy lights and purple uplighting frame a white sofa on a draped stage](wix:47fe9c_2236ff4689c14b248b105d63a975bca1~mv2.jpg)](/post/best-wedding-lighting-lighting)
 
 Mar 7, 20222 min read
 
