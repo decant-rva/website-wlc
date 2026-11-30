@@ -9,6 +9,7 @@ import { allEntries, firstPhoto, latestPosts, trail as trailFor } from './entrie
 import { photos, capDensity } from './photos.js';
 import { blocks, cleanAlt, crumbs, cta, esc, fmtDate, friends, inline, pageHead, pic, prose } from './html.js';
 import { BOOKING_SCALE, SUBSCRIBE_FORM, serviceGroup } from '../../server/lib/quote-form-data.js';
+import { silkFlorals } from './silk-florals.js';
 import { drapeSwatchbook, quotePrefill } from './drape-swatchbook.js';
 
 const sentences = (s) => s.split(/(?<=[.?!])\s+/);
@@ -616,6 +617,7 @@ const BY_PATH = {
   '/faq': faq,
   '/wedding-decor-package-cost': packages,
   '/contact-us': contact,
+  '/silk-florals': async (entry, trail, h) => silkFlorals(entry, trail, h, { postCard, entries: await allEntries() }),
 };
 const BY_TEMPLATE = {
   product,
