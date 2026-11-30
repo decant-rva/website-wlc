@@ -2409,7 +2409,7 @@ picture>source{display:none}
 .ph.hg-head{clip-path:none;padding-bottom:2rem}
 .hg{position:relative;padding:1.5rem var(--gut) calc(var(--cut) + 3rem);background:radial-gradient(60rem 26rem at 50% 0,rgba(94,147,251,.2),transparent 70%),var(--navy);color:var(--white);clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cut)),0 100%);overflow:hidden}
 .hg-l{--n:2;list-style:none;display:flex;flex-wrap:wrap;justify-content:center;max-width:var(--max);margin:0 auto;padding:0}
-.hg-l>li{--l:2.5rem;--w:76%;--sag:1rem;--dy:.3rem;position:relative;display:flex;flex-direction:column;flex:0 0 calc(100% / var(--n));min-width:0;padding:0 .6rem 3rem;text-align:center;clip-path:inset(0 -3rem -3rem -3rem)}
+.hg-l>li{--l:2.5rem;--w:76%;--sag:1rem;--dy:.3rem;position:relative;flex:0 0 calc(100% / var(--n));min-width:0;padding:0 .6rem 3rem;text-align:center;clip-path:inset(0 -3rem -3rem -3rem)}
 .hg-l>li:nth-child(5n+2){--l:5.5rem}.hg-l>li:nth-child(5n+3){--l:3.5rem}.hg-l>li:nth-child(5n+4){--l:6.5rem}.hg-l>li:nth-child(5n){--l:4.25rem}
 /* the cable: one steel cable per row, slack in the middle, drawn a cell at a time. Each cell shows its own stretch of one wide
    ellipse (1.5 rows across), so the pieces meet. The script sets --rn (items in this row) and --rc (this item's place in it);
@@ -2443,7 +2443,7 @@ picture>source{display:none}
 .hg-tag{position:relative;isolation:isolate;display:inline-block;margin-top:1rem;padding:.55rem 1.1rem .35rem;color:var(--navy);font:700 clamp(1rem,2.2vw,1.35rem)/1.2 Kalam,"League Spartan",cursive;transform:rotate(-1.5deg)}
 .hg-l>li:nth-child(even) .hg-tag{transform:rotate(1.2deg)}
 .hg-tag::before{content:"";position:absolute;z-index:-1;inset:0;background:repeating-linear-gradient(90deg,rgba(20,28,64,.06) 0 1px,transparent 1px 5px),var(--amber);clip-path:polygon(.3rem 0,.08rem 13%,.38rem 27%,.06rem 41%,.34rem 56%,.1rem 71%,.36rem 86%,.04rem 100%,calc(100% - .3rem) 100%,calc(100% - .06rem) 86%,calc(100% - .36rem) 72%,calc(100% - .1rem) 57%,calc(100% - .38rem) 42%,calc(100% - .08rem) 28%,calc(100% - .34rem) 13%,calc(100% - .04rem) 0)}
-.hg-s{width:100%;max-width:19rem;min-height:var(--sh,0);margin:auto auto 0;padding-top:.9rem;font-size:.9375rem;line-height:1.5;color:var(--pale)}
+.hg-s{max-width:19rem;margin:.9rem auto 0;font-size:.9375rem;line-height:1.5;color:var(--pale)}
 .hg-act{justify-content:center;margin-top:.5rem}
 .hg-a:focus-visible{outline-offset:.5rem;box-shadow:none}
 @media(min-width:40rem){.hg-l{--n:3}.hg-l>li{--sag:1.4rem;padding:0 1rem 4rem}.hg-l>li:nth-child(5n+2){--l:8rem}.hg-l>li:nth-child(5n+3){--l:4.5rem}.hg-l>li:nth-child(5n+4){--l:9rem}.hg-l>li:nth-child(5n){--l:6rem}.hg-s{font-size:1rem}}
