@@ -9,6 +9,7 @@ import { allEntries, firstPhoto, latestPosts, trail as trailFor } from './entrie
 import { photos, capDensity } from './photos.js';
 import { blocks, cleanAlt, crumbs, cta, esc, fmtDate, friends, inline, pageHead, pic, prose } from './html.js';
 import { BOOKING_SCALE, SUBSCRIBE_FORM, serviceGroup } from '../../server/lib/quote-form-data.js';
+import { FLOOR_LAMPS, FULL_HEIGHT, LAMP_BOX, LAMP_LIFT, SHOWROOM_JS, SHOWROOM_PATH, heightInches, lampCut, placard, standHeight } from './lamp-showroom.js';
 
 const sentences = (s) => s.split(/(?<=[.?!])\s+/);
 
@@ -470,6 +471,31 @@ async function chandeliers(entry, trail, h) {
   return { html, bodyClass: 'kcat kcat3 chx', closing: false };
 }
 
+// ---- lamp showroom: the lamps on the page stand side by side on the lit shelves of one cabinet, each cut out of its
+// photo so it sits on the shelf. The brass placard on the shelf edge links to the product page. The lights all come up
+// together when the cabinet scrolls into view, and a click on a lamp turns its light off or on (see lamp-showroom.js).
+// Under the shelves is a taller floor level for the floor lamp and the lamp posts (FLOOR_LAMPS).
+async function lampShowroom(entry, trail, h) {
+  const entries = await allEntries();
+  const find = (paths) => paths.map((p) => entries.get(decodeURI(p)) || entries.get(p)).filter(Boolean);
+  const shelf = find(entry.data.items || []);
+  const floor = find(FLOOR_LAMPS);
+  if (!shelf.length) return null;
+  const lis = (items, full, eager) => items.map((e, k) => {
+    const d = e.data;
+    const id = firstPhoto(e) || cardPhoto(e);
+    const { name, kind } = placard(d.h1[0] || d.title.split(' | ')[0]);
+    const cut = id && photos[id] ? lampCut(LAMP_BOX[d.path], photos[id].width, photos[id].height) : null;
+    const photo = id ? pic(id, { alt: '', sizes: '(min-width: 40rem) 28rem, 80vw', eager: eager && k < 2 }) : '';
+    const lamp = cut ? `<span class="sr-lamp${LAMP_LIFT.has(d.path) ? ' sr-lift' : ''}" style="--h:${standHeight(heightInches(e.body), full)}%;${cut}">${photo}</span>` : `<span class="sr-lamp sr-whole">${photo}</span>`;
+    return `<li><span class="sr-bay" data-light="${esc(name)} light">${lamp}</span><a class="sr-edge" href="${d.path}"><span class="sr-pl">${esc(name)}</span>${kind ? `<span class="sr-k">${esc(kind)}</span>` : ''}</a></li>`;
+  }).join('');
+  const floorLevel = floor.length ? `<ul class="sr-l sr-fl">${lis(floor, FULL_HEIGHT.floor, false)}</ul>` : '';
+  const head = pageHead(h.text, trail, { tag: h.tag, cls: 'sr-head' });
+  const html = `${head}<section class="sr" aria-label="${esc(h.text)}"><div class="sr-cab"><ul class="sr-l">${lis(shelf, FULL_HEIGHT.shelf, true)}</ul>${floorLevel}</div><div class="actions sr-act"><a class="btn solid" href="/get-a-quote">Get A Quote</a><a class="btn" href="/catalog">Browse Catalog</a></div></section>${SHOWROOM_JS}`;
+  return { html, bodyClass: 'srp', closing: false, quoteBar: false };
+}
+
 // ---- catalog sub-pages: a Markdown list of product links becomes a product grid
 async function productList(entry, trail, h) {
   const entries = await allEntries();
@@ -609,6 +635,7 @@ const BY_PATH = {
   '/get-a-quote': quote,
   '/catalog': catalog,
   '/chandelier-pendant-catalog': chandeliers,
+  [SHOWROOM_PATH]: lampShowroom,
   '/about-wedding-lighting-co': about,
   '/faq': faq,
   '/wedding-decor-package-cost': packages,
