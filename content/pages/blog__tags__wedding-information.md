@@ -12,7 +12,7 @@ items: ["/post/complete-guide-to-wedding-lighting-cost"]
 
 # BLOG
 
-[![](wix:337130_7dc34e5d19b2419392266e8c69b8bec0~mv2.jpg)](/post/complete-guide-to-wedding-lighting-cost)
+[![Warm white globe string lights over a tented patio with brick walls](wix:337130_7dc34e5d19b2419392266e8c69b8bec0~mv2.jpg)](/post/complete-guide-to-wedding-lighting-cost)
 
 Jan 25, 20206 min read
 

@@ -12,7 +12,7 @@ items: ["/post/string-lighting-for-weddings-events"]
 
 # BLOG
 
-[![](wix:a16fb7_f15ee7a59bb64c8b8b49e7a803fe4888~mv2.jpg)](/post/string-lighting-for-weddings-events)
+[![Warm white fairy lights and crystal chandeliers illuminate a tented evening reception](wix:a16fb7_f15ee7a59bb64c8b8b49e7a803fe4888~mv2.jpg)](/post/string-lighting-for-weddings-events)
 
 Jun 9, 20233 min read
 

@@ -15,7 +15,7 @@ og: {"og:title": "Gobos (Gobo Lights) | Wedding Lighting Co", "og:description": 
 
 ![HD starry night projections science museum of virginia](wix:a16fb7_2a99912274c243c39a3703f316747b19~mv2.jpg)
 
-![](wix:a16fb7_d39ae764fa8e43438f90397003ba5032~mv2.jpg)
+![Blue purple wash, pink palm leaf gobo and white spot illuminate stage as band plays](wix:a16fb7_d39ae764fa8e43438f90397003ba5032~mv2.jpg)
 
 ![custom name monogram gobo john marshall ballrooms](wix:a16fb7_9b63d58ea4ee489cb2a599316d347c8a~mv2.jpg)
 

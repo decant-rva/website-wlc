@@ -70,7 +70,7 @@ We offer two types of bistro lights to best suit your event, and we offer both i
 
 We use both black and white twinkle light strings at various lengths to accomplish many different looks for weddings and events. Mini lights can used with drape to make a string lighting curtain, or strung overhead to form a String Lighting Canopy. Mini lights can also be wrapped around pretty much anything to create effect.
 
-![Historic-Tuckahoe-Wedding-Photos-06277.jpg](wix:a16fb7_a8fbfed6a6e04faf9118be08eaa48303~mv2.jpg)
+![Rattan pendant lights and warm string lights under a white sailcloth tent](wix:a16fb7_a8fbfed6a6e04faf9118be08eaa48303~mv2.jpg)
 
 Better together: Add chandeliers or pendants and silk florals to bistro lights for even more customization.
 

@@ -26,7 +26,7 @@ Here's how Wedding Lighting Co. can help transform your venue to fit your vision
 
 Uplighting is great for setting the ambiance of indoor receptions and enhancing outdoor events. Powerful wired and wireless uplighting solutions suitable for both indoor and outdoor settings are available.
 
-![](wix:a16fb7_42123265798f4ffbbd00b48b9f141740~mv2.jpg)
+![Warm uplighting and black arc lamp in ornate lounge at the Commonwealth Club](wix:a16fb7_42123265798f4ffbbd00b48b9f141740~mv2.jpg)
 
 Photo By: Nikki Santerre
 
@@ -42,7 +42,7 @@ Photo by: Nikki Santerre
 
 Pin spots are perfect for illuminating specific areas, such as tables and centerpieces, without affecting the surrounding space. This technique is suitable for tall rooms, tents, and outdoor settings.
 
-![](wix:a16fb7_72b38b848ae84e8785a874c9550972ca~mv2.jpg)
+![Purple uplight and amber wash highlight dark linen tables with pink and white floral centerpieces](wix:a16fb7_72b38b848ae84e8785a874c9550972ca~mv2.jpg)
 
 ## Floral & Lighting Installations
 
@@ -90,7 +90,7 @@ Brittany Boote Photography
 
 Custom and texture gobos can be projected onto event walls, with thousands of texture options and endless custom choices available. Designers assist in envisioning custom designs or selecting the perfect texture to suit the event space.
 
-![](wix:a16fb7_27065f58fb964f4ab599295ce97a32ff~mv2.jpg)
+![Blue and red uplighting washes walls and floor, string lights and fairy-light trees in industrial hall](wix:a16fb7_27065f58fb964f4ab599295ce97a32ff~mv2.jpg)
 
 ## Dance Floor Lighting
 
@@ -100,7 +100,7 @@ To energize the dance floor, the company offers animated lighting packages suita
 
 A variety of décor lighting options are available, including lanterns, lamp posts, lamps, marquee letters, LED candles, and whiskey barrel lighting stands. The custom fabrication team can also build solutions tailored to specific needs.
 
-![](wix:a16fb7_b448073eb3e14bfba9dee0caff8bfa06~mv2.jpg)
+![String lights with Edison bulbs illuminate a covered pavilion with wooden roof and open sides](wix:a16fb7_b448073eb3e14bfba9dee0caff8bfa06~mv2.jpg)
 
 ## Disco Ball Displays
 
@@ -114,7 +114,7 @@ Svenja Bauer Photography
 
 For those seeking to make a grand impression, special effects such as confetti, cold sparks, CO₂, pyrotechnics, and powder cannons are available to create memorable moments.
 
-![](wix:a16fb7_b3f8b9e780f44ff99128178689f30320~mv2.jpg)
+![String lights and rattan pendants illuminate a timber pavilion with spark fountains](wix:a16fb7_b3f8b9e780f44ff99128178689f30320~mv2.jpg)
 
 ## [Silk Florals & Trees](/catalog/silk-florals-catalog)
 

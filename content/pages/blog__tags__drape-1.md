@@ -12,7 +12,7 @@ items: ["/post/drape-canopies-backdrops-for-weddings"]
 
 # BLOG
 
-[![](wix:a16fb7_4c81dd672e22426bb864199248172f43~mv2.jpg)](/post/drape-canopies-backdrops-for-weddings)
+[![Sheer white drapes and crystal chandeliers line an outdoor colonnade walkway](wix:a16fb7_4c81dd672e22426bb864199248172f43~mv2.jpg)](/post/drape-canopies-backdrops-for-weddings)
 
 Aug 8, 20243 min read
 

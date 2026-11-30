@@ -12,7 +12,7 @@ items: ["/post/cheap-dj-uplighting"]
 
 # BLOG
 
-[![](wix:a16fb7_037574c8f9cb49d6a04db65c46f30033~mv2.jpg)](/post/cheap-dj-uplighting)
+[![Warm orange uplighting and purple blue ceiling wash with woven pendant chandeliers over lounge reception](wix:a16fb7_037574c8f9cb49d6a04db65c46f30033~mv2.jpg)](/post/cheap-dj-uplighting)
 
 Jan 9, 20253 min read
 

@@ -28,7 +28,7 @@ Uplighting around the ballroom at Dover Hall
 
 Dover Hall’s primary event space is the beautiful ballroom. While we have done total transformations to the ballroom in the past, the most popular service is uplighting. A total transformation is possible. Check out these pictures from a white Drape transformation at Dover Hall. For this transformation, we brought in 22-foot drapes and drape supports to cover the existing burgundy drape. In addition to our usual uplighting look, we can add aclassic bistro to create an intimate feeling.
 
-![](wix:a16fb7_1674eabb56d44090a2c6e42dc6f4fa00~mv2.jpg)
+![Couple's first dance under hanging white and blush floral installations at Dover Hall](wix:a16fb7_1674eabb56d44090a2c6e42dc6f4fa00~mv2.jpg)
 
 A total room transformation set up for our friends at [Elle Loren & Co](https://ellelorenandco.com/). at Dover Hall was completed using a 22′ white poly-premiere drapes. Bistro lighting and uplights.
 
@@ -50,7 +50,7 @@ Still looking for a florist for your wedding? [A. Morgan Floral provided the flo
 
 Many couples elect to have a simple reception in the courtyard. Even if this is your plan, a little drape can add a lot. Working closely with your florist, we can combine custom drape looks with florals to make unique, memorable décor.
 
-![](wix:337130_67382fbaa9b74a6087993b8c60d04b31~mv2.jpg)
+![White draped pergola altar with floral garland, outdoor ceremony under wooden pergola](wix:337130_67382fbaa9b74a6087993b8c60d04b31~mv2.jpg)
 
 The courtyard is a beautiful place to have your ceremony. A drape and floral combination will provide an awesome backdrop to get married in front of.
 
@@ -82,7 +82,7 @@ Chandeliers come in many shapes and styles, perfect to suit any wedding or event
 
 There are literally thousands of different gobo textures. Because of that, gobos are one of the best ways to customize your wedding. Gobos can be used to create texture and tents and to accentuate existing architecture.
 
-![](wix:337130_830b0f6b92c34cf5867a03844cf2d2bf~mv2.jpg)
+![Purple blue wash and amber uplighting on columns beneath a tall arched window](wix:337130_830b0f6b92c34cf5867a03844cf2d2bf~mv2.jpg)
 
 Texture gobos unlock an entire world of possibilities. The design choices are in the thousands, allowing you to customize your wedding lights!
 
