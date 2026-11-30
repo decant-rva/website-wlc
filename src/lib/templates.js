@@ -9,6 +9,7 @@ import { allEntries, firstPhoto, latestPosts, trail as trailFor } from './entrie
 import { photos, capDensity } from './photos.js';
 import { blocks, cleanAlt, crumbs, cta, esc, fmtDate, friends, inline, pageHead, pic, prose } from './html.js';
 import { BOOKING_SCALE, SUBSCRIBE_FORM, serviceGroup } from '../../server/lib/quote-form-data.js';
+import { stageBuilder, stageQuotePrefill } from './stage-builder.js';
 
 const sentences = (s) => s.split(/(?<=[.?!])\s+/);
 
@@ -470,6 +471,16 @@ async function chandeliers(entry, trail, h) {
   return { html, bodyClass: 'kcat kcat3 chx', closing: false };
 }
 
+// ---- stages: the stage builder under the page header, then the page's own words (vault decision D-025).
+// The drawn staging icon that opened the page is left out: the builder takes its place.
+function stages(entry, trail, h) {
+  const bl = blocks(entry.body).filter((x) => !(x[0] === 'h' && x[1] === 1) && (x[0] !== 'img' || isPhoto(x)));
+  const html = `${pageHead(h.text, trail, { tag: h.tag, cls: 'stg-head' })}${stageBuilder()}<article class="prose">${prose(bl)}</article>`;
+  return { html, bodyClass: 'stgp' };
+}
+// The quote form, plus the script that reads a stage sent from the builder.
+const quoteWithStage = async (entry, trail, h) => { const out = await quote(entry, trail, h); return { ...out, html: out.html + stageQuotePrefill() }; };
+
 // ---- catalog sub-pages: a Markdown list of product links becomes a product grid
 async function productList(entry, trail, h) {
   const entries = await allEntries();
@@ -606,11 +617,12 @@ const BY_PATH = {
   '/venue': venues,
   // The old page listed 36 venues by a cover photo each; the previous host no longer serves 31 of those.
   '/portfolio': venues,
-  '/get-a-quote': quote,
+  '/get-a-quote': quoteWithStage,
   '/catalog': catalog,
   '/chandelier-pendant-catalog': chandeliers,
   '/about-wedding-lighting-co': about,
   '/faq': faq,
+  '/stages': stages,
   '/wedding-decor-package-cost': packages,
   '/contact-us': contact,
 };
