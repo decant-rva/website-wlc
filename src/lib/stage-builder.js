@@ -1,4 +1,4 @@
-// The stage builder on /stages (vault decision D-025): tap squares on a floor grid to build a
+// The stage builder on /stages (vault decision D-029): tap squares on a floor grid to build a
 // stage, pick a height and a skirt, and send it with a quote request.
 // The server renders the first state; a small inline script re-renders it on each tap with the
 // same model and view code, inlined here so there is one copy of each. Without scripting the

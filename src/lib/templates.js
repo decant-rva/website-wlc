@@ -471,7 +471,7 @@ async function chandeliers(entry, trail, h) {
   return { html, bodyClass: 'kcat kcat3 chx', closing: false };
 }
 
-// ---- stages: the stage builder under the page header, then the page's own words (vault decision D-025).
+// ---- stages: the stage builder under the page header, then the page's own words (vault decision D-029).
 // The drawn staging icon that opened the page is left out: the builder takes its place.
 function stages(entry, trail, h) {
   const bl = blocks(entry.body).filter((x) => !(x[0] === 'h' && x[1] === 1) && (x[0] !== 'img' || isPhoto(x)));
