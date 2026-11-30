@@ -9,11 +9,18 @@ const redirects = JSON.parse(fs.readFileSync(new URL('../content/redirects.json'
 const app = build();
 const get = (url) => app.inject({ method: 'GET', url });
 
-test('every inventoried URL returns 200', async () => {
+// Pages the owner dropped: approved redirects marked "dropped" in content/redirects.json.
+const dropped = new Map(redirects.filter((r) => r.dropped === true && r.status === 'approved').map((r) => [r.from, r.to]));
+
+test('every inventoried URL returns 200, or redirects once if the owner dropped the page', async () => {
   for (const url of Object.keys(inventory)) {
     const res = await get(encodeURI(url));
-    assert.equal(res.statusCode, 200, url);
+    if (dropped.has(url)) {
+      assert.equal(res.statusCode, 301, url);
+      assert.equal(res.headers.location, dropped.get(url), url);
+    } else assert.equal(res.statusCode, 200, url);
   }
+  assert.equal(dropped.size, 5);
 });
 
 test('trailing slash redirects once to the bare path', async () => {
@@ -54,7 +61,8 @@ test('sitemap lists only indexable pages', async () => {
   const res = await get('/sitemap.xml');
   assert.equal(res.statusCode, 200);
   const locs = [...res.body.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  const indexable = Object.values(inventory).filter((p) => !/noindex/i.test(p.robots)).length;
+  const indexable = Object.entries(inventory).filter(([u, p]) => !dropped.has(u) && !/noindex/i.test(p.robots)).length;
+  for (const u of dropped.keys()) assert.ok(!locs.some((l) => new URL(l).pathname === u), `${u} was dropped and must not be listed`);
   // The only pages added since the inventory are the per-venue photo pages.
   const venuePages = locs.filter((l) => /\/venue\/[^/]+$/.test(l));
   assert.ok(venuePages.length > 0);

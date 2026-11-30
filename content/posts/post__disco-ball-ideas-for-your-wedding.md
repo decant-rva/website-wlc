@@ -7,7 +7,7 @@ canonical: "https://www.weddinglightingco.com/post/disco-ball-ideas-for-your-wed
 robots: ""
 h1: ["Disco Ball Ideas for Your Wedding"]
 og: {"og:title": "Disco Ball Ideas for Your Wedding", "og:description": "Disco balls are a popular wedding decor element for a more whimsical vibe. A solid layout of mirror balls can enhance the atmosphere of your", "og:image": "https://static.wixstatic.com/media/a16fb7_c32b05c40bb04197b254072b3ef6ae61~mv2.jpg/v1/fill/w_1303,h_869,al_c,q_85/a16fb7_c32b05c40bb04197b254072b3ef6ae61~mv2.jpg", "og:image:width": "1303", "og:image:height": "869", "og:url": "https://www.weddinglightingco.com/post/disco-ball-ideas-for-your-wedding", "og:site_name": "Wedding Lighting Co", "og:type": "article"}
-schema: {"@type": "BlogPosting", "headline": "Disco Ball Ideas for Your Wedding", "description": "Disco balls are still very much in style. There are a ton of disco ideas to that will fit your wedding theme.", "datePublished": "2024-08-01T14:49:43.251Z", "dateModified": "2025-04-06T20:51:09.473Z", "author": {"@type": "Person", "name": "Dylan Adams", "url": "https://www.weddinglightingco.com/profile/dylan/profile"}}
+schema: {"@type": "BlogPosting", "headline": "Disco Ball Ideas for Your Wedding", "description": "Disco balls are still very much in style. There are a ton of disco ideas to that will fit your wedding theme.", "datePublished": "2024-08-01T14:49:43.251Z", "dateModified": "2025-04-06T20:51:09.473Z", "author": {"@type": "Person", "name": "Dylan Adams", "url": "https://www.weddinglightingco.com/about-wedding-lighting-co"}}
 categories: ["/blog/categories/wedding-decor", "/blog/categories/wedding-lighting-inspiration"]
 tags: ["/blog/tags/disco-ball", "/blog/tags/mirror-ball", "/blog/tags/tent-wedding"]
 ---
