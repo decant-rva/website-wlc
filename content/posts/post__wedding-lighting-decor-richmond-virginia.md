@@ -7,7 +7,7 @@ canonical: "https://www.weddinglightingco.com/post/wedding-lighting-decor-richmo
 robots: ""
 h1: ["Wedding Lighting in Richmond, Virginia"]
 og: {"og:title": "Wedding Lighting in Richmond, Virginia", "og:description": "Those having their weddings in Richmond, Virginia, will be delighted with the incredible wedding lighting and decor options. Richmond is home to vendors that offer charming rental items—so many linen, chair, and cutlery items to choose from", "og:image": "https://static.wixstatic.com/media/a16fb7_05eac0e59abd45a39de89a30ff9c79d3~mv2.jpg/v1/fill/w_2000,h_1333,al_c,q_90,usm_0.66_1.00_0.01/a16fb7_05eac0e59abd45a39de89a30ff9c79d3~mv2.jpg", "og:image:width": "2000", "og:image:height": "1333", "og:url": "https://www.weddinglightingco.com/post/wedding-lighting-decor-richmond-virginia", "og:site_name": "Wedding Lighting Co", "og:type": "article"}
-schema: {"@type": "BlogPosting", "headline": "Wedding Lighting in Richmond, Virginia", "description": "Lighting and decor options for weddings and events In Richmond, Virginia. Drapes, special effects, AV and more!", "datePublished": "2024-03-06T14:06:55.988Z", "dateModified": "2025-04-26T15:07:52.718Z", "author": {"@type": "Person", "name": "Dylan Adams", "url": "https://www.weddinglightingco.com/profile/dylan/profile"}}
+schema: {"@type": "BlogPosting", "headline": "Wedding Lighting in Richmond, Virginia", "description": "Lighting and decor options for weddings and events In Richmond, Virginia. Drapes, special effects, AV and more!", "datePublished": "2024-03-06T14:06:55.988Z", "dateModified": "2025-04-26T15:07:52.718Z", "author": {"@type": "Person", "name": "Dylan Adams", "url": "https://www.weddinglightingco.com/about-wedding-lighting-co"}}
 categories: []
 tags: ["/blog/tags/lamp-rental", "/blog/tags/lighting", "/blog/tags/silk-florals", "/blog/tags/string-lighting"]
 ---
@@ -36,7 +36,7 @@ Tabletop lamps for weddings and events are among our **top trends of 2024**. Lam
 
 Wireless, battery-powered lamps mean no cables on the tables. And no cables on the floors. This takes lamps from a time-consuming setup that is never perfect because of the cable to an easy 20-minute setup.
 
-![](wix:a16fb7_a8287574a96e4b8494268d5e83b78832~mv2.png)
+![Cordless table lamp styles: Catalina, Executive, Inky and Summit](wix:a16fb7_a8287574a96e4b8494268d5e83b78832~mv2.png)
 
 So, If you've decided you want lamps for your wedding, we can help. Here are a few of our favorites new additionfrom our Richmond, Virginia, lighting and decor inventory.
 
@@ -50,7 +50,7 @@ A lamp post illuminates the bar area for a wedding at Linden Row Inn, Downtown R
 
 Here are some of our favorite lamp posts to use for weddings. If you like something, [**let us know**](/get-a-quote)[.](/get-a-quote)
 
-![](wix:a16fb7_a75e15e0cc494b8791e062f40ffb11a4~mv2.png)
+![Outdoor lamp post styles: Suffolk, Cape Cod, Brimfield and Hampton](wix:a16fb7_a75e15e0cc494b8791e062f40ffb11a4~mv2.png)
 
 ###
 
@@ -60,13 +60,13 @@ Artificial or Faux Greenery is an excellent alternative solution for the real th
 
 Backdrops, ceiling displays such as mirror ball looks, and archways are all places where faux greenery is an option for your wedding.
 
-![](wix:a16fb7_09462d4301fb4acf8e24e190510041a1~mv2.png)
+![Artificial greenery garlands of willow, eucalyptus and wisteria on white background](wix:a16fb7_09462d4301fb4acf8e24e190510041a1~mv2.png)
 
 Many people use faux greenery as a background filler and hire a florist to fill the rest with real flowers. Do you need a florist? **Fluorescents and Vogue** are some of the best!
 
 Here's some floral inspiration for your wedding board. All weddings from Richmond, Virginia
 
-![](wix:a16fb7_142b547e36774e6d94974f2110c17d56~mv2.png)
+![Woven rattan pendant lights hang beneath a pastel floral canopy in a white tent](wix:a16fb7_142b547e36774e6d94974f2110c17d56~mv2.png)
 
 ![A stunning wisteria & willow floral display with rattan lighting elements.](wix:a16fb7_3825af51531547f8a45b28f2bf679ac0~mv2.jpg)
 

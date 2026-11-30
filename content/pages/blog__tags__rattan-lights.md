@@ -12,7 +12,7 @@ items: ["/post/rattan-lighting"]
 
 # BLOG
 
-[![](wix:a16fb7_dcbd51b602e4498686bbbd98c204bbed~mv2.jpg)](/post/rattan-lighting)
+[![Woven rattan lanterns and fairy lights drape over a white tent canopy](wix:a16fb7_dcbd51b602e4498686bbbd98c204bbed~mv2.jpg)](/post/rattan-lighting)
 
 Apr 25, 20254 min read
 

@@ -7,7 +7,9 @@ import path from 'node:path';
 import http from 'node:http';
 import { collect, prepare, draft, proposals, apply, approved, parseReply, check, promptFor, readDescriptions, readDecisions, applyDecisions } from '../tools/glow-alt-text.js';
 
-const REPO = path.resolve(import.meta.dirname, '..');
+// The content as it was before the alt text was applied (main at ddaae8a, 2026-11-25), so these
+// tests still have photos with no alt text to work on.
+const REPO = path.resolve(import.meta.dirname, 'fixtures/alt-text-before');
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'wlc-alt-'));
 const jobsAll = collect(REPO);
 

@@ -7,7 +7,7 @@ canonical: "https://www.weddinglightingco.com/post/local-lighting-company"
 robots: ""
 h1: ["Finding a Local Wedding Lighting Company"]
 og: {"og:title": "Finding a Local Wedding Lighting Company", "og:description": "Finding the best local wedding lighting company is easier if you understand what you're looking for. It might surprise you to see that...", "og:image": "https://static.wixstatic.com/media/47fe9c_34d59a0f17fe439f85a6d34ec8acd621~mv2.jpg/v1/fill/w_1277,h_1920,al_c,q_90/47fe9c_34d59a0f17fe439f85a6d34ec8acd621~mv2.jpg", "og:image:width": "1277", "og:image:height": "1920", "og:url": "https://www.weddinglightingco.com/post/local-lighting-company", "og:site_name": "Wedding Lighting Co", "og:type": "article"}
-schema: {"@type": "BlogPosting", "headline": "Finding a Local Wedding Lighting Company", "description": "...local lighting company in Richmond for your wedding. Read more to find out how you can ensure your lighting company is a good match for you.", "datePublished": "2020-01-29T21:06:32.000Z", "dateModified": "2025-01-15T13:20:18.815Z", "author": {"@type": "Person", "name": "Dylan Adams", "url": "https://www.weddinglightingco.com/profile/dylan/profile"}}
+schema: {"@type": "BlogPosting", "headline": "Finding a Local Wedding Lighting Company", "description": "...local lighting company in Richmond for your wedding. Read more to find out how you can ensure your lighting company is a good match for you.", "datePublished": "2020-01-29T21:06:32.000Z", "dateModified": "2025-01-15T13:20:18.815Z", "author": {"@type": "Person", "name": "Dylan Adams", "url": "https://www.weddinglightingco.com/about-wedding-lighting-co"}}
 categories: ["/blog/categories/wedding-lighting-guides"]
 tags: []
 ---

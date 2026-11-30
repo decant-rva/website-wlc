@@ -12,7 +12,7 @@ items: ["/post/hanging-decor-and-lighting-for-weddings", "/post/top-wedding-deco
 
 # BLOG
 
-[![](wix:a16fb7_1674eabb56d44090a2c6e42dc6f4fa00~mv2.jpg)](/post/hanging-decor-and-lighting-for-weddings)
+[![Couple's first dance under hanging white and blush floral installations at Dover Hall](wix:a16fb7_1674eabb56d44090a2c6e42dc6f4fa00~mv2.jpg)](/post/hanging-decor-and-lighting-for-weddings)
 
 Jul 24, 20244 min read
 

@@ -7,7 +7,7 @@ canonical: "https://www.weddinglightingco.com/post/using-decor-rentals-for-weddi
 robots: ""
 h1: ["Why Couples Are Using More Decor Rentals For Weddings"]
 og: {"og:title": "Why Couples Are Using More Decor Rentals For Weddings", "og:description": "As prices continue to rise, many couples have discovered a hack: spending less on the venue and more on decor rentals for weddings. This giv", "og:image": "https://static.wixstatic.com/media/a16fb7_42d6ca6bd99d4b86a7b1bafbbc014782~mv2.jpeg/v1/fill/w_1423,h_951,al_c/a16fb7_42d6ca6bd99d4b86a7b1bafbbc014782~mv2.jpeg", "og:image:width": "1423", "og:image:height": "951", "og:url": "https://www.weddinglightingco.com/post/using-decor-rentals-for-weddings", "og:site_name": "Wedding Lighting Co", "og:type": "article"}
-schema: {"@type": "BlogPosting", "headline": "Why Couples Are Using More Decor Rentals For Weddings", "description": "Couples all over the US have discovered a new hack for creating an amazing wedding, by using decor rentals for wedding, you can make your budget...", "datePublished": "2025-04-04T16:42:23.831Z", "dateModified": "2025-04-05T12:33:12.090Z", "author": {"@type": "Person", "name": "Dylan Adams", "url": "https://www.weddinglightingco.com/profile/dylan/profile"}}
+schema: {"@type": "BlogPosting", "headline": "Why Couples Are Using More Decor Rentals For Weddings", "description": "Couples all over the US have discovered a new hack for creating an amazing wedding, by using decor rentals for wedding, you can make your budget...", "datePublished": "2025-04-04T16:42:23.831Z", "dateModified": "2025-04-05T12:33:12.090Z", "author": {"@type": "Person", "name": "Dylan Adams", "url": "https://www.weddinglightingco.com/about-wedding-lighting-co"}}
 categories: ["/blog/categories/drapery-inspiration", "/blog/categories/wedding-decor", "/blog/categories/wedding-lighting-inspiration"]
 tags: ["/blog/tags/decor-rentals", "/blog/tags/lighting", "/blog/tags/wedding"]
 ---
@@ -48,7 +48,7 @@ Some venues are already magnificent and just need a small change to help make yo
 
 Pictured: White Drape Transformation at [Dover Hall](https://dover-hall-weddings.weddinglightingco.com/)
 
-![](wix:a16fb7_d8037013300e47ddadbff8776eed30f2~mv2.jpg)
+![Red drapes and uplighting illuminate fireplace and tables in a grand hall at Dover Hall](wix:a16fb7_d8037013300e47ddadbff8776eed30f2~mv2.jpg)
 
 ![Brett Denfield Photography](wix:a16fb7_dee3fcc84949423eb7fcab19b36af9f1~mv2.jpg)
 

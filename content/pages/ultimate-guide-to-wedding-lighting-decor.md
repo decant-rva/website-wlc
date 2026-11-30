@@ -13,10 +13,10 @@ og: {"og:title": "Ultimate Guide to Wedding Lighting Decor | Wedding Lighting Co
 
 A digital copy of our Ultimate Guide to Wedding Lighting. This is the most recent version, updated for 2024. You will find information about our company, full-color pictures and descriptions of available services, articles about pricing and trends, design ideas, and more.
 
-![](wix:a16fb7_429ef6a4bc4e456cad726bfddfa5e9bd~mv2.jpg)
+![Cover of The Ultimate Guide to Wedding Lighting & Decor, a couple dancing in a fairy light tent](wix:a16fb7_429ef6a4bc4e456cad726bfddfa5e9bd~mv2.jpg)
 
 ![](wix:a16fb7_88926de83de148af8a21f3e96810fa7d~mv2.jpg)
 
-![](wix:a16fb7_cf3fa8a6c32f482a8825849c10121dae~mv2.jpg)
+![Blue table of contents page with white sans serif text for wedding lighting guide](wix:a16fb7_cf3fa8a6c32f482a8825849c10121dae~mv2.jpg)
 
 ![](wix:a16fb7_81d655b1cbbf47b4bbd44ad0d1fc5cba~mv2.jpg)

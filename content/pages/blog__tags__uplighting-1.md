@@ -12,7 +12,7 @@ items: ["/post/wedding-decor-dover-hall", "/post/cheap-dj-uplighting", "/post/wh
 
 # BLOG
 
-[![](wix:f5b740_98b89fe327d5475ea3c31d319c26b68f~mv2.jpg)](/post/wedding-decor-dover-hall)
+[![Wrought iron chandeliers, white drapes and a floral mantel over set tables at Dover Hall](wix:f5b740_98b89fe327d5475ea3c31d319c26b68f~mv2.jpg)](/post/wedding-decor-dover-hall)
 
 Feb 6, 20252 min read
 

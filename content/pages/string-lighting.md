@@ -44,8 +44,6 @@ There are three main types of string lighting used for weddings and special even
 
 ![Meteor Shower String Lights White Background](wix:a16fb7_d595190a375c4dc0862390d0d60051af~mv2.jpg)
 
-![twinkle lighting curtain  or fairy lighting curtain](wix:a16fb7_250f499a759340fd9beb154a046cafd2~mv2.png)
-
 ![icicle christmas twinkle light rental and setup for events and weddings](wix:a16fb7_b2314cdaf9394552ba8344430413d33e~mv2.jpg)
 
 ![Christmas light twinkle light string garland rental for events](wix:a16fb7_302e8e2797a64541a00f73fc3397a806~mv2.jpg)
@@ -70,7 +68,7 @@ We offer two types of bistro lights to best suit your event, and we offer both i
 
 We use both black and white twinkle light strings at various lengths to accomplish many different looks for weddings and events. Mini lights can used with drape to make a string lighting curtain, or strung overhead to form a String Lighting Canopy. Mini lights can also be wrapped around pretty much anything to create effect.
 
-![Historic-Tuckahoe-Wedding-Photos-06277.jpg](wix:a16fb7_a8fbfed6a6e04faf9118be08eaa48303~mv2.jpg)
+![Rattan pendant lights and warm string lights under a white sailcloth tent](wix:a16fb7_a8fbfed6a6e04faf9118be08eaa48303~mv2.jpg)
 
 Better together: Add chandeliers or pendants and silk florals to bistro lights for even more customization.
 
@@ -85,10 +83,6 @@ Spanish Moss Lighting - A twinkle light garland with tight clusters of mini ligh
 RGB Festoons - string lights with individually controlable colorful bulbs, great for effects and "Alive" looks.
 
 Icicle Twinkle Lights - classic icicle christmas lights for even more robust twinkle light canopies and specialty use.
-
-![Fairy light curtain](wix:a16fb7_7eafece117674bf8a02106a5477b472c~mv2.jpeg)
-
-Photo: Tyler Bray Wedding Photography
 
 [LED Lighting Catalog](/led-lighting-catalog)
 

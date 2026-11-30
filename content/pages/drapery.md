@@ -14,7 +14,7 @@ related: ["/post/best-richmond-wedding-decor-ideas", "/post/commonwealth-club-we
 
 ![white sheer drape dover hall](wix:a16fb7_8683c3cc5a214eb38ee7292d6f03ca3c~mv2.jpg)
 
-![](wix:a16fb7_cb8db835c33648e59fa709c8018753b1~mv2.jpg)
+![Amber uplighting washes draped walls and ceiling over gold chairs and floral arch](wix:a16fb7_cb8db835c33648e59fa709c8018753b1~mv2.jpg)
 
 ![drape to cover drop ceiling richmond](wix:a16fb7_c4d4a0a44ace4ad782e489f342f7dee7~mv2.png)
 
@@ -45,7 +45,7 @@ Featuring a large and inclusive inventory of drapes for both room draping, canop
 
 All completed in any color and in many different fabric types. Custom drape backdrops are among the most popular services, and there many suggestions and wedding drape ideas in our [catalog.](/catalog)
 
-![Dover\_Hall\_withBrittany\_DKP-7468.jpg](wix:a16fb7_94cdc65d0e4a47f59413ab8b06a41720~mv2.jpg)
+![White drum pendant lights over a linen dressed table on a stone patio](wix:a16fb7_94cdc65d0e4a47f59413ab8b06a41720~mv2.jpg)
 
 Linen & Linens, combining [linen chandeliers](/category/chandeliers) & sheer drape creates a gorgeous coast vibe.
 
@@ -55,7 +55,7 @@ Photo: Darina K Photography
 
 With options like sheer voile, satin, or rich velvets, and the ability to layer colors or add lighting elements, drape canopies transform plain structures into elegant, immersive environments. Work closely with an experienced team to ensure every canopy complements the theme and enhances the guest experience.
 
-![Xiaoqi-Li-Photography-2024-10-05-Laura-Jon-865.jpg](wix:a16fb7_bece41502f6e45eab13bbee97530039a~mv2.jpg)
+![White drapery with string lights and crystal chandeliers over a vaulted barn ceiling](wix:a16fb7_bece41502f6e45eab13bbee97530039a~mv2.jpg)
 
 Sheer drape canopy, Mount Ida Event Barns
 
@@ -65,7 +65,7 @@ Combining drapes with other elements can create an even bigger impact. Drapes pr
 
 Uplighting can boost a drape look by casting warm or colorful glows onto the fabric, enhancing texture and depth while tying the overall color palette together. The result is a cohesive, dramatic design that turns any venue into a breathtaking event space.
 
-![rstc\_3.jpg](wix:a16fb7_d1f74f374e3243b2bb25a0b617dc1901~mv2.jpg)
+![Three crystal chandeliers illuminate white draped backdrop in an industrial ceremony hall](wix:a16fb7_d1f74f374e3243b2bb25a0b617dc1901~mv2.jpg)
 
 Sheer drape backdrop combined with beautiful crystal chandeliers
 

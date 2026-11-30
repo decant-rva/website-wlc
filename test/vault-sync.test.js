@@ -45,7 +45,7 @@ test('writes one generated note per content file, the hubs, the seeds and the Gl
     const booking = copy.slice(copy.indexOf('## BOOKING'));
     assert.match(booking, /`BOOKING_SCALE` in `server\/lib\/quote-form-data\.js`, the file a proposal must target/);
     assert.match(booking, /both the \/get-a-quote page and the notification email/);
-    assert.match(booking, /Two rows carry a separate `emailLabel`[^\n]*"2 to 3 months" \(email: "1 to 3 months"\)/);
+    assert.match(booking, /One row carries a separate `emailLabel`[^\n]*"< 1 Month" \(email: "Under 1 month"\)/);
     assert.match(booking, /\| Lead time \| Availability \| Bars of 6 \|\n\|---\|---\|---\|\n\| 12 months or more \| Certain \| 6 \|/);
     assert.match(copy, /## DISCIPLINE[\s\S]*`SERVICE_GROUP` in `server\/lib\/quote-form-data\.js`[\s\S]*\| LED Dance Floor \| de \|/);
   } finally {

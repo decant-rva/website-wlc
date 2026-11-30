@@ -7,7 +7,7 @@ canonical: "https://www.weddinglightingco.com/post/dover-hall-lighting-drape"
 robots: ""
 h1: ["Dover Hall Lighting & Drape"]
 og: {"og:title": "Dover Hall Lighting & Drape", "og:description": "Lighting Up Your Wedding at Dover HallDover Hall is one of Virginia’s premier wedding venues. Many high-end events take place there. And for good reason! Dover Hall has many event areas, perfect for an upscale party. Dover Hall typically books up fully throughout the year, meaning their staff has much experience dealing with events week after week. The beautiful spaces around the property are perfect for wedding decor. At Dover Hall, lighting and drapes will elevate your wedding to the stratosph", "og:image": "https://static.wixstatic.com/media/337130_e1168f1d0c8f449cbbb54a9f1078de48~mv2.jpg/v1/fill/w_1080,h_718,al_c,q_85/337130_e1168f1d0c8f449cbbb54a9f1078de48~mv2.jpg", "og:image:width": "1080", "og:image:height": "718", "og:url": "https://www.weddinglightingco.com/post/dover-hall-lighting-drape", "og:site_name": "Wedding Lighting Co", "og:type": "article"}
-schema: {"@type": "BlogPosting", "headline": "Dover Hall Lighting & Drape", "description": "Getting Married at Dover Hall? There are a ton of wedding lighting and decor options for this incredible venue. Find out more.", "datePublished": "2022-10-04T15:36:02.000Z", "dateModified": "2024-07-24T21:01:37.606Z", "author": {"@type": "Person", "name": "David Weisberg", "url": "https://www.weddinglightingco.com/profile/admin/profile"}}
+schema: {"@type": "BlogPosting", "headline": "Dover Hall Lighting & Drape", "description": "Getting Married at Dover Hall? There are a ton of wedding lighting and decor options for this incredible venue. Find out more.", "datePublished": "2022-10-04T15:36:02.000Z", "dateModified": "2024-07-24T21:01:37.606Z", "author": {"@type": "Person", "name": "David Weisberg", "url": "https://www.weddinglightingco.com/about-wedding-lighting-co"}}
 categories: ["/blog/categories/wedding-lighting-guides", "/blog/categories/wedding-venues"]
 tags: []
 ---
@@ -28,7 +28,7 @@ Uplighting around the ballroom at Dover Hall
 
 Dover Hall’s primary event space is the beautiful ballroom. While we have done total transformations to the ballroom in the past, the most popular service is uplighting. A total transformation is possible. Check out these pictures from a white Drape transformation at Dover Hall. For this transformation, we brought in 22-foot drapes and drape supports to cover the existing burgundy drape. In addition to our usual uplighting look, we can add aclassic bistro to create an intimate feeling.
 
-![](wix:a16fb7_1674eabb56d44090a2c6e42dc6f4fa00~mv2.jpg)
+![Couple's first dance under hanging white and blush floral installations at Dover Hall](wix:a16fb7_1674eabb56d44090a2c6e42dc6f4fa00~mv2.jpg)
 
 A total room transformation set up for our friends at [Elle Loren & Co](https://ellelorenandco.com/). at Dover Hall was completed using a 22′ white poly-premiere drapes. Bistro lighting and uplights.
 
@@ -50,7 +50,7 @@ Still looking for a florist for your wedding? [A. Morgan Floral provided the flo
 
 Many couples elect to have a simple reception in the courtyard. Even if this is your plan, a little drape can add a lot. Working closely with your florist, we can combine custom drape looks with florals to make unique, memorable décor.
 
-![](wix:337130_67382fbaa9b74a6087993b8c60d04b31~mv2.jpg)
+![White draped pergola altar with floral garland, outdoor ceremony under wooden pergola](wix:337130_67382fbaa9b74a6087993b8c60d04b31~mv2.jpg)
 
 The courtyard is a beautiful place to have your ceremony. A drape and floral combination will provide an awesome backdrop to get married in front of.
 
@@ -82,7 +82,7 @@ Chandeliers come in many shapes and styles, perfect to suit any wedding or event
 
 There are literally thousands of different gobo textures. Because of that, gobos are one of the best ways to customize your wedding. Gobos can be used to create texture and tents and to accentuate existing architecture.
 
-![](wix:337130_830b0f6b92c34cf5867a03844cf2d2bf~mv2.jpg)
+![Purple blue wash and amber uplighting on columns beneath a tall arched window](wix:337130_830b0f6b92c34cf5867a03844cf2d2bf~mv2.jpg)
 
 Texture gobos unlock an entire world of possibilities. The design choices are in the thousands, allowing you to customize your wedding lights!
 

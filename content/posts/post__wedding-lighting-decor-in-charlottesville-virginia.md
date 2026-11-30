@@ -7,7 +7,7 @@ canonical: "https://www.weddinglightingco.com/post/wedding-lighting-decor-in-cha
 robots: ""
 h1: ["Wedding Lighting In Charlottesville, Virginia"]
 og: {"og:title": "Wedding Lighting In Charlottesville, Virginia", "og:description": "Planning to hire lighting or decor for your Charlotteville or Keswick wedding? Here's some things you need to know. Let's get into it!Designing your Charlottesville Wedding LightingWedding lighting in Charlottesville has surged in popularity, becoming more widespread than ever. Adding lighting and drapery to your event is now more cost-effective, with production companies more readily available to the public. Charlottesville boasts a plethora of exquisite venues for hosting weddings. Here are so", "og:image": "https://static.wixstatic.com/media/a16fb7_969161d19a6a4ad7aa4786cd0ff3cd5f~mv2.jpg/v1/fill/w_1353,h_833,al_c,q_85/a16fb7_969161d19a6a4ad7aa4786cd0ff3cd5f~mv2.jpg", "og:image:width": "1353", "og:image:height": "833", "og:url": "https://www.weddinglightingco.com/post/wedding-lighting-decor-in-charlottesville-virginia", "og:site_name": "Wedding Lighting Co", "og:type": "article"}
-schema: {"@type": "BlogPosting", "headline": "Wedding Lighting In Charlottesville, Virginia", "description": " Decor and lighting, decor, drape and fx options for events and weddings in Charlottesville, Virginia. ", "datePublished": "2024-03-21T15:38:38.383Z", "dateModified": "2025-01-10T04:21:38.557Z", "author": {"@type": "Person", "name": "Dylan Adams", "url": "https://www.weddinglightingco.com/profile/dylan/profile"}}
+schema: {"@type": "BlogPosting", "headline": "Wedding Lighting In Charlottesville, Virginia", "description": " Decor and lighting, decor, drape and fx options for events and weddings in Charlottesville, Virginia. ", "datePublished": "2024-03-21T15:38:38.383Z", "dateModified": "2025-01-10T04:21:38.557Z", "author": {"@type": "Person", "name": "Dylan Adams", "url": "https://www.weddinglightingco.com/about-wedding-lighting-co"}}
 categories: []
 tags: []
 ---
@@ -20,7 +20,7 @@ Planning to hire lighting or decor for your Charlotteville or Keswick wedding? H
 
 Wedding lighting in Charlottesville has surged in popularity, becoming more widespread than ever. Adding lighting and drapery to your event is now more cost-effective, with production companies more readily available to the public. Charlottesville boasts a plethora of exquisite venues for hosting weddings. Here are some helpful tips when designing the lighting for your Charlottesville wedding.
 
-![](wix:a16fb7_037298a7d2e84ad880fa8858e26b1373~mv2.jpg)
+![Warm white globe lights over white draped tables on grass beside a white house](wix:a16fb7_037298a7d2e84ad880fa8858e26b1373~mv2.jpg)
 
 ## Weddings and String lights
 

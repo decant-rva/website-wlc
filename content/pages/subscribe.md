@@ -9,7 +9,7 @@ h1: ["Let's get to know each other!"]
 og: {"og:title": "Subscribe | Wedding Lighting Co", "og:description": "Subscribe to get updates on the latest in event design solutions. Lighting, drape, decor, special effects, and AV options for events. Event experts.", "og:image": "https://static.wixstatic.com/media/a16fb7_9c8442c3e6ad4fa3aaed6837060d60ef~mv2.jpg/v1/fill/w_1304,h_869,al_c/a16fb7_9c8442c3e6ad4fa3aaed6837060d60ef~mv2.jpg", "og:image:width": "1304", "og:image:height": "869", "og:url": "https://www.weddinglightingco.com/subscribe", "og:site_name": "Wedding Lighting Co", "og:type": "website"}
 ---
 
-![IMG\_20240611\_175726.jpg](wix:a16fb7_9c8442c3e6ad4fa3aaed6837060d60ef~mv2.jpg)
+![Wrought iron chandeliers and uplighting illuminate white drapes in Dover Hall](wix:a16fb7_9c8442c3e6ad4fa3aaed6837060d60ef~mv2.jpg)
 
 # Let's get to know each other!
 

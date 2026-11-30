@@ -7,7 +7,7 @@ canonical: "https://www.weddinglightingco.com/post/wedding-lighting-richmond-10-
 robots: ""
 h1: ["Wedding Lighting Richmond: 10 Best Venues to Light 2022"]
 og: {"og:title": "Wedding Lighting Richmond: 10 Best Venues to Light 2022", "og:description": "Wedding season is in full swing in Richmond, Virginia. Our designers & technicians have created a list of their favorite venues to light...", "og:image": "https://static.wixstatic.com/media/337130_8e9851167a7f4fa9828055209dfded0a~mv2.jpg/v1/fill/w_900,h_600,al_c,q_85/337130_8e9851167a7f4fa9828055209dfded0a~mv2.jpg", "og:image:width": "900", "og:image:height": "600", "og:url": "https://www.weddinglightingco.com/post/wedding-lighting-richmond-10-best-venues-to-light-2022", "og:site_name": "Wedding Lighting Co", "og:type": "article"}
-schema: {"@type": "BlogPosting", "headline": "Wedding Lighting Richmond: 10 Best Venues to Light 2022", "description": "What are the best wedding venues in richmond? We don't know! But we know which are the best to light up!", "datePublished": "2022-05-09T08:31:07.000Z", "dateModified": "2024-07-24T19:51:46.013Z", "author": {"@type": "Person", "name": "Dylan Adams", "url": "https://www.weddinglightingco.com/profile/dylan/profile"}}
+schema: {"@type": "BlogPosting", "headline": "Wedding Lighting Richmond: 10 Best Venues to Light 2022", "description": "What are the best wedding venues in richmond? We don't know! But we know which are the best to light up!", "datePublished": "2022-05-09T08:31:07.000Z", "dateModified": "2024-07-24T19:51:46.013Z", "author": {"@type": "Person", "name": "Dylan Adams", "url": "https://www.weddinglightingco.com/about-wedding-lighting-co"}}
 categories: ["/blog/categories/wedding-lighting-guides"]
 tags: []
 ---
@@ -34,7 +34,7 @@ Great staff, access, and versatility make this one of the better hotel ballrooms
 
 #### Recommended Wedding Lighting Services: Uplighting, Gobos, Drape
 
-![](wix:337130_93a5d2b82c2a4f418c791f8edd624bdc~mv2.jpg)
+![Couple's first dance in front of a gold gobo pattern on a purple uplit wall](wix:337130_93a5d2b82c2a4f418c791f8edd624bdc~mv2.jpg)
 
 First dance at the Hilton in Short Pump
 

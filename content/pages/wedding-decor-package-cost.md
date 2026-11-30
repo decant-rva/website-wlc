@@ -15,11 +15,11 @@ We've asked, and we know one of your biggest headaches is understanding if vendo
 
 Have your own ideas? Check out our [Catalog](/catalog) to see our rental options.
 
-![](wix:337130_dd4f7cf1c2ba40bdaee920cfdd6c53e1~mv2.jpg)
+![Warm chandeliers and uplighting illuminate stone hall with draped windows at Dover Hall](wix:337130_dd4f7cf1c2ba40bdaee920cfdd6c53e1~mv2.jpg)
 
 $1440
 
-![](wix:a16fb7_a5721e51e6e04caaacbbe84b9650ba53~mv2.jpg)
+![Golden uplighting on draped wall with chandelier and cake display at Bolling Haxall House](wix:a16fb7_a5721e51e6e04caaacbbe84b9650ba53~mv2.jpg)
 
 $1560
 
@@ -27,7 +27,7 @@ $1560
 
 $1680
 
-![](wix:a16fb7_cb23c6199fb54b6e932423a74fbc0ed3~mv2.jpg)
+![White drapery and beige pendant lamps over sunlit outdoor dining table](wix:a16fb7_cb23c6199fb54b6e932423a74fbc0ed3~mv2.jpg)
 
 $1740
 
@@ -35,7 +35,7 @@ $1740
 
 $1800
 
-![](wix:337130_56a498f22c194594935bf0d83fb5ae53~mv2.jpg)
+![Warm amber uplighting washes walls and floor in a banquet hall at Bolling Haxall House](wix:337130_56a498f22c194594935bf0d83fb5ae53~mv2.jpg)
 
 $1800
 
@@ -43,7 +43,7 @@ $1800
 
 $1920
 
-![](wix:a16fb7_de862da982f141df8ab153cf02e26873~mv2.jpg)
+![String lights and blue uplight illuminate a white tent over a brick patio](wix:a16fb7_de862da982f141df8ab153cf02e26873~mv2.jpg)
 
 $1920
 
@@ -55,7 +55,7 @@ $2160
 
 $2160
 
-![](wix:a16fb7_9261a345490d449e997899980c16f548~mv2.jpg)
+![Mirrored disco balls, garland and string lights illuminate a white tent dance floor](wix:a16fb7_9261a345490d449e997899980c16f548~mv2.jpg)
 
 $2160
 
@@ -63,15 +63,15 @@ $2160
 
 $2400
 
-![](wix:a16fb7_969161d19a6a4ad7aa4786cd0ff3cd5f~mv2.jpg)
+![Warm white string lights canopy over lawn dining area beside lake at dusk](wix:a16fb7_969161d19a6a4ad7aa4786cd0ff3cd5f~mv2.jpg)
 
 $2400
 
-![](wix:a16fb7_eb019a8fec284cbfb21d0b8c6fa4f89a~mv2.jpg)
+![Warm white string lights canopy over tented wedding space at Virginia House](wix:a16fb7_eb019a8fec284cbfb21d0b8c6fa4f89a~mv2.jpg)
 
 $2520
 
-![](wix:337130_bab56e12e8484e29bd8435d3eff653b1~mv2.jpg)
+![Warm spotlight on dancing couple, string lights framing tables in dim reception hall](wix:337130_bab56e12e8484e29bd8435d3eff653b1~mv2.jpg)
 
 $2640
 
@@ -83,7 +83,7 @@ $3120
 
 $3480
 
-![](wix:a16fb7_61844a6486f04338a5474ac6d1240bc4~mv2.jpg)
+![Green leaf garlands and rattan pendant lights under a white sailcloth tent with tables and bar](wix:a16fb7_61844a6486f04338a5474ac6d1240bc4~mv2.jpg)
 
 $3600
 
@@ -91,15 +91,15 @@ $3600
 
 $3960
 
-![](wix:a16fb7_9e8d1607ab1a4a20bd1b7ea070a584d9~mv2.jpg)
+![Black pendant lanterns and leafy garland under white sailcloth tent beside brick patio tables](wix:a16fb7_9e8d1607ab1a4a20bd1b7ea070a584d9~mv2.jpg)
 
 $4200
 
-![](wix:337130_b63b6cff6f7348bb878e5742ec3eacd1~mv2.jpg)
+![String lights, chandeliers and blue uplighting illuminate white drapes in a grand hall at Dover Hall](wix:337130_b63b6cff6f7348bb878e5742ec3eacd1~mv2.jpg)
 
 $4200
 
-![](wix:a16fb7_c35f435086f84db78230a13191035e5f~mv2.jpg)
+![Warm white string lights and white drapes illuminate a marquee tent with checkerboard dance floor](wix:a16fb7_c35f435086f84db78230a13191035e5f~mv2.jpg)
 
 $6696
 
