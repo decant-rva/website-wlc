@@ -12,14 +12,14 @@ Placeholders in angle brackets, like `<test inbox>`, are values this repository 
 | 1 | **Neon plan** for the `wlc-site` project | Free plan | On the free plan, compute hours (100 a month) and storage (about 0.5 GB) can run out. When they do, the database stops and every quote request gets the "call or email us" page until the month resets. The retry worker now runs every 10 minutes (`RETRY_EVERY_MS`), so the database can sleep between passes. Photos are still stored in the database. A paid plan removes the risk. |
 | 2 | **Retention** | Keep everything forever | `QUOTE_PHOTO_DAYS`: after this many days, a delivered request's photos and IP address are deleted (the photos are already in the office's email). `QUOTE_KEEP_DAYS`: after this many days, the delivered request itself is deleted. A request that is still waiting to be delivered is never touched. Suggested: 30 and 365. |
 | 3 | **Staging recipients** | Staging emails the real office inbox, marked `[STAGING]` in the subject | Set staging's `QUOTE_EMAIL_TO` to `<test inbox>`. Either leave staging's `LEAD_INTAKE_URL` unset, or point it at `<GigFriend test door>`, so test requests never become real leads. Until then, a test submission on staging reaches the office, and possibly GigFriend. |
-| 4 | **Proposed redirects** in `content/redirects.json` | Served on staging only | Approve or reject each one (change `"status": "proposed"` to `"approved"` or `"rejected"`). The list is below this table. |
+| 4 | **Proposed redirects** in `content/redirects.json` | All 16 approved by the owner on 30 November 2026 | Nothing. The list is below this table. |
 | 5 | **Gmail lead parser** | Unchecked | Whoever owns the parser checks four things. (a) The notification now comes from `quotes@weddinglightingco.com`, not Wix's address. (b) It has new `Services:` and `Photos:` lines after `Vision:`. (c) Second and later lines of Vision are indented by two spaces. (d) An email that is retried past midnight New York time is dated by the parser to the next day, while the direct post carries the day of the request, so GigFriend may count that lead twice. |
 | 6 | **"Send mail as" for quotes@** | Unknown | `quotes@` is an alias on the Workspace user in `SMTP_USER`. If Gmail does not let that user send as `quotes@`, Gmail rewrites the From line to the user's own address, and any parser rule that matches the sender breaks. |
 | 7 | **Product `offers` in structured data** | Left out | The old site said price "0" and "In stock", which tells Google the items are free. Recommendation: leave it out unless real prices or real per-product reviews exist. |
 | 8 | **Booking scale, the 1 to 2 month row** | The page says "2 to 3 months: Unlikely"; the email shows "1 to 3 months: Unlikely" | Decide what 1 to 2 months means. Both now read from `server/lib/quote-form-data.js`. |
 | 9 | **Grey-white on magenta** | Kept | `#DBDBDD` on `#D6249F` has a contrast of 3.29:1. WCAG AA asks for 4.5:1. It appears on 36 elements, mostly `/chandelier-pendant-catalog`. Only a palette change fixes it. `tools/a11y.js` accepts it explicitly. |
 
-Proposed redirects (decision 4):
+Redirects approved on 30 November 2026 (decision 4):
 
 | From | To |
 |---|---|

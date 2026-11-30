@@ -28,7 +28,8 @@ test('served redirects are single hop and never land on the home page', async ()
     const res = await get(r.from + '/');
     assert.equal(res.statusCode, 301, r.from);
     assert.equal(res.headers.location, r.to);
-    assert.notEqual(r.to, '/');
+    // /home was the home page under a second address, so it is the one redirect that may land there.
+    if (r.from !== '/home') assert.notEqual(r.to, '/', r.from);
     assert.equal((await get(r.to)).statusCode, 200, `${r.to} must be a live page`);
   }
 });
