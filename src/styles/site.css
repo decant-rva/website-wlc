@@ -2405,10 +2405,9 @@ picture>source{display:none}
 .subscribe{max-width:28rem;margin:1.5rem auto;padding:0 var(--gut)}
 .prose .subscribe{margin-left:0;padding:0}
 /* ---- string lights (sl): a strand for every string light in the catalog, each hung from one edge of the page to the other,
-   on /string-lighting. A heading per group, a small label per option. The header above loses its slanted edge so the band
-   reads as the same night sky; the band takes the slant instead. */
-.ph:has(+.sl){clip-path:none;padding-bottom:1.75rem}
-.sl{position:relative;overflow:hidden;padding:.5rem 0 calc(var(--cut) + 2.5rem);background:linear-gradient(var(--navy),#0A0E22 22rem);color:var(--white);clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cut)),0 100%)}
+   on /string-lighting, under the copy panels. A heading per group, a small label per option. The band is cut on the slant
+   top and bottom and tucks under the last panel the way the panels tuck under each other. */
+.sl{position:relative;overflow:hidden;margin-top:calc(var(--cut) * -1);padding:calc(var(--cut) + 1.5rem) 0 calc(var(--cut) + 2.5rem);background:linear-gradient(var(--navy),#0A0E22 22rem);color:var(--white);clip-path:polygon(0 var(--cut),100% 0,100% calc(100% - var(--cut)),0 100%)}
 .sl ul{list-style:none;margin:0;padding:0}
 .sl li{margin-top:2.75rem}
 .sl li:first-child{margin-top:1rem}

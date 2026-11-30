@@ -1,4 +1,4 @@
-// The strands of lights on /string-lighting: one for every string light in the catalog, grouped
+// The strands of lights on /string-lighting, under the copy: one for every string light in the catalog, grouped
 // by kind. Each is an SVG drawn for one width, hung from the left edge of the page to the right
 // edge. The server draws them 720 wide and the browser scales that to fit, so they span the page
 // without scripting; a small inline script then redraws them at the real width, which keeps the
@@ -212,7 +212,7 @@ export function strand(style, width) {
 const REDRAW = `const el=document.querySelector('.sl');if(el){const S=[...el.querySelectorAll('.sl-s')];let w=0;const d=()=>{const W=el.clientWidth;if(!W||W===w)return;w=W;S.forEach(s=>{const r=strand(s.dataset.k,W);s.setAttribute('viewBox','0 0 '+r.w+' '+r.h);s.innerHTML=r.html})};d();if('ResizeObserver' in window)new ResizeObserver(d).observe(el);else addEventListener('resize',d)}`;
 
 /**
- * The band of strands, placed under the page header on /string-lighting.
+ * The band of strands, placed under the copy panels on /string-lighting.
  * `pages` is the set (or map) of paths that exist; a name links to its product page only if it is there.
  */
 export function stringLights(pages) {
