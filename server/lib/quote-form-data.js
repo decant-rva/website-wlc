@@ -18,20 +18,20 @@ export const GROUP_COLOUR = { li: ['#5E93FB', '#CFDFFE'], de: ['#2FBF71', '#C1EC
  *   label       the row's wording on the quote page
  *   emailLabel  the row's wording in the notification email, where it differs from the page
  *   outlook     what to expect
- *   bars        bars lit out of six
+ *   bars        bars lit out of six; the last row lights none
  *
- * The page and the email disagree on two rows, kept as they were:
- * - The scale has no row for 1 to 2 months. The page says "2 to 3 months"; the email puts
- *   everything from 1 to 3 months in that row and says so. The owner has to decide which.
- * - The page says "< 1 Month", the email "Under 1 month".
+ * The "1 to 2 months" row was added on 30 November 2026 at the owner's request, and the last
+ * row was left empty. Its outlook wording, "Very unlikely", is waiting for the owner's approval.
+ * The page says "< 1 Month", the email "Under 1 month", kept as they were.
  */
 export const BOOKING_SCALE = [
   { months: 12, label: '12 months or more', outlook: 'Certain', bars: 6 },
   { months: 9, label: '9 to 12 months', outlook: 'Almost certain', bars: 5 },
   { months: 6, label: '6 to 9 months', outlook: 'Likely', bars: 4 },
   { months: 3, label: '3 to 6 months', outlook: 'No custom order, dates spotty', bars: 3 },
-  { months: 1, label: '2 to 3 months', emailLabel: '1 to 3 months', outlook: 'Unlikely', bars: 2 },
-  { months: 0, label: '< 1 Month', emailLabel: 'Under 1 month', outlook: 'Rarely available. Limited Options', bars: 1 },
+  { months: 2, label: '2 to 3 months', outlook: 'Unlikely', bars: 2 },
+  { months: 1, label: '1 to 2 months', outlook: 'Very unlikely', bars: 1 },
+  { months: 0, label: '< 1 Month', emailLabel: 'Under 1 month', outlook: 'Rarely available. Limited Options', bars: 0 },
 ];
 
 /** Email sign-up form, used on /subscribe and the catalog page. Posts to /api/subscribe (not built yet). */
