@@ -196,7 +196,12 @@ test('the email shows how far off the event is on the booking scale', () => {
   assert.match(quoteEmail(row('2027-10-16')).html, />328<.*days until the event.*9 to 12 months: Almost certain/);
   assert.match(quoteEmail(row('2028-01-01')).html, /12 months or more: Certain/);
   assert.match(quoteEmail(row('2028-01-01')).html, />2028<\/span>/, 'the event year is shown');
-  assert.match(quoteEmail(row('2026-12-01')).html, /Under 1 month: Rarely available/);
+  assert.match(quoteEmail(row('2027-02-10')).html, /2 to 3 months: Unlikely/);
+  assert.match(quoteEmail(row('2027-01-10')).html, /1 to 2 months: Very unlikely/);
+  const soon = quoteEmail(row('2026-12-01')).html;
+  assert.match(soon, /Under 1 month: Rarely available/);
+  assert.equal(soon.split('width:26px').length - 1, 6, 'six bars are drawn');
+  assert.equal(soon.split('width:26px;height:10px;margin-right:3px;background:#3A4780').length - 1, 6, 'and none is lit under 1 month');
   assert.match(quoteEmail(row('')).html, /No event date given/);
   assert.match(quoteEmail(row('2026-01-01')).html, /already passed/);
 });

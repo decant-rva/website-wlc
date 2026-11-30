@@ -12,7 +12,7 @@ items: ["/post/lighting-rentals-for-outdoor-events-in-richmond", "/post/fairy-li
 
 # BLOG
 
-[![](wix:a16fb7_0ac2079ce2cb4034bb0b3e43ce048cb0~mv2.jpg)](/post/lighting-rentals-for-outdoor-events-in-richmond)
+[![White drum pendant lights over a linen dressed table on a stone patio](wix:a16fb7_0ac2079ce2cb4034bb0b3e43ce048cb0~mv2.jpg)](/post/lighting-rentals-for-outdoor-events-in-richmond)
 
 Aug 5, 20253 min read
 

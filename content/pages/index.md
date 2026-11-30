@@ -11,7 +11,7 @@ og: {"og:title": "Wedding Lighting Company | Event AV & Decor Experts", "og:desc
 
 <section class="hero">
 
-![Wedding & Event Lighting & Decor Company Slide 3 (1).jpg](wix:a16fb7_868165ab2f9742c6a21c306c30aea5ca~mv2.jpg)
+![Warm string lights criss cross over a clear tent where a couple embraces](wix:a16fb7_868165ab2f9742c6a21c306c30aea5ca~mv2.jpg)
 
 <div class="hero-text">
 <div class="hero-main">
@@ -41,7 +41,7 @@ Based on 82+ [Reviews on Google](/reviews)
 
 # RICHMOND · DC CHARLOTTESVILLE
 
-![Translucent Design Group Logo (light BG).png](wix:a16fb7_de547246122f4956a6ff7c1e229271ae~mv2.png)
+![The Wedding Lighting Company logo](wix:a16fb7_de547246122f4956a6ff7c1e229271ae~mv2.png)
 
 </div>
 </div>
@@ -94,7 +94,7 @@ Our team of skilled designers and technicians have experience with weddings, mee
 
 <section class="banner">
 
-![](wix:a16fb7_e7ec7767c1fc41dca5bb2dd0cad26c91~mv2.jpg)
+![Disco balls and spotlights illuminate stage with band, palm fronds projection and balloons](wix:a16fb7_e7ec7767c1fc41dca5bb2dd0cad26c91~mv2.jpg)
 
 # [EXPERT](/services)
 
@@ -104,7 +104,7 @@ Our team of skilled designers and technicians have experience with weddings, mee
 
 <section class="banner">
 
-![Historic-Tuckahoe-Wedding-Photos-06277.jpg](wix:a16fb7_a8fbfed6a6e04faf9118be08eaa48303~mv2.jpg)
+![Rattan pendant lights and warm string lights under a white sailcloth tent](wix:a16fb7_a8fbfed6a6e04faf9118be08eaa48303~mv2.jpg)
 
 # [RENTALS](/catalog)
 
@@ -114,7 +114,7 @@ Our team of skilled designers and technicians have experience with weddings, mee
 
 <section class="banner">
 
-![vcubb2017\_7.JPG](wix:a16fb7_fe3609d0bd0b4792b65d8141d5ebcbb5~mv2.jpg)
+![Warm backlighting and LED banks illuminate athletes on indoor wooden basketball court](wix:a16fb7_fe3609d0bd0b4792b65d8141d5ebcbb5~mv2.jpg)
 
 # [DESIGNS](/venue)
 
@@ -124,7 +124,7 @@ Our team of skilled designers and technicians have experience with weddings, mee
 
 <section class="banner">
 
-![Lighting design for stage productions.jpg](wix:a16fb7_31dd89c22bfa4dc4b465d985b258e73d~mv2.jpg)
+![Blue and green stage lighting with haze over performers on a dark backdrop](wix:a16fb7_31dd89c22bfa4dc4b465d985b258e73d~mv2.jpg)
 
 # SUPPORT
 
@@ -134,7 +134,7 @@ Our team of skilled designers and technicians have experience with weddings, mee
 
 <section class="about">
 
-![wedding decorators.jpg](wix:a16fb7_c78a21b38a5e4a66839e42caf0dc0dd1~mv2.jpg)
+![Technician hangs a crystal chandelier from a greenery covered arch in a brick courtyard](wix:a16fb7_c78a21b38a5e4a66839e42caf0dc0dd1~mv2.jpg)
 
 ## We are lighting & decor experts
 

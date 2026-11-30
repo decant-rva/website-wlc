@@ -34,7 +34,7 @@ Great staff, access, and versatility make this one of the better hotel ballrooms
 
 #### Recommended Wedding Lighting Services: Uplighting, Gobos, Drape
 
-![](wix:337130_93a5d2b82c2a4f418c791f8edd624bdc~mv2.jpg)
+![Couple's first dance in front of a gold gobo pattern on a purple uplit wall](wix:337130_93a5d2b82c2a4f418c791f8edd624bdc~mv2.jpg)
 
 First dance at the Hilton in Short Pump
 

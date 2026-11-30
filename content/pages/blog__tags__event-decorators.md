@@ -12,7 +12,7 @@ items: ["/post/wedding-decorators-richmond"]
 
 # BLOG
 
-[![](wix:a16fb7_853f23c9d0174e60b66b901b2fe09a89~mv2.jpg)](/post/wedding-decorators-richmond)
+[![Mirrored disco balls and green foliage garland hanging under a white tent ceiling](wix:a16fb7_853f23c9d0174e60b66b901b2fe09a89~mv2.jpg)](/post/wedding-decorators-richmond)
 
 Mar 6, 20254 min read
 

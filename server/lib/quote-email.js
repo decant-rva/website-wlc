@@ -52,7 +52,6 @@ function tiles(chosen) {
 }
 
 // The owner's "When to book" scale, shared with the quote page: [months, range, outlook, bars lit out of six].
-// The scale has no entry for 1 to 2 months; the email shows that range as "Unlikely" (see quote-form-data.js).
 const WINDOWS = BOOKING_SCALE.map((r) => [r.months, r.emailLabel || r.label, r.outlook, r.bars]);
 const BAR = ['#E5383B', '#D6249F', '#FFB627', '#5E93FB', '#2FBF71', '#2FBF71'];
 

@@ -12,11 +12,11 @@ related: ["/post/using-decor-rentals-for-weddings", "/post/fairy-lights-weddings
 
 ![LED Wall classy with warm white colors will look good in pictures](wix:a16fb7_6da514fe4277499196a59a3595767afc~mv2.jpg)
 
-![](wix:a16fb7_fc0b507100d14d5f8454521265ef3fa6~mv2.jpg)
+![Illuminated square LED panels forming a depth illusion on a dark floor](wix:a16fb7_fc0b507100d14d5f8454521265ef3fa6~mv2.jpg)
 
 ![RED LED Dance Floor for a concert event](wix:a16fb7_843bce82816247059b42973b21935ca7~mv2.jpg)
 
-![](wix:a16fb7_eab40046b8744137a527cb9cbbea83a8~mv2.jpg)
+![Blue LED dance floor with pink reflections, purple DJ backdrop and vertical strip lighting](wix:a16fb7_eab40046b8744137a527cb9cbbea83a8~mv2.jpg)
 
 ![Multicolor light up dance floor](wix:a16fb7_6ab5de32fdd2426f8ac7f67fd8ff0f6c~mv2.jpg)
 
@@ -83,7 +83,7 @@ LED dance floors include a wiring loom that connects all the panels to the contr
 
 Our team handles the entire installation and breakdown. We'll arrive early to set up, test the system, and make sure everything is dialed in before your guests arrive. An experienced technician stays onsite throughout your event to operate the floor, adjust settings, and ensure everything runs flawlessly.
 
-![LED Dance Floor (6).jpg](wix:a16fb7_6ab5de32fdd2426f8ac7f67fd8ff0f6c~mv2.jpg)
+![Multicolor LED infinity dance floor with purple uplighting in wood-paneled banquet hall](wix:a16fb7_6ab5de32fdd2426f8ac7f67fd8ff0f6c~mv2.jpg)
 
 ### Why Choose an LED Dance Floor?
 

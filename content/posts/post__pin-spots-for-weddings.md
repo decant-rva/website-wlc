@@ -30,13 +30,13 @@ While [uplighting](/uplighting) for weddings may have a 25-50 degree beam angle,
 
 However, if you shine the light at the floor below you, the light pool almost covers your feet. As the distance between the pin spot and the object you are lighting expands, so does the light pool at the end of the beam. Correctly set up, pins can light just a centerpiece. Or, they can light up a table without hitting the floor around it.
 
-![](wix:337130_5639574e25384b6d969b5212898d8f0d~mv2.jpg)
+![Warm spotlight on wedding cake with brass candelabras in a dim banquet hall](wix:337130_5639574e25384b6d969b5212898d8f0d~mv2.jpg)
 
 Using pin spotting in the right way can be huge. Look how the lighting on the cake creates drama in this shot using shadow.
 
 Higher-end pin lights come with lenses you can adjust to get the perfect beam angle, much like changing the zoom on a projector. Otherwise, a light may have special filters that you can use to expand the beam.
 
-![](wix:337130_8b73608343de470793c21695e8561caf~mv2.jpg)
+![Purple uplighting on sheer drapes and dark curtain over a sweetheart table with candles](wix:337130_8b73608343de470793c21695e8561caf~mv2.jpg)
 
 Highlighting just the centerpiece can create a really cool effect
 
@@ -46,7 +46,7 @@ Highlighting just the centerpiece can create a really cool effect
 
 Pin spots need a severe angle for best results. Usually, lighting companies use tall boom pipes with liners that help them blend into the scenery. Lights can also be angled from balconies, ceilings, tent support structures, and more. The steep angle helps to isolate the light pools on just the tables or centerpieces. Markedly, the more intense the angle, the fewer shadows there will be. If a good angle is impossible, using two lights can make sure there are no harsh shadows. So, one spot is on each side of a table. Even a relatively low angle, will work.
 
-![](wix:337130_c6a662fedd2b4749995270730b392c22~mv2.jpg)
+![Purple uplighting on draped entrance and altar backdrop in formal indoor ceremony space](wix:337130_c6a662fedd2b4749995270730b392c22~mv2.jpg)
 
 Angles can be used to draw appropriate focus. For example, these lights drew focus to the bridal entrance.
 
