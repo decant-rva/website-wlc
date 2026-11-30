@@ -499,7 +499,7 @@ async function hanging(entry, trail, h) {
   }).join('');
   const head = pageHead(h.text, trail, { tag: h.tag, lede: entry.data.description, cls: 'hg-head' });
   const html = `${head}<section class="hg" aria-label="${esc(h.text)}"><ul class="hg-l">${lis}</ul><div class="actions hg-act"><a class="btn solid" href="/get-a-quote">Get A Quote</a><a class="btn" href="/catalog">Browse Catalog</a></div></section>${HANG_JS}`;
-  return { html, bodyClass: 'hgp' };
+  return { html, bodyClass: 'hgp', closing: false, quoteBar: false };
 }
 
 // ---- catalog sub-pages: a Markdown list of product links becomes a product grid
