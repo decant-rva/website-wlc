@@ -99,17 +99,6 @@ test('removeFromMix and leadMix', () => {
   assert.deepEqual(mix, ['a', 'b', 'c']);
 });
 
-test('sag hangs samples on a curved line, lowest in the middle', () => {
-  assert.deepEqual(M.sag(0), []);
-  assert.deepEqual(M.sag(1), [44]);
-  assert.deepEqual(M.sag(2), [32, 32]);
-  assert.deepEqual(M.sag(3, 10, 0), [5, 10, 5]);
-  // The curve is a sine, not a lookup of the cases above.
-  assert.deepEqual(M.sag(4, 20, 2), [10, 20, 20, 10]);
-  assert.deepEqual(M.sag(5), [16, 36, 44, 36, 16]);
-  assert.deepEqual(M.sag(2, 10, 0), [7, 7]);
-});
-
 test('the quote link carries the mix and reads back only real keys', () => {
   const href = M.quoteHref(['sheer|Ivory', 'premier|Black']);
   assert.equal(href, '/get-a-quote?drapes=sheer%7CIvory%2Cpremier%7CBlack');

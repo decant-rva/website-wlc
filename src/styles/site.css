@@ -2428,12 +2428,12 @@ picture>source{display:none}
 .dsw-hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.5rem;padding:0 1.5rem}
 .dsw-hd p{margin:0;font-size:.875rem;color:var(--slate)}
 .dsw-scroll{overflow-x:auto;overflow-y:hidden;padding:0 .75rem .4rem}
-.dsw-rope{position:relative;min-width:66rem;height:19rem}
+.dsw-rope{position:relative;min-width:66rem;height:21.5rem}
 .dsw-rope svg{position:absolute;left:0;top:0;width:100%;height:60px}
 .dsw-rope path{fill:none;stroke:#8A6A45;stroke-width:2.5}
 .dsw-ss{position:absolute;inset:0;display:flex;justify-content:space-around;align-items:flex-start}
-.dsw-ss>li{margin-top:var(--dy)}
-.dsw-s{display:block;width:6.5rem;padding:0;border:0;background:none;text-align:left}
+.dsw-ss>li{margin-top:var(--py)}
+.dsw-s{position:relative;display:block;width:6.5rem;padding:0;border:0;background:none;text-align:left}
 .dsw-hang{display:block;position:relative;transform:rotate(var(--r));transform-origin:50% 0;transition:transform .4s ease;filter:drop-shadow(0 6px 8px rgba(20,28,64,.25))}
 .dsw-pin{position:absolute;left:calc(50% - 7px);top:-8px;width:14px;height:30px;border-radius:3px;background:#C9A97A;box-shadow:inset -3px 0 0 rgba(0,0,0,.15);z-index:3}
 .dsw-on .dsw-pin{background:var(--amber)}
@@ -2443,7 +2443,15 @@ picture>source{display:none}
 .dsw-feel{display:block;margin-top:.5rem;font:700 .9375rem/1.15 Kalam,cursive;color:var(--slate)}
 .dsw-s.dsw-on .dsw-hang{animation:dsw-sway 3.2s ease-in-out infinite}
 .dsw-s.dsw-on .dsw-feel{color:#B51D87}
-@keyframes dsw-sway{0%,100%{transform:rotate(-2.5deg) translateY(14px)}50%{transform:rotate(2.5deg) translateY(14px)}}
+@keyframes dsw-sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+/* a fabric with no colors in the picked family drops off the line; its pin stays */
+.dsw-s.dsw-gone{cursor:default}
+.dsw-gone .dsw-hang{transform:translateY(6rem) rotate(var(--fall));opacity:.5;filter:grayscale(.5) drop-shadow(0 3px 4px rgba(20,28,64,.2))}
+.dsw-gone .dsw-feel{position:absolute;left:-.5rem;right:-.5rem;top:1.75rem;margin:0;text-align:center;color:var(--slate)}
+.dsw-fall .dsw-hang{animation:dsw-fall .7s cubic-bezier(.5,0,.75,.35) both}
+.dsw-rehang .dsw-hang{animation:dsw-rehang .6s ease-out both}
+@keyframes dsw-fall{from{transform:rotate(var(--r));opacity:1;filter:none}to{transform:translateY(6rem) rotate(var(--fall));opacity:.5}}
+@keyframes dsw-rehang{from{transform:translateY(6rem) rotate(var(--fall));opacity:.5}65%{transform:translateY(-.3rem) rotate(var(--r));opacity:1}to{transform:rotate(var(--r))}}
 .dsw-fn{margin:0;padding:0 1.5rem;font-size:.9375rem}
 .dsw .dsw-fn .dsw-k{font-size:1rem;color:#B51D87}
 /* color families */
@@ -2534,4 +2542,4 @@ picture>source{display:none}
   .dsw-none{position:static}
   .dsw-pv{height:16rem}
 }
-@media(prefers-reduced-motion:reduce){.dsw-s.dsw-on .dsw-hang{animation:none;transform:translateY(14px)}.dsw-hang,.dsw-c,.dsw-cb,.dsw-tab{transition:none}}
+@media(prefers-reduced-motion:reduce){.dsw-s.dsw-on .dsw-hang,.dsw-fall .dsw-hang,.dsw-rehang .dsw-hang{animation:none}.dsw-hang,.dsw-c,.dsw-cb,.dsw-tab{transition:none}}

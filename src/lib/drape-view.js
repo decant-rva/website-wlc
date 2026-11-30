@@ -2,7 +2,8 @@
 // calls them for the first render, and the page script (which inlines this file with its
 // `export` keywords removed) calls them again after each tap. M is src/lib/drape-model.js.
 //
-// st = { fab: 'all' | fabric id, fam: family index, sel: pair key | null, mix: [pair keys], light: index }
+// st = { fab: 'all' | fabric id, fam: family index, sel: pair key | null, mix: [pair keys], light: index,
+//        fresh: { fall: [fabric ids], hang: [fabric ids] } (only on the render right after a family change) }
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -20,13 +21,22 @@ const tx = (fabric, hex, sheer, extra = '') => `class="dsw-tx dsw-t-${esc(fabric
 
 function line(M, data, st) {
   const items = [{ id: 'all', name: 'All fabrics', feel: 'a bit of everything' }, ...data.fabrics];
-  const dy = M.sag(items.length);
-  const stripes = `linear-gradient(90deg,${data.fabrics.map((f, k) => `${data.colors[f.sample]} ${(k * 100 / data.fabrics.length).toFixed(1)}% ${((k + 1) * 100 / data.fabrics.length).toFixed(1)}%`).join(',')})`;
-  const lis = items.map((f, i) => {
-    const on = f.id === st.fab;
-    const n = f.id === 'all' ? '' : ` · ${f.colors.length}`;
-    const cloth = f.id === 'all' ? `class="dsw-tx dsw-t-all" style="--c:${stripes}"` : tx(f.id, data.colors[f.sample], f.sheer);
-    return `<li style="--dy:${dy[i]}px;--r:${on ? 0 : TILTS[i % TILTS.length]}deg"><button type="button" class="dsw-s${on ? ' dsw-on' : ''}" data-act="fab" data-v="${esc(f.id)}"${pressed(on)}><span class="dsw-hang"><span class="dsw-pin"></span><span ${cloth.replace('class="', 'class="dsw-cl ')}><span class="dsw-fold"></span><span class="dsw-tag">${esc(f.name)}${n}</span></span></span><span class="dsw-feel">${esc(f.feel)}</span></button></li>`;
+  const n = items.length;
+  const famName = data.families[st.fam].name.toLowerCase();
+  const fresh = st.fresh || { fall: [], hang: [] };
+  const stripes = `linear-gradient(90deg,${data.fabrics.map((x, k) => `${data.colors[x.sample]} ${(k * 100 / data.fabrics.length).toFixed(1)}% ${((k + 1) * 100 / data.fabrics.length).toFixed(1)}%`).join(',')})`;
+  const lis = items.map((x, i) => {
+    // The rope is the SVG curve y = 14 + 96·u(1 − u) px, u = x / width. The samples are spaced
+    // evenly (space-around), so sample i's pin is at u = (i + 0.5) / n; its centre goes on the rope.
+    const u = (i + 0.5) / n;
+    const py = Math.round(14 + 96 * u * (1 - u)) - 7;
+    // A fabric with no colors in the picked family drops off the line; its pin stays.
+    const gone = x.id !== 'all' && M.fabricCount(data, st.fam, x.id) === 0;
+    const on = !gone && x.id === st.fab;
+    const cls = ['dsw-s', on && 'dsw-on', gone && 'dsw-gone', fresh.fall.includes(x.id) && 'dsw-fall', fresh.hang.includes(x.id) && 'dsw-rehang'].filter(Boolean).join(' ');
+    const count = x.id === 'all' ? '' : ` · ${x.colors.length}`;
+    const cloth = x.id === 'all' ? `class="dsw-tx dsw-t-all" style="--c:${stripes}"` : tx(x.id, data.colors[x.sample], x.sheer);
+    return `<li style="--py:${py}px;--r:${on ? 0 : TILTS[i % TILTS.length]}deg;--fall:${i % 2 ? 11 : -9}deg"><button type="button" class="${cls}" data-act="fab" data-v="${esc(x.id)}"${gone ? ' disabled' : pressed(on)}><span class="dsw-pin"></span><span class="dsw-hang"><span ${cloth.replace('class="', 'class="dsw-cl ')}><span class="dsw-fold"></span><span class="dsw-tag">${esc(x.name)}${count}</span></span></span><span class="dsw-feel">${esc(gone ? `none in ${famName}` : x.feel)}</span></button></li>`;
   }).join('');
   const f = data.fabrics.find((x) => x.id === st.fab);
   const note = f

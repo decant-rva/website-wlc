@@ -19,11 +19,17 @@ const CONTROLLER = `
 const M={${NAMES.join(',')}};
 const root=document.getElementById('dsw'),D=JSON.parse(document.getElementById('dsw-data').textContent);
 let st={...START};
+// Fabrics with no colors in a family (they drop off the line).
+const gone=(s)=>D.fabrics.filter((f)=>M.fabricCount(D,s.fam,f.id)===0).map((f)=>f.id);
 root.addEventListener('click',(e)=>{
   const b=e.target.closest('[data-act]');if(!b||!root.contains(b))return;
   const a=b.dataset.act,v=b.dataset.v;
+  if(b.disabled)return;
   if(a==='fab')st={...st,fab:v};
-  else if(a==='fam')st={...st,fam:Number(v)};
+  else if(a==='fam'){
+    const was=gone(st),fam=Number(v),fab=st.fab!=='all'&&M.fabricCount(D,fam,st.fab)===0?'all':st.fab,next={...st,fam,fab},now=gone(next);
+    st={...next,fresh:{fall:now.filter((x)=>!was.includes(x)),hang:was.filter((x)=>!now.includes(x))}};
+  }
   else if(a==='sel')st={...st,sel:v};
   else if(a==='add')st={...st,mix:M.addToMix(st.mix,v)};
   else if(a==='rm')st={...st,mix:M.removeFromMix(st.mix,v)};
@@ -31,6 +37,7 @@ root.addEventListener('click',(e)=>{
   else if(a==='light')st={...st,light:Number(v)};
   else return;
   root.innerHTML=swatchbookInner(M,D,st);
+  st={...st,fresh:null};
   // Keep keyboard focus on the control that was used, or the nearest one that can take it
   // ("Add to my mix" is disabled once the color is in the mix, so focus moves to "Send my mix").
   const ok=':not([disabled])',same=root.querySelector('button[data-act="'+a+'"][data-v="'+CSS.escape(v)+'"]'+ok)||root.querySelector('button[data-act="'+a+'"]'+ok)||root.querySelector('.dsw-send');

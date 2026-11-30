@@ -94,12 +94,6 @@ export function leadMix(mix, key) {
   return [key, ...mix.filter(k => k !== key)];
 }
 
-export function sag(count, depth = 40, base = 4) {
-  const res = [];
-  for (let i = 0; i < count; i++) res.push(Math.round(base + depth * Math.sin(Math.PI * (i + 0.5) / count)));
-  return res;
-}
-
 export function quoteHref(mix) {
   return mix.length ? `/get-a-quote?drapes=${encodeURIComponent(mix.join(','))}` : '/get-a-quote';
 }
