@@ -44,8 +44,6 @@ There are three main types of string lighting used for weddings and special even
 
 ![Meteor Shower String Lights White Background](wix:a16fb7_d595190a375c4dc0862390d0d60051af~mv2.jpg)
 
-![twinkle lighting curtain  or fairy lighting curtain](wix:a16fb7_250f499a759340fd9beb154a046cafd2~mv2.png)
-
 ![icicle christmas twinkle light rental and setup for events and weddings](wix:a16fb7_b2314cdaf9394552ba8344430413d33e~mv2.jpg)
 
 ![Christmas light twinkle light string garland rental for events](wix:a16fb7_302e8e2797a64541a00f73fc3397a806~mv2.jpg)
@@ -85,10 +83,6 @@ Spanish Moss Lighting - A twinkle light garland with tight clusters of mini ligh
 RGB Festoons - string lights with individually controlable colorful bulbs, great for effects and "Alive" looks.
 
 Icicle Twinkle Lights - classic icicle christmas lights for even more robust twinkle light canopies and specialty use.
-
-![Fairy light curtain](wix:a16fb7_7eafece117674bf8a02106a5477b472c~mv2.jpeg)
-
-Photo: Tyler Bray Wedding Photography
 
 [LED Lighting Catalog](/led-lighting-catalog)
 
