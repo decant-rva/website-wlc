@@ -327,7 +327,8 @@ function reviews(entry, trail, h) {
 const isPhoto = (b) => b[0] === 'img' && !/\.(png|svg|gif)$/i.test(b[1]) && Boolean(photos[b[1]]);
 const splitFirst = (x) => { const a = x.split(/(?<=[.!?])\s+/); return [a[0], a.slice(1).join(' ')]; };
 // below: markup placed under the copy panels, above the buttons (the strands of lights on /string-lighting).
-async function service(entry, trail, h, { below = '' } = {}) {
+// lead: picks the panels that stay above that markup; the others follow it. Without it, every panel stays above.
+async function service(entry, trail, h, { below = '', lead = () => true } = {}) {
   const entries = await allEntries();
   const d = entry.data;
   const bl = blocks(entry.body).filter((b) => !(b[0] === 'h' && b[1] === 1));
@@ -366,19 +367,21 @@ async function service(entry, trail, h, { below = '' } = {}) {
     if (open) open.body.push(b); else if (panels.length) panels[panels.length - 1].body.push(b); else panels.push({ title: '', body: [b] });
   }
   const fig = (x) => `<figure class="fig"><span class="bq-im">${pic(x[1], { alt: '', sizes: '(min-width: 62rem) 34rem, 100vw' })}</span>${cleanAlt(x[2]) ? `<figcaption>${esc(cleanAlt(x[2]))}</figcaption>` : ''}</figure>`;
-  const chapters = panels.map((p, k) => {
+  const chapter = (p, k) => {
     const photo = side[k];
     const body = `<div class="prose post bp">${p.title ? `<h3>${inline(p.title)}</h3>` : ''}${prose(p.body)}</div>`;
     return photo
       ? `<section class="bq-ch has"><div class="bq-in">${body}<div class="bq-ph">${fig(photo)}</div></div></section>`
       : `<section class="bq-ch"><div class="bq-in">${body}</div></section>`;
-  }).join('');
+  };
+  // Each panel keeps the photo it had before any were moved under the markup.
+  const group = (keep) => { const o = panels.map((p, k) => (keep(p) ? chapter(p, k) : '')).join(''); return o ? `<div class="bq-chs">${o}</div>` : ''; };
   const filmHtml = film.length >= 3 ? `<div class="ab-film sv-film">${film.map((x, k) => pic(x[1], { alt: x[2], sizes: '(min-width: 62rem) 20vw, 50vw', eager: k === 0 })).join('')}</div>` : '';
   const tiles = d.facts?.length ? `<ol class="sv-tiles">${d.facts.map((x, k) => `<li><b>${k + 1}</b><p>${esc(x)}</p></li>`).join('')}</ol>` : '';
   const btns = `<div class="actions sv-act"><a class="btn solid" href="/get-a-quote">Get A Quote</a>${links.map((x) => `<a class="btn" href="${x[2]}">${esc(x[1])}</a>`).join('')}</div>`;
   const related = (d.related || []).map((p) => entries.get(p)).filter(Boolean);
   const rel = related.length ? `<section class="rel">${moreHeading ? `<h2>${inline(moreHeading)}</h2>` : ''}<ul class="posts">${related.map(postCard).join('')}</ul></section>` : '';
-  const html = `${pageHead(h.text, trail, { lede, tag: h.tag })}${filmHtml}${tiles}<div class="bq-chs">${chapters}</div>${below}${btns}${rel}`;
+  const html = `${pageHead(h.text, trail, { lede, tag: h.tag })}${filmHtml}${tiles}${group(lead)}${below}${group((p) => !lead(p))}${btns}${rel}`;
   return { html, bodyClass: 'sv sv9 sv11 bpp bq bq8', closing: false };
 }
 const SERVICE_PATHS = new Set(site.nav.find((n) => n.label === 'Services').children.map((c) => c.href));
@@ -604,7 +607,7 @@ export function venuePage(v) {
 const BY_PATH = {
   '/': home,
   '/services': services,
-  '/string-lighting': async (entry, trail, h) => service(entry, trail, h, { below: stringLights(await allEntries()) }),
+  '/string-lighting': async (entry, trail, h) => service(entry, trail, h, { below: stringLights(await allEntries()), lead: (p) => p.title === 'String Lighting' }),
   '/reviews': reviews,
   '/venue': venues,
   // The old page listed 36 venues by a cover photo each; the previous host no longer serves 31 of those.
