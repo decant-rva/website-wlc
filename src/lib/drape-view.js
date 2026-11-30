@@ -40,9 +40,9 @@ function families(M, data, st) {
     const on = i === st.fam;
     const all = M.fan(data, i);
     const grad = `linear-gradient(90deg,${all.map((p) => p.hex).join(',')})`;
-    return `<li><button type="button" class="dsw-fam${on ? ' dsw-on' : ''}" data-act="fam" data-v="${i}"${pressed(on)}><span class="dsw-gr" style="--g:${grad}"></span><span class="dsw-fl">${esc(g.name)} <b>${M.fabricCount(data, i, st.fab)}</b></span></button></li>`;
+    return `<li><button type="button" class="dsw-tab${on ? ' dsw-on' : ''}" data-act="fam" data-v="${i}"${pressed(on)}><span class="dsw-gr" style="--g:${grad}"></span><span class="dsw-fl">${esc(g.name)} <b>${M.fabricCount(data, i, st.fab)}</b></span></button></li>`;
   }).join('');
-  return `<div class="dsw-fams"><h2 class="dsw-k">pick a color family</h2><ul>${lis}</ul></div>`;
+  return `<div class="dsw-fams"><h2 class="dsw-k">pick a color family</h2><ul class="dsw-tabs">${lis}</ul></div>`;
 }
 
 /** The pair the fan and detail card show: the one picked, if it is in this fan, else the first. */
@@ -54,10 +54,14 @@ export function current(M, data, st) {
 function stage(M, data, st) {
   const { list, sel } = current(M, data, st);
   const angles = M.fanAngles(list.length);
+  // Each chip turns about a point 60 px above the fan's bottom; its label sits 318 px out (362 px when lifted).
+  // The tap target is a 44 px button there, so neighbouring targets never overlap (WCAG 2.5.8).
+  const at = (a, lifted) => { const r = lifted ? 362 : 318, t = a * Math.PI / 180; return [Math.round(r * Math.sin(t)), Math.round(60 + r * Math.cos(t))]; };
   const chips = list.map((p, i) => {
     const on = sel && p.key === sel.key;
     const m = st.mix.indexOf(p.key);
-    return `<button type="button" class="dsw-c${on ? ' dsw-on' : ''}" style="--a:${angles[i]}deg;--z:${on ? 99 : i}" data-act="sel" data-v="${esc(p.key)}"${pressed(on)} aria-label="${esc(`${p.color}, ${p.fabricName}`)}"><span class="dsw-cn">${esc(p.color)}<small>${esc(p.fabricName)}</small></span><span ${tx(p.fabric, p.hex, p.sheer, ' dsw-cs')}></span>${m >= 0 ? `<span class="dsw-cm">${m + 1}</span>` : ''}<span class="dsw-rv"></span></button>`;
+    const [bx, by] = at(angles[i], on);
+    return `<div class="dsw-ci" style="--a:${angles[i]}deg;--z:${on ? 99 : i};--bx:${bx}px;--by:${by}px"><div class="dsw-c${on ? ' dsw-on' : ''}" data-act="sel" data-v="${esc(p.key)}" aria-hidden="true"><span class="dsw-cn">${esc(p.color)} <small>${esc(p.fabricName)}</small></span><span ${tx(p.fabric, p.hex, p.sheer, ' dsw-cs')}></span>${m >= 0 ? `<span class="dsw-cm">${m + 1}</span>` : ''}<span class="dsw-rv"></span></div><button type="button" class="dsw-cb" data-act="sel" data-v="${esc(p.key)}"${pressed(on)}><span class="dsw-sr">${esc(`${p.color}, ${p.fabricName}${m >= 0 ? `, number ${m + 1} in your mix` : ''}`)}</span></button></div>`;
   }).join('');
   const fabName = (data.fabrics.find((f) => f.id === st.fab) || {}).name;
   const fan = list.length ? chips : `<p class="dsw-none">No ${esc(fabName)} in ${esc(data.families[st.fam].name.toLowerCase())}. Try another family, or all fabrics.</p>`;
@@ -93,7 +97,7 @@ function looks(M, data, st) {
 
 /** Everything inside the swatchbook's root element; the page script swaps this on each tap. */
 export function swatchbookInner(M, data, st) {
-  return `${families(M, data, st)}${line(M, data, st)}${stage(M, data, st)}${mixPanel(M, data, st)}${looks(M, data, st)}`;
+  return `<div class="dsw-book">${families(M, data, st)}<div class="dsw-folder">${line(M, data, st)}${stage(M, data, st)}</div></div>${mixPanel(M, data, st)}${looks(M, data, st)}`;
 }
 
 export const START = { fab: 'all', fam: 0, sel: null, mix: [], light: 1 };

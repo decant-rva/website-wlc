@@ -31,8 +31,9 @@ root.addEventListener('click',(e)=>{
   else if(a==='light')st={...st,light:Number(v)};
   else return;
   root.innerHTML=swatchbookInner(M,D,st);
-  // Keep keyboard focus on the control that was used, or the nearest sensible one.
-  const same=root.querySelector('[data-act="'+a+'"][data-v="'+CSS.escape(v)+'"]')||root.querySelector('[data-act="'+a+'"]')||root.querySelector('.dsw-send');
+  // Keep keyboard focus on the control that was used, or the nearest one that can take it
+  // ("Add to my mix" is disabled once the color is in the mix, so focus moves to "Send my mix").
+  const ok=':not([disabled])',same=root.querySelector('button[data-act="'+a+'"][data-v="'+CSS.escape(v)+'"]'+ok)||root.querySelector('button[data-act="'+a+'"]'+ok)||root.querySelector('.dsw-send');
   if(same)same.focus({preventScroll:true});
 });`;
 
