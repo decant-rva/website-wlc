@@ -572,6 +572,7 @@ async function hanging(entry, trail, h) {
   const html = `${head}<section class="hg" aria-label="${esc(h.text)}"><ul class="hg-l">${lis}</ul><div class="actions hg-act"><a class="btn solid" href="/get-a-quote">Get A Quote</a><a class="btn" href="/catalog">Browse Catalog</a></div></section>${HANG_JS}`;
   return { html, bodyClass: 'hgp', closing: false, quoteBar: false };
 }
+
 // ---- stages: the stage builder under the page header, then the page's own words (vault decision D-029).
 // The drawn staging icon that opened the page is left out: the builder takes its place.
 function stages(entry, trail, h) {
@@ -581,6 +582,7 @@ function stages(entry, trail, h) {
 }
 // The quote form, plus the script that reads a stage sent from the builder.
 const quoteWithStage = async (entry, trail, h) => { const out = await quote(entry, trail, h); return { ...out, html: out.html + stageQuotePrefill() }; };
+
 // ---- lamp showroom: the lamps on the page stand side by side on the lit shelves of one cabinet, each cut out of its
 // photo so it sits on the shelf. The brass placard on the shelf edge links to the product page. The lights all come up
 // together when the cabinet scrolls into view, and a click on a lamp turns its light off or on (see lamp-showroom.js).
@@ -640,6 +642,8 @@ async function videoCatalog(entry, trail, h) {
   const chooser = `<section class="ws" data-place="${START.place}" data-light="${START.light}" data-crowd="${START.crowd}" data-pick="${r.pick}" aria-labelledby="ws-h"><div class="ws-in"><h3 id="ws-h">Which screen do you need?</h3><p class="ws-l">Answer three quick questions and we'll point you to the right one.</p><div class="ws-g"><form class="ws-q">${qs}<p class="ws-ds">Just need a welcome sign, a seating chart or a schedule on a screen? That's <a href="/product-page/digital-signage">Digital Signage</a>, and it can change on its own through the night.</p></form><div class="ws-v">${scene}${result}</div></div></div></section>${WS_JS}`;
   const html = out.html.replace('<ul class="prods">', `${chooser}<h3 class="ws-all">Or go straight to</h3><ul class="prods">`);
   return { ...out, html, bodyClass: `${out.bodyClass || ''} wsp`.trim() };
+}
+
 // ---- LED Lighting catalog: the page's Markdown list, as lights on a truss (src/lib/led-truss.js).
 // A list item that links to a product page is that product. A plain item is a light with no product page yet:
 // it gets a tile with no link, and its photo is public/img/led/<name as a slug>.webp if that file is there.
