@@ -2993,9 +2993,16 @@ ul.sf-tr.sf-in{list-style:none;padding:0 var(--gut)}
 .hg-l .qk-add,.ltr-l .qk-add{margin-top:.75rem}.hg-l .qk-add{padding:.5rem .6rem .4rem;font-size:.9375rem;gap:.4rem}.ltr-l .qk-add{width:100%;padding:.3rem .2rem;gap:.3rem;font-size:.8125rem}
 .sf .qk-add,.sl .qk-add{min-height:2.75rem;margin-top:.5rem;padding:.35rem .9rem;font-size:.9375rem}
 .sl-o .qk-add{margin:0 0 0 .9rem}
-.qk-cart{position:fixed;right:1rem;bottom:1rem;z-index:25;display:flex;align-items:center;gap:.6rem;min-height:3rem;padding:.4rem .6rem .4rem 1.1rem;background:var(--navy);color:var(--white);border:2px solid var(--white);font:700 1.0625rem/1 "League Spartan",sans-serif;text-decoration:none}
+.qk-cart{position:fixed;right:1.4rem;bottom:1rem;z-index:25;isolation:isolate;display:flex;align-items:stretch;min-height:3.25rem;color:var(--navy);font:700 1.0625rem/1 "League Spartan",sans-serif;text-decoration:none;filter:drop-shadow(0 3px 4px rgba(20,28,64,.3));transition:transform .2s}
 .qk-cart[hidden]{display:none}
-.qk-cart b{display:grid;place-items:center;min-width:2rem;height:2rem;padding:0 .4rem;background:var(--amber);color:var(--navy)}
+/* the slanted beam: amber, with the count on navy; the pale edge keeps it clear of the navy footer */
+.qk-cart::before,.qk-cart b::before{content:"";position:absolute;z-index:-1;inset:0;transform:skewX(-14deg)}
+.qk-cart::before{background:var(--amber);border:2px solid var(--white)}
+.qk-cart b::before{inset:2px;left:0;background:var(--navy)}
+.qk-cart span{display:flex;align-items:center;padding:.15rem 1rem 0 1.4rem}
+.qk-cart b{position:relative;display:grid;place-items:center;min-width:3.1rem;padding:.15rem .9rem 0;color:var(--white);font-size:1.1875rem}
+@media(hover:hover){.qk-cart:hover{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.qk-cart{transition:none}.qk-cart:hover{transform:none}}
 .qk-toast{position:fixed;left:50%;bottom:5rem;z-index:26;display:flex;align-items:center;gap:1rem;width:max-content;max-width:calc(100vw - 2rem);padding:.75rem 1rem;background:var(--navy);color:var(--white);border-left:6px solid var(--amber);transform:translateX(-50%);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
 .qk-toast.qk-show{opacity:1;visibility:visible}
 .qk-toast button{min-height:2.75rem;padding:0 .4rem;background:none;border:0;color:var(--amber);font:inherit;font-weight:700;white-space:nowrap;text-decoration:underline;cursor:pointer}
