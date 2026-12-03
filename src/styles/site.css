@@ -2976,7 +2976,7 @@ ul.sf-tr.sf-in{list-style:none;padding:0 var(--gut)}
 @media(min-width:64rem){.sr-l{--n:5;--bh:15.5rem}.sr-fl{--bh:26rem}}
 @media(hover:hover){.sr-edge:hover .sr-pl{box-shadow:0 0 1rem rgba(255,182,39,.7)}}
 @media(prefers-reduced-motion:reduce){.sr-bay::before,.sr-bay::after{transition:none}}
-/* ---- quote cart: buttons, the "My quote" link, the numbers on the service tiles, the item list ---- */
+/* ---- quote cart: buttons, the "Design Choices" link, the numbers on the service tiles, the item list ---- */
 /* practice colours, and the same colour deep enough to draw or write with on the cream */
 .qk-li{--pc:#5E93FB;--pd:#3C66BC;--pb:#5E93FB;--pn:var(--navy)}.qk-de{--pc:#2FBF71;--pd:#1D7650;--pb:#2FBF71;--pn:var(--navy)}.qk-av{--pc:#E5383B;--pd:#BC2F38;--pb:#D3282D;--pn:#fff}.qk-dr{--pc:#D6249F;--pd:#B01F89;--pb:#C81F94;--pn:#fff}
 .qk-add{display:none}

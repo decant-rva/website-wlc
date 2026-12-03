@@ -1,4 +1,4 @@
-// The quote cart in the browser. On every page: the "Add to my quote" buttons and the "My quote" link.
+// The quote cart in the browser. On every page: the "Add to my quote" buttons and the "Design Choices" link.
 // On /get-a-quote: the numbers on the service tiles and the list of picked items (#my-items).
 // The list is kept in this browser only (localStorage) until the form is sent.
 import * as C from '../lib/quote-cart.js';
@@ -26,7 +26,7 @@ const form = document.querySelector('form.quote:not(.subscribe)');
 const box = document.getElementById('my-items');
 const link = el('a', 'qk-cart');
 link.href = '/get-a-quote#my-items';
-link.append(el('span', '', 'My quote'), el('b'));
+link.append(el('span', '', 'Design Choices'), el('b'));
 if (!form) document.body.append(link);
 const toast = el('div', 'qk-toast');
 toast.setAttribute('role', 'status');
@@ -206,7 +206,7 @@ function drawForm() {
 function draw() {
   link.hidden = !list.length;
   link.lastChild.textContent = String(list.length);
-  link.setAttribute('aria-label', `My quote, ${list.length} ${list.length === 1 ? 'item' : 'items'}`);
+  link.setAttribute('aria-label', `Design Choices, ${list.length} ${list.length === 1 ? 'item' : 'items'}`);
   document.querySelectorAll('[data-qk]').forEach((b) => {
     const x = itemOf(b);
     b.setAttribute('aria-pressed', String(Boolean(x) && C.hasItem(list, x.id)));
