@@ -2976,3 +2976,68 @@ ul.sf-tr.sf-in{list-style:none;padding:0 var(--gut)}
 @media(min-width:64rem){.sr-l{--n:5;--bh:15.5rem}.sr-fl{--bh:26rem}}
 @media(hover:hover){.sr-edge:hover .sr-pl{box-shadow:0 0 1rem rgba(255,182,39,.7)}}
 @media(prefers-reduced-motion:reduce){.sr-bay::before,.sr-bay::after{transition:none}}
+/* ---- quote cart: buttons, the "My quote" link, the numbers on the service tiles, the item list ---- */
+/* practice colours, and the same colour deep enough to draw or write with on the cream */
+.qk-li{--pc:#5E93FB;--pd:#3C66BC;--pb:#5E93FB;--pn:var(--navy)}.qk-de{--pc:#2FBF71;--pd:#1D7650;--pb:#2FBF71;--pn:var(--navy)}.qk-av{--pc:#E5383B;--pd:#BC2F38;--pb:#D3282D;--pn:#fff}.qk-dr{--pc:#D6249F;--pd:#B01F89;--pb:#C81F94;--pn:#fff}
+.qk-add{display:none}
+.qk-js .qk-add{display:inline-flex}
+.btn.qk-add{gap:.5rem}
+.qk-add::before{content:"+";flex:none;font:700 1.35em/1 Arial,sans-serif}.qk-mini::before{font-size:1.5rem}.qk-mini[aria-pressed=true]::before{font-size:1.25rem}
+.qk-add[aria-pressed=true]::before{content:"\2713"}
+.qk-add .qk-in,.qk-add[aria-pressed=true] .qk-off{display:none}.qk-add[aria-pressed=true] .qk-in{display:inline}
+.qk-js .btn.qk-add[aria-pressed=true]{background:var(--navy);border-color:var(--amber);color:var(--white)}
+.prods li,.chp li,.pk-grid li,.sr-l>li{position:relative}
+.qk-mini{position:absolute;right:.5rem;top:.5rem;z-index:4;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;padding:0;border:2px solid var(--white);border-radius:50%;background:var(--navy);color:var(--white);cursor:pointer}
+.qk-mini:hover{background:var(--amber);color:var(--navy)}
+.qk-mini[aria-pressed=true]{background:var(--amber);border-color:var(--navy);color:var(--navy)}
+.hg-l .qk-add,.ltr-l .qk-add{margin-top:.75rem}.ltr-l .qk-add{width:100%;padding:.3rem .2rem;gap:.3rem;font-size:.8125rem}
+.sf .qk-add,.sl .qk-add{min-height:2.75rem;margin-top:.5rem;padding:.35rem .9rem;font-size:.9375rem}
+.sl-o .qk-add{margin:0 0 0 .9rem}
+.qk-cart{position:fixed;right:1rem;bottom:1rem;z-index:25;display:flex;align-items:center;gap:.6rem;min-height:3rem;padding:.4rem .6rem .4rem 1.1rem;background:var(--navy);color:var(--white);border:2px solid var(--white);font:700 1.0625rem/1 "League Spartan",sans-serif;text-decoration:none}
+.qk-cart[hidden]{display:none}
+.qk-cart b{display:grid;place-items:center;min-width:2rem;height:2rem;padding:0 .4rem;background:var(--amber);color:var(--navy)}
+.qk-toast{position:fixed;left:50%;bottom:5rem;z-index:26;display:flex;align-items:center;gap:1rem;width:max-content;max-width:calc(100vw - 2rem);padding:.75rem 1rem;background:var(--navy);color:var(--white);border-left:6px solid var(--amber);transform:translateX(-50%);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.qk-toast.qk-show{opacity:1;visibility:visible}
+.qk-toast button{min-height:2.75rem;padding:0 .4rem;background:none;border:0;color:var(--amber);font:inherit;font-weight:700;white-space:nowrap;text-decoration:underline;cursor:pointer}
+@media print{.qk-cart,.qk-toast{display:none}}
+/* service tiles: cream with the practice colour along the top, navy when chosen */
+.q6 .q5t .q5b{--tb:var(--white);padding:1rem .35rem 1.75rem;gap:.55rem;background:var(--tb);color:var(--navy);border:2px solid color-mix(in srgb,var(--pc) 45%,var(--white));border-top:6px solid var(--pc);transition:background-color .15s,color .15s}
+.q6 .q5t:hover .q5b{border-color:var(--pc)}
+.si{display:block;flex:none;overflow:visible;width:3.25rem;height:3.25rem;color:var(--pd)}
+.si-0{fill:var(--tb)}
+.q6 .q5t input:checked+.q5b{--tb:var(--navy);background:var(--navy);color:var(--white);border-color:var(--navy);border-top-color:var(--pc)}
+.q5t input:checked+.q5b .si{color:#A9CCFF}
+.q6 .q5t input:checked+.q5b::after{background:var(--pc);width:1.6rem;height:1.6rem}
+.qk-n{position:absolute;right:0;bottom:0;display:grid;place-items:center;min-width:1.75rem;height:1.75rem;padding:.1rem .35rem 0;background:var(--pb);color:var(--pn);font:800 1.1875rem/1 "League Spartan",sans-serif}
+.qk-n[hidden]{display:none}
+.q6 .q5t.qk-cur .q5b{box-shadow:0 0 0 2px var(--pc),0 0 18px 2px color-mix(in srgb,var(--pc) 70%,transparent)}
+/* the items picked around the site */
+.qk-box{padding:1rem 1.1rem 1.25rem;border-bottom:2px solid var(--navy);scroll-margin-top:1rem}
+.qk-box[hidden]{display:none}
+.qk-box h2{margin:0;font:800 1.35rem/1.1 "League Spartan",sans-serif;outline-offset:4px}
+.qk-box h2 b{display:inline-grid;place-items:center;min-width:1.8rem;height:1.8rem;margin-left:.35rem;padding:.1rem .3rem 0;background:var(--navy);color:var(--white);font-size:1.1rem}
+.quote .qk-say{min-height:1.5em;margin:.35rem 0 .25rem;font-size:.9375rem;color:var(--slate)}
+.qk-list,.qk-list ul{list-style:none;margin:0;padding:0}
+.qk-g+.qk-g{margin-top:1rem}
+.qk-g h3{margin:0 0 .5rem;padding-left:.6rem;border-left:6px solid var(--pc);font:700 1rem/1.2 "League Spartan",sans-serif}
+.qk-g ul{display:grid;gap:.6rem}
+.qk-card{display:grid;grid-template-columns:4rem minmax(0,1fr) auto;gap:.5rem .8rem;align-items:center;padding:.6rem;background:var(--mist);border:2px solid transparent;transition:box-shadow .25s,opacity .25s,border-color .25s}
+.qk-ph{width:4rem;height:4rem;background:#fff}
+.qk-ph:empty{background:var(--pc)}.qk-ph .si{width:100%;height:100%;padding:.5rem;--tb:#fff}
+.qk-ph img{width:100%;height:100%;object-fit:contain}
+.qk-t{min-width:0}
+.qk-nm{display:block;font-weight:500;line-height:1.25;overflow-wrap:anywhere}
+.qk-sp{display:block;margin-top:.15rem;font-size:.875rem;line-height:1.35;color:var(--slate)}
+.qk-side{display:flex;flex-direction:column;align-items:flex-end;gap:.2rem}
+.qk-q{display:flex;align-items:center;border:2px solid var(--navy)}
+.qk-q button{width:2.25rem;height:2.25rem;padding:0;background:none;border:0;color:var(--navy);font:700 1.2rem/1 "DM Sans",sans-serif;cursor:pointer}
+.qk-q button:hover{background:var(--navy);color:var(--white)}
+.qk-q b{min-width:2rem;text-align:center}
+.qk-x{min-height:1.75rem;padding:0 .2rem;background:none;border:0;color:var(--slate);font:inherit;font-size:.875rem;text-decoration:underline;cursor:pointer}
+.quote .qk-note{grid-column:1/-1;min-height:2.5rem;padding:.35rem .6rem;font-size:1rem;background:var(--white);border:1px solid var(--slate)}
+.qk-hot{border-color:var(--pc);box-shadow:0 0 0 1px var(--pc),0 0 22px 3px color-mix(in srgb,var(--pc) 65%,transparent)}
+.qk-dim{opacity:.55}.qk-dim:hover,.qk-dim:focus-within{opacity:1}
+.qk-lit .qk-hot{animation:qk-glow 1.8s ease-in-out 2}
+@keyframes qk-glow{50%{box-shadow:0 0 0 2px var(--pc),0 0 34px 8px color-mix(in srgb,var(--pc) 80%,transparent)}}
+@media(prefers-reduced-motion:reduce){.qk-lit .qk-hot{animation:none}.qk-card,.qk-toast,.q6 .q5t .q5b{transition:none}}
+@media(max-width:30rem){.qk-card{grid-template-columns:3rem minmax(0,1fr) auto}.qk-ph{width:3rem;height:3rem}.si{width:2.75rem;height:2.75rem}}

@@ -215,16 +215,16 @@ const REDRAW = `const el=document.querySelector('.sl');if(el){const S=[...el.que
  * The band of strands, placed between the copy panels on /string-lighting.
  * `pages` is the set (or map) of paths that exist; a name links to its product page only if it is there.
  */
-export function stringLights(pages) {
+export function stringLights(pages, button = () => '') {
   const link = (text, href) => (pages?.has(href) ? `<a href="${href}">${esc(text)}</a>` : esc(text));
   const groups = GROUPS.map((g) => {
     const solo = g.items.length === 1 && !g.items[0][1];
     const rows = g.items.map(([style, label, href]) => {
       const r = strand(style, 720);
       const name = label ? `${g.name}, ${label}` : g.name;
-      return `${label ? `<p class="sl-o">${link(label, href)}</p>` : ''}<svg class="sl-s" data-k="${style}" viewBox="0 0 ${r.w} ${r.h}" role="img" aria-label="${esc(`A strand of ${name}`)}">${r.html}</svg>`;
+      return `${label ? `<p class="sl-o">${link(label, href)}${button(href)}</p>` : ''}<svg class="sl-s" data-k="${style}" viewBox="0 0 ${r.w} ${r.h}" role="img" aria-label="${esc(`A strand of ${name}`)}">${r.html}</svg>`;
     }).join('');
-    return `<li><h2>${solo ? link(g.name, g.items[0][2]) : esc(g.name)}</h2>${rows}</li>`;
+    return `<li><h2>${solo ? link(g.name, g.items[0][2]) : esc(g.name)}</h2>${solo && button(g.items[0][2]) ? `<p class="sl-o">${button(g.items[0][2])}</p>` : ''}${rows}</li>`;
   }).join('');
   return `<section class="sl" aria-label="String lighting styles"><ul>${groups}</ul></section><script>(()=>{${strand.toString()};${REDRAW}})()</script>`;
 }

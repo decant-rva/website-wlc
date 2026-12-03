@@ -6,6 +6,8 @@
 export const SERVICE_GROUP = {
   Drapes: 'dr', 'Silk Florals & Trees': 'de', Decor: 'de', 'LED Dance Floor': 'de',
   Video: 'av', 'Live Audio': 'av', 'Special Effects': 'av',
+  // Not a tile on the form: stages picked from the catalog are listed under it.
+  Staging: 'av',
 };
 export const serviceGroup = (name) => SERVICE_GROUP[name] || 'li';
 

@@ -88,18 +88,15 @@ test('the page script parses, and a tap redraws the builder from the same model 
   assert.equal(page.root.innerHTML, before);
 });
 
-test('the quote form script fills the details box from ?stage= and leaves typed text alone', () => {
+test('the quote form script turns ?stage= into a quote item and leaves the details box alone', () => {
   const [src] = scripts(stageQuotePrefill());
-  const a = fakePage('?stage=79e780-8-black');
-  vm.runInNewContext(src, a.ctx);
-  assert.equal(a.details.value, M.quoteText(START));
-  const b = fakePage('?stage=79e780-8-black');
-  b.details.value = 'We have a band.';
-  vm.runInNewContext(src, b.ctx);
-  assert.equal(b.details.value, 'We have a band.');
+  const run = (query) => { const p = fakePage(query); p.ctx.window = p.ctx; vm.runInNewContext(src, p.ctx); return p; };
+  const a = run('?stage=79e780-8-black');
+  assert.equal(a.details.value, '');
+  assert.equal(JSON.stringify(a.ctx.qkQueue), JSON.stringify([{ id: 'stage:79e780-8-black', name: 'Stage', service: 'Staging', href: '/stages', spec: '16 x 12 ft footprint, 192 sq ft (12 squares of 4 x 4 ft), 8 in high, black skirt. Plan, back wall at the top: .####. / .####. / .####. / ......', one: true }]));
   for (const bad of ['', '?stage=', '?stage=<script>alert(1)</script>', '?stage=000000-8-black', '?other=1']) {
-    const c = fakePage(bad);
-    vm.runInNewContext(src, c.ctx);
+    const c = run(bad);
+    assert.equal(c.ctx.qkQueue, undefined, bad);
     assert.equal(c.details.value, '', bad);
   }
 });

@@ -9,7 +9,7 @@ import { safePhoto } from '../server/lib/images.js';
 import { build } from '../server/server.js';
 import { migrate, quoteStore } from '../server/lib/store.js';
 import nodemailer from 'nodemailer';
-import { deliver, retryPass, backoff, quoteMessage, sendEmail } from '../server/lib/deliver.js';
+import { deliver, retryPass, backoff, intakeDetails, postIntake, quoteMessage, sendEmail } from '../server/lib/deliver.js';
 import { LEASE_MS } from '../server/lib/store.js';
 import { quoteEmail, daysUntil } from '../server/lib/quote-email.js';
 import { validate, newYorkDate, formWithErrors, TRAP_FIELD } from '../server/quote.js';
@@ -656,4 +656,55 @@ test('posts refused for coming too often are not counted against the address', a
   for (let i = 0; i < 24; i++) codes.push((await post(app, { ...good, email: 'x' }, '10.0.0.44')).statusCode);
   assert.deepEqual(codes.slice(0, 20), Array(20).fill(422));
   assert.deepEqual(codes.slice(20), [429, 429, 429, 429]);
+});
+
+// The quote cart (items picked around the site).
+const ITEMS = [{ id: 'x', name: 'Remy <b>', service: 'Decor Lighting', href: '/product-page/remy', spec: '12 in', qty: 2, note: 'by the bar' }, { name: 'Stage', service: 'Staging', spec: '16 x 12 ft' }];
+
+test('picked items are saved, put in the email and added to what GigFriend gets', async () => {
+  const { app, pool, sent } = await setup();
+  assert.equal((await post(app, { ...good, items: JSON.stringify(ITEMS) })).statusCode, 303);
+  await settle();
+  const row = (await pool.query('SELECT * FROM quote_submissions')).rows[0];
+  assert.equal(row.details, good.details, 'what the visitor wrote is kept as it was');
+  assert.deepEqual(JSON.parse(row.items).map((x) => [x.name, x.qty]), [['Remy <b>', 2], ['Stage', 1]]);
+  assert.equal(sent.email.length, 1);
+  const { text, html } = quoteEmail(row);
+  assert.match(text, /\nItems: 2 x Remy <b> \(Decor Lighting\), 12 in\. Note: by the bar\n {2}1 x Stage \(Staging\), 16 x 12 ft$/);
+  assert.ok(html.includes('Items picked (2)') && html.includes('https://www.weddinglightingco.com/product-page/remy') && html.includes('Remy &lt;b&gt;') && !html.includes('Remy <b>'));
+  assert.equal(intakeDetails(row), `${good.details}\n\nItems picked on the website:\n2 x Remy <b> (Decor Lighting), 12 in. Note: by the bar\n1 x Stage (Staging), 16 x 12 ft`);
+  assert.equal(intakeDetails({ details: 'Hi', items: '' }), 'Hi');
+  assert.equal(intakeDetails({ details: 'Hi' }), 'Hi');
+});
+
+test('the intake post carries the items in the details field it already had', async () => {
+  process.env.LEAD_INTAKE_URL = 'https://intake.example/lead'; process.env.LEAD_INTAKE_SECRET = 'test';
+  let body;
+  await postIntake({ name: 'A', details: 'Hi', items: JSON.stringify(ITEMS) }, async (_, o) => { body = JSON.parse(o.body); return { ok: true }; });
+  delete process.env.LEAD_INTAKE_URL; delete process.env.LEAD_INTAKE_SECRET;
+  assert.match(body.details, /^Hi\n\nItems picked on the website:\n2 x Remy/);
+  assert.ok(!('items' in body), 'no new field GigFriend does not know');
+});
+
+test('an item list that cannot be read never costs us the request', async () => {
+  for (const items of ['{', '5', '[null]', 'x'.repeat(90000)]) {
+    const { app, pool } = await setup();
+    assert.equal((await post(app, { ...good, items })).statusCode, 303);
+    await settle();
+    assert.equal((await pool.query('SELECT items FROM quote_submissions')).rows[0].items, '');
+  }
+});
+
+test('a full list with long notes fits, and the same request with other items is not a repeat', async () => {
+  const { app, pool } = await setup();
+  const big = JSON.stringify(Array.from({ length: 40 }, (_, i) => ({ id: `/product-page/${i}`, name: `Item ${i}`, service: 'Decor', href: `/product-page/${i}`, spec: 's'.repeat(300), note: '\u00e9'.repeat(300) })));
+  const b = '----t';
+  const part = (n, v) => `--${b}\r\nContent-Disposition: form-data; name="${n}"\r\n\r\n${v}\r\n`;
+  const send = (items) => app.inject({ method: 'POST', url: '/api/quote', payload: `${Object.entries({ ...good, items }).map(([k, v]) => part(k, v)).join('')}--${b}--\r\n`, headers: { 'content-type': `multipart/form-data; boundary=${b}` } });
+  assert.equal((await send(big)).statusCode, 303);
+  assert.equal((await send(big)).statusCode, 303);
+  assert.equal((await send(JSON.stringify(ITEMS))).statusCode, 303);
+  await settle();
+  const { rows } = await pool.query('SELECT items FROM quote_submissions ORDER BY id');
+  assert.deepEqual(rows.map((r) => JSON.parse(r.items).length), [40, 2]);
 });

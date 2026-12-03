@@ -22,6 +22,7 @@ import multipart from '@fastify/multipart';
 import { deliver, retryPass } from './lib/deliver.js';
 import { safePhoto } from './lib/images.js';
 import { setServiceList } from './lib/quote-email.js';
+import { parseItems } from './lib/quote-items.js';
 import { LATE_AFTER_MS } from './lib/store.js';
 
 const MAX_FILES = 5;
@@ -55,6 +56,7 @@ export function validate(f) {
     name: oneLine(f.name, 200), email: oneLine(f.email, 200), eventDate: oneLine(f.eventDate, 40),
     howDidYouFindUs: oneLine(f.howDidYouFindUs, 300), venue: oneLine(f.venue, 300), details: clean(f.details, 5000),
     services: [].concat(f.services || []).map((x) => oneLine(x, 80)).filter(Boolean).slice(0, 20),
+    items: parseItems(f.items),
   };
   const bad = {};
   if (!s.name) bad['q-name'] = 'Enter your full name.';
@@ -157,7 +159,7 @@ export function registerQuote(app, { dist, store, deliverOpts = {}, fetchFn = fe
   // Every answer and every photo is part of the key: a second request that adds photos or
   // corrects the venue is a new request, not a repeat.
   const contentKey = (s, uploads) => {
-    const h = crypto.createHash('sha256').update(JSON.stringify([s.email, s.name, s.eventDate, s.venue, s.howDidYouFindUs, s.details, s.services]));
+    const h = crypto.createHash('sha256').update(JSON.stringify([s.email, s.name, s.eventDate, s.venue, s.howDidYouFindUs, s.details, s.services, s.items]));
     for (const u of uploads) h.update(crypto.createHash('sha256').update(u).digest());
     return h.digest('hex');
   };
@@ -197,14 +199,14 @@ export function registerQuote(app, { dist, store, deliverOpts = {}, fetchFn = fe
   };
 
   // The form posts multipart. A plain urlencoded post is accepted too.
-  app.addContentTypeParser('application/x-www-form-urlencoded', { parseAs: 'string', bodyLimit: 100000 }, (req, body, done) => {
+  app.addContentTypeParser('application/x-www-form-urlencoded', { parseAs: 'string', bodyLimit: 400000 }, (req, body, done) => {
     const out = {};
     for (const [k, v] of new URLSearchParams(body)) {
       if (k === 'services') (out.services ||= []).push(v); else out[k] = v;
     }
     done(null, out);
   });
-  app.register(multipart, { limits: { fileSize: MAX_FILE_BYTES, files: MAX_FILES, fields: 40, fieldSize: 20000 } });
+  app.register(multipart, { limits: { fileSize: MAX_FILE_BYTES, files: MAX_FILES, fields: 40, fieldSize: 100000 } });
 
   // The bytes a request holds are given back only when its handler has finished (photos decoded
   // and saved, or refused), not when the visitor hangs up: the handler keeps the photos in memory
@@ -265,6 +267,7 @@ export function registerQuote(app, { dist, store, deliverOpts = {}, fetchFn = fe
     }
 
     const { s, bad } = validate(fields);
+    if (fields.items && !s.items.length) req.log.warn('quote request: the item list could not be read; the request goes on without it');
     const tooMany = `Send up to ${MAX_FILES} photos of ${MAX_FILE_BYTES / 1024 / 1024} MB or less each.`;
     if (Object.keys(bad).length || tooBig) return html(422, formWithErrors(page('get-a-quote'), s, bad, tooBig ? tooMany : ''));
     if (busy) {

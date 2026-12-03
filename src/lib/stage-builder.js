@@ -45,11 +45,11 @@ export function stageBuilder() {
   return `<section class="stg" id="stg" aria-label="Stage builder">${stageInner(M, START)}</section><script>${script}</script>`;
 }
 
-// On /get-a-quote: a link from the builder (?stage=…) fills in the details box, if it is still
-// empty. Anything the builder did not write is ignored (parseStage returns null).
+// On /get-a-quote: a link from the builder (?stage=…) becomes an item in the quote
+// (src/scripts/quote-cart.js reads window.qkQueue). Anything the builder did not write is ignored (parseStage returns null).
 export function stageQuotePrefill() {
   return `<script>(()=>{${inlined('src/lib/stage-model.js')}
 const st=parseStage(new URLSearchParams(location.search).get('stage'));if(!st)return;
 const text=quoteText(st);if(!text)return;
-const t=document.querySelector('textarea[name="details"]');if(t&&!t.value.trim())t.value=text;})()</script>`;
+(window.qkQueue=window.qkQueue||[]).push({id:'stage:'+encodeStage(st),name:'Stage',service:'Staging',href:'/stages',spec:text.replace(/^Stage from the stage builder: /,'').replace(/\\n(Plan, back wall at the top)[^\\n]*\\n/,' $1: ').replace(/\\n/g,' / '),one:true})})()</script>`;
 }

@@ -16,6 +16,8 @@ import { silkFlorals } from './silk-florals.js';
 import { drapeSwatchbook, quotePrefill } from './drape-swatchbook.js';
 import { QUESTIONS, SCREENS, START, pickScreen } from './which-screen.js';
 import { ledTruss, slug } from './led-truss.js';
+import { addButton, productButton, productService, thumb } from './quote-services.js';
+import { serviceIcon } from './service-icons.js';
 import { FLOOR_LAMPS, FULL_HEIGHT, LAMP_BOX, LAMP_LIFT, SHOWROOM_JS, SHOWROOM_PATH, heightInches, lampCut, placard, standHeight } from './lamp-showroom.js';
 
 const sentences = (s) => s.split(/(?<=[.?!])\s+/);
@@ -34,16 +36,17 @@ function postCard(entry) {
   return `<li><a href="${d.path}">${id ? pic(id, { alt: '', sizes: '(min-width: 62rem) 24rem, 100vw' }) : ''}<span class="ct"><span class="cd">${date}</span><span class="cn">${esc(d.h1[0] || d.title)}</span><span class="cs">${esc(d.description)}</span></span></a></li>`;
 }
 
-function productCard(entry) {
+function productCard(entry, entries) {
   const d = entry.data;
   const id = cardPhoto(entry);
   const name = d.h1[0] || d.title.split(' | ')[0];
-  return `<li><a href="${d.path}">${id ? pic(id, { alt: '', sizes: '(min-width: 62rem) 18rem, 50vw' }) : '<span class="noimg"></span>'}<span class="cn">${esc(name)}</span></a></li>`;
+  return `<li><a href="${d.path}">${id ? pic(id, { alt: '', sizes: '(min-width: 62rem) 18rem, 50vw' }) : '<span class="noimg"></span>'}<span class="cn">${esc(name)}</span></a>${productButton(entry, entries, { mini: true })}</li>`;
 }
 
 // ---- product: fixture in a pool of light, name and buttons beside it, description and specs below
 const SPEC = /\s*(Dimensions|Weight \(lbs\)|Color|Bulbs|Power|Wattage)\s+/;
-function product(entry, trail, h) {
+async function product(entry, trail, h) {
+  const add = productButton(entry, await allEntries());
   const bl = blocks(entry.body);
   const img = bl.find((b) => b[0] === 'img');
   let specs = '';
@@ -58,7 +61,7 @@ function product(entry, trail, h) {
     } else keep.push(b);
   }
   const h1 = `<${h.tag}${h.tag === 'h1' ? '' : ' class="h1"'}>${inline(h.text)}</${h.tag}>`;
-  const actions = '<div class="actions"><a class="btn solid" href="/get-a-quote">Get A Quote</a><a class="btn" href="/catalog">Browse Catalog</a></div>';
+  const actions = '<div class="actions"><a class="btn solid" href="/get-a-quote">Get A Quote</a>' + add + '<a class="btn" href="/catalog">Browse Catalog</a></div>';
   const photo = img ? `<figure class="px-pool">${pic(img[1], { alt: img[2], sizes: '(min-width: 62rem) 30rem, 22rem', eager: true })}</figure>` : '';
   const html = `<div class="px px1"><section class="px-stage"><div class="px-in">${crumbs(trail)}<div class="px-sg">${photo}<div class="px-t">${h1}${actions}</div></div></div></section><div class="px-in px-two"><div class="px-copy">${prose(keep)}</div>${specs}</div></div>`;
   return { html, bodyClass: 'prod pxo', quoteBar: false };
@@ -117,7 +120,7 @@ async function postListing(entry, trail, h) {
 // ---- store category: product grid
 async function storeCategory(entry, trail, h) {
   const entries = await allEntries();
-  const cards = (entry.data.items || []).map((p) => entries.get(p)).filter(Boolean).map(productCard).join('');
+  const cards = (entry.data.items || []).map((p) => entries.get(p)).filter(Boolean).map((e) => productCard(e, entries)).join('');
   return { html: `${pageHead(h.text, trail, { tag: h.tag })}<ul class="prods">${cards}</ul>` };
 }
 
@@ -146,7 +149,7 @@ function packages(entry, trail, h) {
     if (bl[i][0] === 'img' && bl[i + 1]?.[0] === 'p' && /^\$[\d,]+$/.test(bl[i + 1][1])) looks.push([Number(bl[i + 1][1].replace(/\D/g, '')), bl[i], bl[i + 1][1]]);
   }
   looks.sort((a, b) => a[0] - b[0]);
-  const cards = looks.map(([, img, price], k) => `<li><figure>${pic(img[1], { alt: img[2], sizes: '(min-width: 62rem) 24rem, 50vw', eager: k < 3 })}<figcaption>${esc(price)}</figcaption></figure></li>`).join('');
+  const cards = looks.map(([, img, price], k) => `<li><figure>${pic(img[1], { alt: img[2], sizes: '(min-width: 62rem) 24rem, 50vw', eager: k < 3 })}<figcaption>${esc(price)}</figcaption></figure>${addButton({ id: `look:${img[1]}`, name: `Package look, ${price}`, service: 'Package looks', href: entry.data.path, img: thumb(img[1]), spec: cleanAlt(img[2]), one: true }, { mini: true })}</li>`).join('');
   const html = `${pageHead(h.text, trail, { lede: intro[0]?.[1], tag: h.tag })}${intro[1] ? `<p class="pk-cat">${inline(intro[1][1])}</p>` : ''}<ul class="pk-grid">${cards}</ul>`;
   return { html, bodyClass: 'pkp' };
 }
@@ -333,6 +336,8 @@ function reviews(entry, trail, h) {
 // ---- service page: photo band, optional fact tiles, the copy as large panels with a photo each
 // A photograph we hold files for. Drawn icons (PNG, SVG) and photos missing from the manifest are left out.
 const isPhoto = (b) => b[0] === 'img' && !/\.(png|svg|gif)$/i.test(b[1]) && Boolean(photos[b[1]]);
+// Services you can ask for that have no catalog items of their own: the page itself goes in the quote.
+const SERVICE_ONLY = { '/uplighting': 'Uplighting', '/pin-spots': 'Pin Spots', '/gobos': 'Gobos', '/dance-floor-lighting': 'Dance Floor Lighting', '/live-audio': 'Live Audio' };
 const splitFirst = (x) => { const a = x.split(/(?<=[.!?])\s+/); return [a[0], a.slice(1).join(' ')]; };
 // after: markup placed right under the page header (the drape swatchbook on /drapery).
 // below: markup placed under the copy panels, above the buttons (the strands of lights on /string-lighting).
@@ -387,7 +392,7 @@ async function service(entry, trail, h, { after = '', below = '', lead = () => t
   const group = (keep) => { const o = panels.map((p, k) => (keep(p) ? chapter(p, k) : '')).join(''); return o ? `<div class="bq-chs">${o}</div>` : ''; };
   const filmHtml = film.length >= 3 ? `<div class="ab-film sv-film">${film.map((x, k) => pic(x[1], { alt: x[2], sizes: '(min-width: 62rem) 20vw, 50vw', eager: k === 0 })).join('')}</div>` : '';
   const tiles = d.facts?.length ? `<ol class="sv-tiles">${d.facts.map((x, k) => `<li><b>${k + 1}</b><p>${esc(x)}</p></li>`).join('')}</ol>` : '';
-  const btns = `<div class="actions sv-act"><a class="btn solid" href="/get-a-quote">Get A Quote</a>${links.map((x) => `<a class="btn" href="${x[2]}">${esc(x[1])}</a>`).join('')}</div>`;
+  const btns = `<div class="actions sv-act"><a class="btn solid" href="/get-a-quote">Get A Quote</a>${SERVICE_ONLY[d.path] ? addButton({ id: `service:${d.path}`, name: SERVICE_ONLY[d.path], service: SERVICE_ONLY[d.path], href: d.path, one: true }) : ''}${links.map((x) => `<a class="btn" href="${x[2]}">${esc(x[1])}</a>`).join('')}</div>`;
   const related = (d.related || []).map((p) => entries.get(p)).filter(Boolean);
   const rel = related.length ? `<section class="rel">${moreHeading ? `<h2>${inline(moreHeading)}</h2>` : ''}<ul class="posts">${related.map(postCard).join('')}</ul></section>` : '';
   const html = `${pageHead(h.text, trail, { lede, tag: h.tag })}${after}${filmHtml}${tiles}${group(lead)}${below}${group((p) => !lead(p))}${btns}${rel}`;
@@ -447,7 +452,7 @@ async function danceFloor(entry, trail, h) {
   const sizer = `<section class="df-sz" aria-labelledby="df-sh"><h2 id="df-sh">How big is the party?</h2><p class="df-gc"><span class="df-gn">${start}</span> guests</p><div class="df-ctl"><label class="df-lb" for="df-g">Drag to your guest count</label><input type="range" id="df-g" min="${BANDS[0].min}" max="${BANDS[BANDS.length - 1].max}" step="1" value="${start}"><ul class="df-bands">${bands}</ul></div>`
     + `<div class="df-stage" style="--c:${f.cols};--r:${f.rows};--mc:${DF_MAX.cols};--mr:${DF_MAX.rows}" aria-hidden="true"><div class="df-plane"><div class="df-zoom"><div class="df-fw"><div class="df-fl"><span class="df-vid"></span>${floorSvg}</div><span class="df-w">${f.width} ft</span><span class="df-d">${f.depth} ft</span></div></div></div></div>`
     + `<dl class="df-out"><div><dt>Floor size</dt><dd class="df-o-size">${size(f)}</dd></div><div><dt>2 ft panels</dt><dd class="df-o-pan">${f.cols * f.rows}</dd></div><div><dt>Dancing at once</dt><dd class="df-o-dan">${f.dancers}</dd></div></dl><p class="df-cap"${f.capped ? '' : ' hidden'}>20 × 20 ft is the biggest floor we build.</p>`
-    + `<p class="df-how">Our rule of thumb: a little under half your guests are on the floor at once, and each dancer wants about 4.5 square feet. It's a starting point. We'll check it against your room.</p><div class="actions df-act"><a class="btn solid" href="/get-a-quote">Get A Quote</a></div></section>`;
+    + `<p class="df-how">Our rule of thumb: a little under half your guests are on the floor at once, and each dancer wants about 4.5 square feet. It's a starting point. We'll check it against your room.</p><div class="actions df-act"><a class="btn solid" href="/get-a-quote">Get A Quote</a>${addButton({ id: 'led-dance-floor', name: 'LED dance floor', service: 'LED Dance Floor', href: entry.data.path, one: true }, { from: 'floor' })}</div></section>`;
   const html = out.html.replace('</header>', `</header><div class="df">${DF_DEFS}${opts}${sizer}</div>${DF_JS}`);
   return { ...out, html, bodyClass: `${out.bodyClass} dfp` };
 }
@@ -527,7 +532,7 @@ async function chandeliers(entry, trail, h) {
   const cards = all.map((x) => {
     const id = cardPhoto(x.entry);
     const name = x.entry.data.h1[0] || x.entry.data.title.split(' | ')[0];
-    return `<li data-s="${slug(x.style)}"><a href="${x.path}"><span class="st st${x.tier + 1}">${CH.tierNames[x.tier]}</span>${id ? pic(id, { alt: '', sizes: '(min-width: 62rem) 16rem, 50vw' }) : ''}<span class="cn">${esc(name)}</span><span class="tg tg-${slug(x.style)}">${glyph(slug(x.style))}${esc(x.style)}</span></a></li>`;
+    return `<li data-s="${slug(x.style)}"><a href="${x.path}"><span class="st st${x.tier + 1}">${CH.tierNames[x.tier]}</span>${id ? pic(id, { alt: '', sizes: '(min-width: 62rem) 16rem, 50vw' }) : ''}<span class="cn">${esc(name)}</span><span class="tg tg-${slug(x.style)}">${glyph(slug(x.style))}${esc(x.style)}</span></a>${productButton(x.entry, entries, { mini: true })}</li>`;
   }).join('');
   const hide = `${styles.map((s) => `.chc:has(#st-${slug(s)}:checked) .chp li:not([data-s="${slug(s)}"])`).join(',')}{display:none}`;
   const cat = `<section class="chc" id="items"><style>${hide}</style><h2 class="kcat-h">Chandeliers &amp; Pendants Catalog</h2><fieldset class="chf"><legend class="vh">Style</legend>${chips}</fieldset><ul class="chp">${cards}</ul></section>`;
@@ -567,7 +572,7 @@ async function hanging(entry, trail, h) {
     const name = d.h1[0] || d.title.split(' | ')[0];
     const shape = HANG_SHAPE[d.path] || 'card';
     const blurb = sentences(d.description || '')[0] || '';
-    return `<li class="hg-${shape}"><span class="hg-cab"></span><a class="hg-a" href="${d.path}"><span class="hg-sw"><span class="hg-cord"></span><span class="hg-gl"><span class="hg-ph">${id ? pic(id, { alt: '', sizes: '(min-width: 64rem) 14rem, (min-width: 40rem) 30vw, 45vw', eager: k < 2 }) : ''}</span></span><span class="hg-tag">${esc(name)}</span></span></a>${blurb ? `<p class="hg-s">${esc(blurb)}</p>` : ''}</li>`;
+    return `<li class="hg-${shape}"><span class="hg-cab"></span><a class="hg-a" href="${d.path}"><span class="hg-sw"><span class="hg-cord"></span><span class="hg-gl"><span class="hg-ph">${id ? pic(id, { alt: '', sizes: '(min-width: 64rem) 14rem, (min-width: 40rem) 30vw, 45vw', eager: k < 2 }) : ''}</span></span><span class="hg-tag">${esc(name)}</span></span></a>${blurb ? `<p class="hg-s">${esc(blurb)}</p>` : ''}${productButton(e, entries)}</li>`;
   }).join('');
   const head = pageHead(h.text, trail, { tag: h.tag, lede: entry.data.description, cls: 'hg-head' });
   const html = `${head}<section class="hg" aria-label="${esc(h.text)}"><ul class="hg-l">${lis}</ul><div class="actions hg-act"><a class="btn solid" href="/get-a-quote">Get A Quote</a><a class="btn" href="/catalog">Browse Catalog</a></div></section>${HANG_JS}`;
@@ -601,7 +606,7 @@ async function lampShowroom(entry, trail, h) {
     const cut = id && photos[id] ? lampCut(LAMP_BOX[d.path], photos[id].width, photos[id].height) : null;
     const photo = id ? pic(id, { alt: '', sizes: '(min-width: 40rem) 28rem, 80vw', eager: eager && k < 2 }) : '';
     const lamp = cut ? `<span class="sr-lamp${LAMP_LIFT.has(d.path) ? ' sr-lift' : ''}" style="--h:${standHeight(heightInches(e.body), full)}%;${cut}">${photo}</span>` : `<span class="sr-lamp sr-whole">${photo}</span>`;
-    return `<li><span class="sr-bay" data-light="${esc(name)} light">${lamp}</span><a class="sr-edge" href="${d.path}"><span class="sr-pl">${esc(name)}</span>${kind ? `<span class="sr-k">${esc(kind)}</span>` : ''}</a></li>`;
+    return `<li><span class="sr-bay" data-light="${esc(name)} light">${lamp}</span><a class="sr-edge" href="${d.path}"><span class="sr-pl">${esc(name)}</span>${kind ? `<span class="sr-k">${esc(kind)}</span>` : ''}</a>${productButton(e, entries, { mini: true })}</li>`;
   }).join('');
   const floorLevel = floor.length ? `<ul class="sr-l sr-fl">${lis(floor, FULL_HEIGHT.floor, false)}</ul>` : '';
   const head = pageHead(h.text, trail, { tag: h.tag, cls: 'sr-head' });
@@ -617,7 +622,7 @@ async function productList(entry, trail, h) {
   const cards = items.map((m) => entries.get(decodeURI(m[2])) || entries.get(m[2])).filter(Boolean);
   if (cards.length < 3 || cards.length < items.length / 2) return null;
   const lede = bl.find((b) => b[0] === 'p')?.[1];
-  return { html: `${pageHead(h.text, trail, { lede, tag: h.tag })}<ul class="prods">${cards.map(productCard).join('')}</ul>` };
+  return { html: `${pageHead(h.text, trail, { lede, tag: h.tag })}<ul class="prods">${cards.map((e) => productCard(e, entries)).join('')}</ul>` };
 }
 
 // ---- video catalog: "Which screen do you need?" above the product grid.
@@ -658,12 +663,12 @@ async function ledCatalog(entry, trail, h) {
       const key = slug(x);
       const file = `img/led/${key}.webp`;
       const has = fs.existsSync(path.resolve(process.cwd(), 'public', file));
-      return { name: x, key, photo: has ? `<img src="/${file}" alt="" width="520" height="520" loading="lazy" decoding="async">` : '' };
+      return { name: x, key, add: addButton({ id: `led:${key}`, name: x, service: productService(`/product-page/${key}`, entries), href: entry.data.path, img: has ? `/${file}` : '' }), photo: has ? `<img src="/${file}" alt="" width="520" height="520" loading="lazy" decoding="async">` : '' };
     }
     const e = entries.get(decodeURI(m[2])) || entries.get(m[2]);
     if (!e) return null;
     const id = firstPhoto(e) || cardPhoto(e);
-    return { name: e.data.h1[0] || m[1], key: e.data.path.split('/').pop(), href: e.data.path, photo: id ? pic(id, { alt: '', sizes, eager: k < 2 }) : '' };
+    return { name: e.data.h1[0] || m[1], key: e.data.path.split('/').pop(), add: productButton(e, entries), href: e.data.path, photo: id ? pic(id, { alt: '', sizes, eager: k < 2 }) : '' };
   }).filter(Boolean);
   if (lights.length < 3) return null;
   return { html: `${pageHead(h.text, trail, { tag: h.tag, lede: entry.data.description })}${ledTruss(lights)}`, bodyClass: 'ltrp' };
@@ -717,7 +722,7 @@ async function quote(entry, trail, h) {
   const info = `<dl class="qif"><div><dt>Order minimum</dt><dd>$1,500</dd></div><div><dt>Locations</dt><dd>${site.areasLine}</dd></div><div><dt>Deposit</dt><dd>Due at signing</dd></div></dl><h2>When to book</h2><p class="qis">Availability, by how long before your event you book</p><ol class="qib">${BOOKING.map(([t, a, n]) => `<li><span class="qt">${esc(t)}</span><span class="qm" aria-hidden="true">${[0, 1, 2, 3, 4, 5].map((k) => `<i${k < n ? ' class="on"' : ''}></i>`).join('')}</span><span class="qa">${esc(a)}</span></li>`).join('')}</ol>`;
   const rate = `<p class="rating">${STARS}Based on 87+ <a href="/reviews">Reviews on Google</a></p>`;
   const cont = `<p class="qc"><a href="tel:${site.phone}">${site.phone}</a><a href="mailto:${site.email}">${site.email}</a></p>`;
-  const tiles = cards.map((c) => `<label class="q5t"><input type="checkbox" name="services" value="${esc(c.name)}"><span class="q5b">${pic(c.img[1], { alt: '', sizes: '6rem' })}<span>${inline(c.name)}</span></span></label>`).join('');
+  const tiles = cards.map((c) => `<label class="q5t qk-${serviceGroup(c.name)}"><input type="checkbox" name="services" value="${esc(c.name)}"><span class="q5b">${serviceIcon(c.name) || pic(c.img[1], { alt: '', sizes: '6rem' })}<span>${inline(c.name)}</span><b class="qk-n" hidden><span></span><span class="vh"></span></b></span></label>`).join('');
   const F = [
     ['q-name', 'Full Name', '<input name="name" autocomplete="name" required>', true],
     ['q-email', 'Email', '<input name="email" type="email" autocomplete="email" required>', true],
@@ -735,7 +740,9 @@ async function quote(entry, trail, h) {
   const siteKey = String(process.env.PUBLIC_TURNSTILE_SITEKEY || '').trim();
   const turnstile = siteKey ? `<div class="cf-turnstile" data-sitekey="${esc(siteKey)}" data-theme="light"></div>` : '';
   const turnstileJs = siteKey ? '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>' : '';
-  const form = `<form class="quote" action="/api/quote" method="post" enctype="multipart/form-data"><div class="q3h"><img src="/img/badge.webp" alt="" width="480" height="480"><span>RICHMOND | CHARLOTTESVILLE | DC | BOSTON</span></div><fieldset class="q6s"><legend>Services <span>Select all that apply</span></legend><div class="q5g">${tiles}</div></fieldset><div class="q3g">${fields}${trap}</div><div class="q3f">${turnstile}<p><button class="btn solid" type="submit">Submit</button></p></div></form>`;
+  // The items picked around the site (src/scripts/quote-cart.js). Hidden until there is one.
+  const items = '<section class="qk-box" id="my-items" aria-labelledby="my-items-h" hidden><h2 id="my-items-h" tabindex="-1">My items <b class="qk-tot"></b></h2><p class="qk-say" role="status"></p><ul class="qk-list"></ul></section><input type="hidden" name="items">';
+  const form = `<form class="quote" action="/api/quote" method="post" enctype="multipart/form-data"><div class="q3h"><img src="/img/badge.webp" alt="" width="480" height="480"><span>RICHMOND | CHARLOTTESVILLE | DC | BOSTON</span></div><fieldset class="q6s"><legend>Services <span>Select all that apply, or <a href="/catalog">add items from the catalog</a></span></legend><div class="q5g">${tiles}</div></fieldset>${items}<div class="q3g">${fields}${trap}</div><div class="q3f">${turnstile}<p><button class="btn solid" type="submit">Submit</button></p></div></form>`;
   const rvs = `<section class="rvs"><h2>GLOWING REVIEWS</h2><div class="rsl">${QUOTE_REVIEWS.map(([n, q], i) => `<figure class="rs rs${i + 1}"><blockquote><p>${esc(q)}</p></blockquote><figcaption>${STARS}<span>${esc(n)}</span></figcaption></figure>`).join('')}</div><div class="rvd">${QUOTE_REVIEWS.map((_, i) => `<input type="radio" name="rvs" id="rv${i + 1}" aria-label="Review ${i + 1} of ${QUOTE_REVIEWS.length}"${i === 0 ? ' checked' : ''}>`).join('')}<a href="/reviews">Reviews on Google</a></div></section>`;
   const D = cards.filter((c) => QUOTE_SERVICE_PHOTOS[c.name] && photoUrl(QUOTE_SERVICE_PHOTOS[c.name][0])).map((c) => { const [id, alt] = QUOTE_SERVICE_PHOTOS[c.name]; return [photoUrl(id), alt ?? photos[id].alt ?? '', c.name, c.href]; });
   const svs = D.length ? `<section class="svs" data-s="${esc(JSON.stringify(D))}"><h2>Services</h2><div class="svw"><div class="svp"><img src="${D[0][0]}" alt="${esc(D[0][1])}" loading="lazy" decoding="async"><img alt="" decoding="async"><input class="hp" type="checkbox" aria-label="Pause photo changes"></div><p class="svn"><a href="${D[0][3]}">${esc(D[0][2])}</a></p></div></section>` : '';
@@ -787,11 +794,13 @@ export function venuePage(v) {
   return `${pageHead(v.name, trail)}<div class="vg-ven">${figs}</div><p class="kcat-b"><a class="btn" href="/venue">Pictures by Venue</a></p>`;
 }
 
+const stringBand = async () => { const entries = await allEntries(); return stringLights(entries, (href) => (entries.has(href) ? productButton(entries.get(href), entries) : '')); };
+
 const BY_PATH = {
   '/': home,
   '/services': services,
   '/drapery': (entry, trail, h) => service(entry, trail, h, { after: drapeSwatchbook() }),
-  '/string-lighting': async (entry, trail, h) => service(entry, trail, h, { below: stringLights(await allEntries()), lead: (p) => p.title === 'String Lighting' }),
+  '/string-lighting': async (entry, trail, h) => service(entry, trail, h, { below: await stringBand(), lead: (p) => p.title === 'String Lighting' }),
   '/reviews': reviews,
   '/venue': venues,
   // The old page listed 36 venues by a cover photo each; the previous host no longer serves 31 of those.

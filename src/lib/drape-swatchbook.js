@@ -49,13 +49,12 @@ export function drapeSwatchbook() {
   return `<section class="dsw" id="dsw" aria-label="Drape swatchbook">${swatchbookInner(M, DRAPES, START)}</section><script type="application/json" id="dsw-data">${json(DRAPES)}</script><script>${script}</script>`;
 }
 
-// On /get-a-quote: a link from the swatchbook (?drapes=…) fills in the details box, if it is
-// still empty, and ticks Drapes.
+// On /get-a-quote: a link from the swatchbook (?drapes=…) becomes an item in the quote, which ticks Drapes
+// (src/scripts/quote-cart.js reads window.qkQueue).
 export function quotePrefill() {
   const slim = { colors: DRAPES.colors, families: DRAPES.families, fabrics: DRAPES.fabrics.map(({ id, name, sheer, colors }) => ({ id, name, sheer, colors })) };
   return `<script>(()=>{${inlined('src/lib/drape-model.js')}
 const q=new URLSearchParams(location.search).get('drapes');if(!q)return;
 const D=${json(slim)},mix=parseDrapes(D,q);if(!mix.length)return;
-const t=document.querySelector('textarea[name="details"]');if(t&&!t.value.trim())t.value=quoteText(D,mix);
-const c=document.querySelector('input[name="services"][value="Drapes"]');if(c)c.checked=true;})()</script>`;
+(window.qkQueue=window.qkQueue||[]).push({id:'drapes:'+mix.join(','),name:'Drape mix',service:'Drapes',href:'/drapery',spec:quoteText(D,mix).replace(/^Drape mix from the swatchbook: /,''),one:true})})()</script>`;
 }

@@ -6,6 +6,10 @@
 // filters and the Gmail lead parser keep working. The plain-text part is the
 // same label-and-value list as before.
 import { BOOKING_SCALE, GROUP_COLOUR, serviceGroup } from './quote-form-data.js';
+import { itemLine, storedItems } from './quote-items.js';
+
+// Where the item links point. The pages keep their addresses on every host.
+const SITE = 'https://www.weddinglightingco.com';
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -51,6 +55,17 @@ function tiles(chosen) {
   return `<div style="padding:14px 14px 11px;border-bottom:2px solid ${LINE}">${label(`Services (${chosen.length} chosen)`)}<div style="margin:5px -3px 0;font-size:0">${names.map(cell).join('')}</div></div>`;
 }
 
+// The items the visitor picked around the site, grouped by service, each with its note. The starting
+// point for the designer who writes the quote.
+function itemList(items) {
+  if (!items.length) return '';
+  const groups = new Map();
+  for (const x of items) groups.set(x.service, [...(groups.get(x.service) || []), x]);
+  const row = (x) => `<tr><td style="${F}width:44px;vertical-align:top;padding:8px 0;font-size:16px;font-weight:bold;color:${NAVY}">${x.qty} &times;</td><td style="${F}vertical-align:top;padding:8px 0;font-size:16px;line-height:1.4;color:${NAVY};word-break:break-word">${x.href ? `<a href="${SITE}${esc(encodeURI(x.href))}" style="color:${NAVY}">${esc(x.name)}</a>` : esc(x.name)}${x.spec ? `<span style="display:block;font-size:13px;color:${SLATE}">${esc(x.spec)}</span>` : ''}${x.note ? `<span style="display:block;margin-top:4px;padding:6px 10px;background:${MIST};font-size:14px">${esc(x.note)}</span>` : ''}</td></tr>`;
+  const group = ([name, list]) => `<div style="margin-top:8px;padding-left:10px;border-left:6px solid ${colourOf(name)[0]}"><span style="${F}display:block;font-size:13px;font-weight:bold;color:${SLATE}">${esc(name || 'Other')}</span><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="table-layout:fixed">${list.map(row).join('')}</table></div>`;
+  return `<div style="padding:14px;border-bottom:2px solid ${LINE}">${label(`Items picked (${items.length})`)}${[...groups].map(group).join('')}</div>`;
+}
+
 // The owner's "When to book" scale, shared with the quote page: [months, range, outlook, bars lit out of six].
 const WINDOWS = BOOKING_SCALE.map((r) => [r.months, r.emailLabel || r.label, r.outlook, r.bars]);
 const BAR = ['#E5383B', '#D6249F', '#FFB627', '#5E93FB', '#2FBF71', '#2FBF71'];
@@ -86,6 +101,8 @@ export function quoteEmail(row, files = [], inline = true) {
     ['Venue', row.venue], ['Vision', row.details],
   ];
   if (chosen.length) fields.push(['Services', chosen.join(', ')]);
+  const items = storedItems(row.items);
+  if (items.length) fields.push(['Items', items.map(itemLine).join('\n')]);
   if (files.length) fields.push(['Photos', `${files.length}${inline ? '' : ' (too large to attach, saved on the website)'}`]);
   const subject = `New RFQ: ${row.name} filled out Get a Quote Form`;
   // One "Label: value" line per field, as the Gmail lead parser expects. Later lines of a
@@ -99,6 +116,7 @@ export function quoteEmail(row, files = [], inline = true) {
     + tracker(row)
     + `<div style="padding:16px 14px 14px;border-bottom:2px solid ${LINE}"><span style="${F}display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;font-weight:bold;color:${SLATE}">Quote request</span><span style="${F}display:block;padding-top:4px;font-size:26px;line-height:1.15;font-weight:bold;color:${NAVY}">${esc(row.name)}</span><span style="display:block;width:56px;height:5px;margin-top:10px;background:${AMBER};font-size:0;line-height:0">&nbsp;</span></div>`
     + tiles(chosen)
+    + itemList(items)
     + pair(['Name', row.name], ['Email', row.email, addressLink(row.email)]) + pair(['Event Date', row.event_date], ['Venue', row.venue]) + box('Vision', row.details) + box('Referral Source', row.referral)
     + photos
     + `<div style="padding:16px 14px 18px;background:${MIST}"><a href="mailto:${esc(row.email)}" style="${F}display:inline-block;padding:13px 24px;background:${AMBER};color:${NAVY};font-size:15px;font-weight:bold;text-decoration:none">Reply to ${esc(String(row.name).split(' ')[0])}</a></div>`
