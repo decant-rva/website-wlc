@@ -2,6 +2,7 @@
 // On /get-a-quote: the numbers on the service tiles and the list of picked items (#my-items).
 // The list is kept in this browser only (localStorage) until the form is sent.
 import * as C from '../lib/quote-cart.js';
+import { catalogFor } from '../lib/quote-catalogs.js';
 import { serviceGroup } from '../../server/lib/quote-form-data.js';
 
 const KEY = 'wlc-quote';
@@ -80,6 +81,7 @@ document.addEventListener('click', (e) => {
 const tiles = form ? [...form.querySelectorAll('.q5t')].map((t) => ({ input: t.querySelector('input'), badge: t.querySelector('.qk-n'), name: t.querySelector('input').value, auto: false })) : [];
 const order = tiles.map((t) => t.name);
 let lit = '';
+let opened = '';
 let first = true;
 
 // What the form sends.
@@ -99,7 +101,9 @@ function card(x) {
   if (x.href) name.href = x.href;
   const words = el('div', 'qk-t');
   words.append(name);
-  if (x.spec) words.append(el('span', 'qk-sp', x.spec));
+  // Cut to two lines on screen so every box is the same size; the office gets all of it.
+  if (x.spec) { const sp = el('span', 'qk-sp', x.spec); sp.title = x.spec; words.append(sp); }
+  name.title = x.name;
   const note = el('input', 'qk-note');
   note.type = 'text'; note.value = x.note; note.maxLength = C.MAX_NOTE; note.placeholder = 'Add a note';
   note.setAttribute('aria-label', `Note for ${x.name}`);
@@ -147,6 +151,30 @@ function light(service) {
   box.querySelector('.qk-say').textContent = service ? `${service}: ${n} ${n === 1 ? 'item' : 'items'} highlighted` : '';
 }
 
+// A group's heading: a press slides the colour bar open to a "Catalog" button for that kind of item.
+function heading(service) {
+  const name = service || 'Other';
+  const h = el('h3', 'qk-h');
+  const b = el('button', 'qk-cat', name);
+  b.type = 'button';
+  const tab = el('span', 'qk-tab');
+  const go = el('a', 'qk-go', 'Catalog');
+  go.href = catalogFor(service);
+  go.setAttribute('aria-label', `Catalog: ${name}`);
+  tab.append(go);
+  h.append(b, tab);
+  const show = () => { const on = opened === name; h.classList.toggle('qk-open', on); b.setAttribute('aria-expanded', String(on)); };
+  // The whole row is the target, the colour bar included. Only one group is open at a time.
+  h.onclick = (e) => {
+    if (e.target.closest('.qk-go')) return;
+    opened = opened === name ? '' : name;
+    box.querySelectorAll('.qk-h').forEach((x) => x.qkShow());
+  };
+  h.qkShow = show;
+  show();
+  return h;
+}
+
 function drawForm() {
   if (!form || !box) return;
   const counts = C.countByService(list);
@@ -167,7 +195,7 @@ function drawForm() {
     const s = el('li', `qk-g qk-${serviceGroup(g.service)}`);
     const ul = el('ul');
     ul.append(...g.items.map(card));
-    s.append(el('h3', '', g.service || 'Other'), ul);
+    s.append(heading(g.service), ul);
     return s;
   }));
   box.querySelector('.qk-tot').textContent = String(list.length);

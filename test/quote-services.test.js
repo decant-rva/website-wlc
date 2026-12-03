@@ -4,6 +4,7 @@ import path from 'node:path';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { NOT_OFFERED, productService, addButton, dimensions } from '../src/lib/quote-services.js';
+import { CATALOGS, catalogFor } from '../src/lib/quote-catalogs.js';
 import { SERVICE_ICONS } from '../src/lib/service-icons.js';
 
 const DIST = path.resolve(import.meta.dirname, '..', 'dist');
@@ -61,7 +62,11 @@ test('the quote form has the item list and its hidden field; the stylesheet keep
   assert.match(html, /<input type="hidden" name="items">/);
   const dir = path.join(DIST, '_astro');
   const css = fs.readdirSync(dir).filter((f) => f.endsWith('.css')).map((f) => fs.readFileSync(path.join(dir, f), 'utf8')).join('');
-  for (const c of ['.qk-hot', '.qk-dim', '.qk-cart', '.qk-toast', '.qk-cur', '.qk-js .qk-add', '@keyframes qk-glow']) assert.ok(css.includes(c), c);
+  for (const c of ['.qk-hot', '.qk-dim', '.qk-cart', '.qk-toast', '.qk-cur', '.qk-open .qk-tab', '.qk-js .qk-add', '@keyframes qk-glow']) assert.ok(css.includes(c), c);
+});
+test('every group in the item list has a catalog page, and the page is in the build', () => {
+  assert.deepEqual(Object.keys(CATALOGS).sort(), [...tiles, 'Staging', 'Package looks'].sort());
+  for (const p of [...Object.values(CATALOGS), catalogFor('constructor'), catalogFor('')]) assert.ok(fs.existsSync(path.join(DIST, `${p.slice(1)}.html`)), p);
 });
 test('names and sizes are escaped, and an item with no service gets no button', () => {
   assert.equal(addButton({ id: 'a', name: 'b', service: '' }), '');
