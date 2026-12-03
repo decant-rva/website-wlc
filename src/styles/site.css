@@ -3119,3 +3119,11 @@ ul.sf-tr.sf-in{list-style:none;padding:0 var(--gut)}
 .sl-js .sl-pop.sl-open{grid-template-rows:1fr;visibility:visible}
 .sl-js .sl-open .sl-strip{transform:none}
 @media(prefers-reduced-motion:reduce){.sl-go .sl-pop,.sl-go .sl-strip{transition:none}}
+/* blog post headings that link: navy lettering on the tape, no underline. An arrow marks the link; the whole strip is the target. */
+.bq11 .bq-ch .bp>:is(h2,h3) a{color:var(--navy);font-weight:inherit;text-decoration:none}
+.bq11 .bq-ch .bp>:is(h2,h3) a::before{content:"";position:absolute;inset:0}
+.bq11 .bq-ch .bp>:is(h2,h3) a::after{content:"";display:inline-block;width:.8em;height:.6em;margin-left:.45em;background:currentColor;clip-path:polygon(0 40%,62% 40%,40% 12%,54% 0,100% 50%,54% 100%,40% 88%,62% 60%,0 60%);transition:transform .15s}
+.bq11 .bq-ch .bp>:is(h2,h3) a:focus-visible{outline:none}
+.bq11 .bq-ch .bp>:is(h2,h3) a:focus-visible::before{outline:3px solid var(--white);outline-offset:3px}
+@media(hover:hover){.bq11 .bq-ch .bp>:is(h2,h3) a:hover::after{transform:translateX(.25em)}}
+@media(prefers-reduced-motion:reduce){.bq11 .bq-ch .bp>:is(h2,h3) a::after{transition:none}}
