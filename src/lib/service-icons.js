@@ -1,6 +1,6 @@
-// The 14 service icons on the quote form, redrawn from the owner's artwork (3 December 2026) on one
+// The 14 service icons on the home page, /services and the quote form, redrawn from the owner's artwork (3 December 2026) on one
 // 64 unit box, so they all read as the same size. Drawn in the current text colour; .si-0 is a hole,
-// filled with the tile's own background (--tb).
+// filled with the background behind it (--tb).
 const STAR = 'M0-6.5C.8-1.6 1.6-.8 6.5 0 1.6.8.8 1.6 0 6.5-.8 1.6-1.6.8-6.5 0-1.6-.8-.8-1.6 0-6.5z';
 const both = (x) => `${x}<g transform="matrix(-1 0 0 1 64 0)">${x}</g>`;
 const F = 'fill="currentColor" stroke="none"';

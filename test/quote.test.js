@@ -497,9 +497,16 @@ test('3x screens get photos sized for 2x', () => {
   assert.match(html, /sizes="[^"]*\(min-resolution: 2\.5dppx\)/);
 });
 
+test('home, /services and the quote form show the same 14 service icons', () => {
+  const icons = (page) => [...fs.readFileSync(new URL(`../dist/${page}.html`, import.meta.url), 'utf8').matchAll(/<svg class="si".*?<\/svg>/gs)].map((m) => m[0]);
+  const quote = icons('get-a-quote');
+  assert.equal(quote.length, 14);
+  for (const page of ['index', 'services']) assert.deepEqual(icons(page), quote, page);
+});
+
 test('every icon link on /services has an accessible name', () => {
   const html = fs.readFileSync(new URL('../dist/services.html', import.meta.url), 'utf8');
-  const links = [...html.matchAll(/<a class="ico"[^>]*>/g)].map((m) => m[0]);
+  const links = [...html.matchAll(/<a class="ico[ "][^>]*>/g)].map((m) => m[0]);
   assert.ok(links.length >= 10);
   for (const a of links) assert.match(a, /aria-label="[^"]+"/);
 });

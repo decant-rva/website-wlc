@@ -3020,6 +3020,7 @@ ul.sf-tr.sf-in{list-style:none;padding:0 var(--gut)}
 .si-0{fill:var(--tb)}
 .q6 .q5t input:checked+.q5b{--tb:var(--navy);background:var(--navy);color:var(--white);border-color:var(--navy);border-top-color:var(--pc)}
 .q5t input:checked+.q5b .si{color:#A9CCFF}
+.svct a,.svcs .ico{--tb:var(--mist)}.svcs .ico .si{width:4.5rem;height:4.5rem}
 .q6 .q5t input:checked+.q5b::after{background:var(--pc);width:1.6rem;height:1.6rem}
 .qk-n{position:absolute;right:0;bottom:0;display:grid;place-items:center;min-width:1.75rem;height:1.75rem;padding:.1rem .35rem 0;background:var(--pb);color:var(--pn);font:800 1.1875rem/1 "League Spartan",sans-serif}
 .qk-n[hidden]{display:none}

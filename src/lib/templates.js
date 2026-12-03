@@ -198,6 +198,8 @@ function serviceCards(bl) {
   }
   return out;
 }
+/** A service card's drawing, the same on the home page, /services and the quote form; its picture if it has none. */
+const cardIcon = (c) => serviceIcon(c.name) || pic(c.img[1], { alt: '', sizes: '8rem' });
 // Discipline colour for each service (lights blue, decor green, AV red, drapes magenta): serviceGroup()
 // in server/lib/quote-form-data.js, shared with the notification email.
 
@@ -232,7 +234,7 @@ async function home(entry, trail, h) {
   const aimg = ab.find((b) => b[0] === 'img');
   const about = aimg ? `<section class="about"><figure>${pic(aimg[1], { alt: 'wedding decorators' })}</figure><div>${prose(ab.filter((b) => b[0] !== 'img' && b[0] !== 'raw'))}</div></section>` : '';
   const cards = serviceCards(blocks(entries.get('/services').body));
-  const tiles = `<section class="svct"><h2>Services</h2><ul>${cards.map((c) => `<li><a class="${serviceGroup(c.name)}" href="${c.href}">${pic(c.img[1], { alt: '', sizes: '8rem' })}<span>${inline(c.name)}</span></a></li>`).join('')}</ul></section>`;
+  const tiles = `<section class="svct"><h2>Services</h2><ul>${cards.map((c) => `<li><a class="${serviceGroup(c.name)} qk-${serviceGroup(c.name)}" href="${c.href}">${cardIcon(c)}<span>${inline(c.name)}</span></a></li>`).join('')}</ul></section>`;
   return { html: `${hero}${intro}<div class="fband">${featured()}</div>${bans}${cta()}${about}${tiles}`, bodyClass: 'home', closing: false };
 }
 
@@ -281,7 +283,7 @@ async function services(entry, trail, h) {
   const bl = blocks(entry.body);
   const lede = bl.find((b) => b[0] === 'p')?.[1];
   const cards = serviceCards(bl).filter((c) => !IN_CATALOG.has(c.href));
-  const list = cards.map((c) => `<li><a class="ico" href="${c.img[3] || c.href}" aria-label="${esc(String(c.name).replace(/[*_`\\]/g, ''))}">${pic(c.img[1], { alt: '', sizes: '8rem' })}</a><h2>${inline(c.name)}</h2><p>${inline(c.text)}</p><a class="lnk" href="${c.href}">${esc(c.label)}</a></li>`).join('');
+  const list = cards.map((c) => `<li><a class="ico qk-${serviceGroup(c.name)}" href="${c.img[3] || c.href}" aria-label="${esc(String(c.name).replace(/[*_`\\]/g, ''))}">${cardIcon(c)}</a><h2>${inline(c.name)}</h2><p>${inline(c.text)}</p><a class="lnk" href="${c.href}">${esc(c.label)}</a></li>`).join('');
   return { html: `${pageHead(h.text, trail, { lede, tag: h.tag })}<ul class="svcs">${list}</ul>${await facts()}${serviceBand(cards)}`, closing: false };
 }
 
@@ -725,7 +727,7 @@ async function quote(entry, trail, h) {
   const info = `<dl class="qif"><div><dt>Order minimum</dt><dd>$1,500</dd></div><div><dt>Locations</dt><dd>${site.areasLine}</dd></div><div><dt>Deposit</dt><dd>Due at signing</dd></div></dl><h2>When to book</h2><p class="qis">Availability, by how long before your event you book</p><ol class="qib">${BOOKING.map(([t, a, n]) => `<li><span class="qt">${esc(t)}</span><span class="qm" aria-hidden="true">${[0, 1, 2, 3, 4, 5].map((k) => `<i${k < n ? ' class="on"' : ''}></i>`).join('')}</span><span class="qa">${esc(a)}</span></li>`).join('')}</ol>`;
   const rate = `<p class="rating">${STARS}Based on 87+ <a href="/reviews">Reviews on Google</a></p>`;
   const cont = `<p class="qc"><a href="tel:${site.phone}">${site.phone}</a><a href="mailto:${site.email}">${site.email}</a></p>`;
-  const tiles = cards.map((c) => `<label class="q5t qk-${serviceGroup(c.name)}"><input type="checkbox" name="services" value="${esc(c.name)}"><span class="q5b">${serviceIcon(c.name) || pic(c.img[1], { alt: '', sizes: '6rem' })}<span>${inline(c.name)}</span><b class="qk-n" hidden><span></span><span class="vh"></span></b></span></label>`).join('');
+  const tiles = cards.map((c) => `<label class="q5t qk-${serviceGroup(c.name)}"><input type="checkbox" name="services" value="${esc(c.name)}"><span class="q5b">${cardIcon(c)}<span>${inline(c.name)}</span><b class="qk-n" hidden><span></span><span class="vh"></span></b></span></label>`).join('');
   const F = [
     ['q-name', 'Full Name', '<input name="name" autocomplete="name" required>', true],
     ['q-email', 'Email', '<input name="email" type="email" autocomplete="email" required>', true],
