@@ -94,8 +94,40 @@ export function leadMix(mix, key) {
   return [key, ...mix.filter(k => k !== key)];
 }
 
-export function quoteHref(mix) {
-  return mix.length ? `/get-a-quote?drapes=${encodeURIComponent(mix.join(','))}` : '/get-a-quote';
+// What the drape is for. The visitor can pick any number of these.
+export function uses() {
+  return [['wall', 'Drape Wall'], ['canopy', 'Canopy'], ['backdrop', 'Backdrop'], ['other', 'Other']];
+}
+
+export function toggleUse(list, id) {
+  return list.includes(id) ? list.filter((x) => x !== id) : [...list, id];
+}
+
+// Only real ids, once each, in the order of the buttons.
+export function parseUses(param) {
+  const asked = String(param || '').split(',').map((x) => x.trim());
+  return uses().map(([id]) => id).filter((id) => asked.includes(id));
+}
+
+export function quoteHref(mix, use = []) {
+  const q = [];
+  if (mix.length) q.push(`drapes=${encodeURIComponent(mix.join(','))}`);
+  if (use.length) q.push(`setup=${encodeURIComponent(parseUses(use.join(',')).join(','))}`);
+  return q.length ? `/get-a-quote?${q.join('&')}` : '/get-a-quote';
+}
+
+// The words on the quote item. Once the visitor says what the drape is for, the first color is
+// "main color": "Canopy … (backdrop)" would read as two different setups.
+export function quoteSpec(data, mix, use = []) {
+  const names = uses().filter(([id]) => use.includes(id)).map(([, name]) => name);
+  const all = pairs(data);
+  const colors = mix.map((k) => all.find((p) => p.key === k)).filter(Boolean)
+    .map((p, i) => `${p.color} ${p.fabricName} (${i ? 'swag' : names.length ? 'main color' : 'backdrop'})`);
+  const out = [];
+  if (names.length) out.push(`For: ${names.join(', ')}.`);
+  if (colors.length) out.push(`${colors.join(', ')}.`);
+  else if (names.length) out.push('No colors picked yet.');
+  return out.join(' ');
 }
 
 export function parseDrapes(data, param, max = 4) {
@@ -111,16 +143,4 @@ export function parseDrapes(data, param, max = 4) {
     result.push(k);
   }
   return result;
-}
-
-export function quoteText(data, mix) {
-  if (!mix.length) return '';
-  const all = pairs(data);
-  const parts = mix.map((k, i) => {
-    const p = all.find(a => a.key === k);
-    if (!p) return null;
-    const pos = i === 0 ? 'backdrop' : 'swag';
-    return `${p.color} ${p.fabricName} (${pos})`;
-  }).filter(Boolean);
-  return `Drape mix from the swatchbook: ${parts.join(', ')}.`;
 }

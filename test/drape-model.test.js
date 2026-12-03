@@ -111,9 +111,28 @@ test('the quote link carries the mix and reads back only real keys', () => {
   assert.equal(M.quoteHref([]), '/get-a-quote');
 });
 
-test('quoteText says each color, its fabric and its place in the backdrop', () => {
-  assert.equal(M.quoteText(DATA, ['sheer|Ivory', 'premier|Black', 'velvet|Sage']), 'Drape mix from the swatchbook: Ivory Sheer (backdrop), Black Poly-Premier (swag), Sage Velvet (swag).');
-  assert.equal(M.quoteText(DATA, []), '');
+test('quoteSpec says what the drape is for, then each color, its fabric and its place', () => {
+  const mix = ['sheer|Ivory', 'premier|Black'];
+  assert.equal(M.quoteSpec(DATA, mix), 'Ivory Sheer (backdrop), Black Poly-Premier (swag).');
+  assert.equal(M.quoteSpec(DATA, mix, ['canopy', 'wall']), 'For: Drape Wall, Canopy. Ivory Sheer (main color), Black Poly-Premier (swag).');
+  assert.equal(M.quoteSpec(DATA, [], ['other']), 'For: Other. No colors picked yet.');
+  assert.equal(M.quoteSpec(DATA, []), '');
+});
+
+test('the longest quote item still fits in the quote cart (300 characters)', () => {
+  const real = JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, '..', 'content/drapes.json'), 'utf8'));
+  const size = (p) => (p.color + p.fabricName).length;
+  const mix = M.pairs(real).sort((a, b) => size(b) - size(a)).slice(0, 4).map((p) => p.key);
+  assert.ok(M.quoteSpec(real, mix, M.uses().map(([id]) => id)).length <= 300);
+});
+
+test('setups toggle on and off, and travel in the quote link', () => {
+  assert.deepEqual(M.toggleUse(['wall'], 'canopy'), ['wall', 'canopy']);
+  assert.deepEqual(M.toggleUse(['wall', 'canopy'], 'wall'), ['canopy']);
+  assert.deepEqual(M.parseUses('other,nope,wall,wall'), ['wall', 'other']);
+  assert.deepEqual(M.parseUses(null), []);
+  assert.equal(M.quoteHref([], ['canopy', 'wall']), '/get-a-quote?setup=wall%2Ccanopy');
+  assert.equal(M.quoteHref(['sheer|Ivory'], ['backdrop']), '/get-a-quote?drapes=sheer%7CIvory&setup=backdrop');
 });
 
 test('the real drape data is complete', () => {

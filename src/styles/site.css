@@ -2636,6 +2636,11 @@ ul.sf-tr.sf-in{list-style:none;padding:0 var(--gut)}
 .dsw-mn small{display:block;font-size:.75rem;color:var(--pale)}
 .dsw-mb{min-width:2.75rem;min-height:2.75rem;padding:0 .6rem;border:1px solid var(--slate);border-radius:.5rem;background:none;font-size:.75rem;font-weight:500}
 .dsw-x{font-size:1.125rem}
+.dsw-use{display:flex;flex-direction:column;gap:.5rem}
+.dsw-use p{margin:0;font-weight:500;color:var(--white)}
+.dsw-use small{margin-left:.35rem;font-size:.8125rem;font-weight:400;color:var(--pale)}
+.dsw-use div{display:flex;flex-wrap:wrap;gap:.5rem}
+.dsw-use .dsw-ub{padding:0 1rem;font-size:.875rem}
 .dsw-fine{margin:0;font-size:.8125rem;color:var(--pale)}
 .dsw-send{text-align:center}
 /* looks */

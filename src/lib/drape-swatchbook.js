@@ -34,6 +34,7 @@ root.addEventListener('click',(e)=>{
   else if(a==='add')st={...st,mix:M.addToMix(st.mix,v)};
   else if(a==='rm')st={...st,mix:M.removeFromMix(st.mix,v)};
   else if(a==='lead')st={...st,mix:M.leadMix(st.mix,v)};
+  else if(a==='use')st={...st,use:M.toggleUse(st.use,v)};
   else if(a==='light')st={...st,light:Number(v)};
   else return;
   root.innerHTML=swatchbookInner(M,D,st);
@@ -49,12 +50,12 @@ export function drapeSwatchbook() {
   return `<section class="dsw" id="dsw" aria-label="Drape swatchbook">${swatchbookInner(M, DRAPES, START)}</section><script type="application/json" id="dsw-data">${json(DRAPES)}</script><script>${script}</script>`;
 }
 
-// On /get-a-quote: a link from the swatchbook (?drapes=…) becomes an item in the quote, which ticks Drapes
+// On /get-a-quote: a link from the swatchbook (?drapes=…&setup=…) becomes an item in the quote, which ticks Drapes
 // (src/scripts/quote-cart.js reads window.qkQueue).
 export function quotePrefill() {
   const slim = { colors: DRAPES.colors, families: DRAPES.families, fabrics: DRAPES.fabrics.map(({ id, name, sheer, colors }) => ({ id, name, sheer, colors })) };
   return `<script>(()=>{${inlined('src/lib/drape-model.js')}
-const q=new URLSearchParams(location.search).get('drapes');if(!q)return;
-const D=${json(slim)},mix=parseDrapes(D,q);if(!mix.length)return;
-(window.qkQueue=window.qkQueue||[]).push({id:'drapes:'+mix.join(','),name:'Drape mix',service:'Drapes',href:'/drapery',spec:quoteText(D,mix).replace(/^Drape mix from the swatchbook: /,''),one:true})})()</script>`;
+const q=new URLSearchParams(location.search),use=parseUses(q.get('setup'));
+const D=${json(slim)},mix=parseDrapes(D,q.get('drapes'));if(!mix.length&&!use.length)return;
+(window.qkQueue=window.qkQueue||[]).push({id:'drapes:'+mix.join(','),name:'Drape mix',service:'Drapes',href:'/drapery',spec:quoteSpec(D,mix,use),one:true})})()</script>`;
 }

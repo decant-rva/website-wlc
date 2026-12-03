@@ -2,7 +2,7 @@
 // calls them for the first render, and the page script (which inlines this file with its
 // `export` keywords removed) calls them again after each tap. M is src/lib/drape-model.js.
 //
-// st = { fab: 'all' | fabric id, fam: family index, sel: pair key | null, mix: [pair keys], light: index,
+// st = { fab: 'all' | fabric id, fam: family index, sel: pair key | null, mix: [pair keys], use: [setup ids], light: index,
 //        fresh: { fall: [fabric ids], hang: [fabric ids] } (only on the render right after a family change) }
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -96,7 +96,8 @@ function mixPanel(M, data, st) {
   const pv = `<div class="dsw-pv" role="img" aria-label="${esc(desc)}" style="--glow:${LIGHTS[st.light][1]}">${base ? `<span ${tx(base.fabric, base.hex, base.sheer, ' dsw-pb')}></span>` : '<span class="dsw-pb dsw-pe"></span>'}${swags}<span class="dsw-floor"></span><span class="dsw-bar"></span>${mix.length ? '' : '<span class="dsw-pt dsw-k">add a color from the fan to start your mix</span>'}</div>`;
   const lights = LIGHTS.map((l, i) => `<button type="button" class="dsw-lb${i === st.light ? ' dsw-on' : ''}" data-act="light" data-v="${i}"${pressed(i === st.light)}><span style="--d:${l[2]}"></span>${l[0]}</button>`).join('');
   const rows = mix.map((p, i) => `<li><span class="dsw-dot" style="--c:${esc(p.hex)}"></span><span class="dsw-mn"><strong>${esc(p.color)}</strong> · ${esc(p.fabricName)}<small>${i ? `Swag ${i}` : 'Backdrop'}</small></span>${i ? `<button type="button" class="dsw-mb" data-act="lead" data-v="${esc(p.key)}">Make backdrop</button>` : ''}<button type="button" class="dsw-mb dsw-x" data-act="rm" data-v="${esc(p.key)}" aria-label="Remove ${esc(`${p.color} ${p.fabricName}`)}">×</button></li>`).join('');
-  return `<section class="dsw-mix" aria-labelledby="dsw-mix-h"><div class="dsw-mh"><h2 id="dsw-mix-h">Your mix</h2><span class="dsw-k">${mix.length} of 4</span></div><div class="dsw-mw"><div class="dsw-ml">${pv}<div class="dsw-lt" role="group" aria-label="Light the preview"><span>Light it:</span>${lights}</div></div><div class="dsw-mr"><ul>${rows}</ul><p class="dsw-fine">The first color is the backdrop and the rest hang as swags. Screen colors are close, not exact, so we'll bring real swatches to your walkthrough.</p><a class="btn solid dsw-send" href="${esc(M.quoteHref(st.mix))}">Send my mix with a quote</a></div></div></section>`;
+  const useBtns = M.uses().map(([id, name]) => { const on = st.use.includes(id); return `<button type="button" class="dsw-lb dsw-ub${on ? ' dsw-on' : ''}" data-act="use" data-v="${id}"${pressed(on)}>${name}</button>`; }).join('');
+  return `<section class="dsw-mix" aria-labelledby="dsw-mix-h"><div class="dsw-mh"><h2 id="dsw-mix-h">Your mix</h2><span class="dsw-k">${mix.length} of 4</span></div><div class="dsw-mw"><div class="dsw-ml">${pv}<div class="dsw-lt" role="group" aria-label="Light the preview"><span>Light it:</span>${lights}</div></div><div class="dsw-mr"><ul>${rows}</ul><div class="dsw-use" role="group" aria-labelledby="dsw-use-h"><p id="dsw-use-h">What's it for? <small>Pick any that fit</small></p><div>${useBtns}</div></div><p class="dsw-fine">The first color is the backdrop and the rest hang as swags. Screen colors are close, not exact, so we'll bring real swatches to your walkthrough.</p><a class="btn solid dsw-send" href="${esc(M.quoteHref(st.mix, st.use))}">Send my mix with a quote</a></div></div></section>`;
 }
 
 function looks(M, data, st) {
@@ -110,4 +111,4 @@ export function swatchbookInner(M, data, st) {
   return `<div class="dsw-book">${families(M, data, st)}<div class="dsw-folder">${line(M, data, st)}${stage(M, data, st)}</div></div>${mixPanel(M, data, st)}${looks(M, data, st)}`;
 }
 
-export const START = { fab: 'all', fam: 0, sel: null, mix: [], light: 1 };
+export const START = { fab: 'all', fam: 0, sel: null, mix: [], use: [], light: 1 };
