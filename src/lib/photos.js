@@ -29,6 +29,18 @@ export function capDensity(sizes) {
   return [...parts.slice(0, -1), `(min-resolution: 2.5dppx) ${capped}`, last].join(', ');
 }
 
+/**
+ * The width, in vw, to ask for when a photo is cropped to fill a box (object-fit: cover).
+ * A landscape photo in a tall box is drawn much wider than the box and cut at the sides, so
+ * asking for the box's width alone picks a file that is then stretched and looks blocky.
+ * boxVw is the width of the box; boxAspect is its width divided by its height.
+ */
+export function coverVw(id, boxVw, boxAspect) {
+  const p = photos[id];
+  const stretch = p ? Math.max(1, p.width / p.height / boxAspect) : 1;
+  return `${Math.ceil(boxVw * stretch)}vw`;
+}
+
 /** Attributes for a <picture>. Returns null when the photo is not in the manifest. */
 export function picture(id, sizes = '(min-width: 60rem) 56rem, 100vw') {
   sizes = capDensity(sizes);
