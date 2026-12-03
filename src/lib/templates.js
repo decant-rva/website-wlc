@@ -823,6 +823,18 @@ async function stringCatalog(entry, trail, h) {
   return { html: `${pageHead(h.text, trail, { tag: h.tag, lede: entry.data.description })}${stringLights(entries, button, pictures)}`, bodyClass: 'slc' };
 }
 
+// ---- photo credit: the photographers' list, then every credited feature photo on one slanted film strip.
+// content/photo-credits.json holds each photographer, their site when we have it, and the photos used on feature pages.
+const CREDITS = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'content/photo-credits.json'), 'utf8'));
+function photoCredit(entry, trail, h) {
+  const intro = blocks(entry.body).find((b) => b[0] === 'p' && b[1].length >= 100);
+  if (!intro) return null;
+  const who = (c) => (c.url ? `<a href="${esc(c.url)}">${esc(c.name)}</a>` : esc(c.name));
+  const names = `<ul class="pc-names">${CREDITS.map((c) => `<li>${who(c)}</li>`).join('')}</ul>`;
+  const frames = CREDITS.flatMap((c) => c.photos.map((p) => `<figure>${pic(p.id, { alt: photos[p.id]?.alt || `Photo by ${c.name}`, sizes: '(min-width: 62rem) 22vw, 50vw' })}<figcaption>${who(c)}</figcaption></figure>`)).join('');
+  return { html: `${pageHead(h.text, trail, { lede: intro[1], tag: h.tag })}${names}<div class="pc-clip"><div class="pc-film">${frames}</div></div>`, bodyClass: 'pcr' };
+}
+
 const BY_PATH = {
   '/': home,
   '/services': services,
@@ -844,6 +856,7 @@ const BY_PATH = {
   '/stages': stages,
   '/wedding-decor-package-cost': packages,
   '/contact-us': contact,
+  '/photo-credit': photoCredit,
   '/silk-florals': async (entry, trail, h) => silkFlorals(entry, trail, h, { postCard, entries: await allEntries() }),
 };
 const BY_TEMPLATE = {
