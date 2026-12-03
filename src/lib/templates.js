@@ -343,10 +343,9 @@ const isPhoto = (b) => b[0] === 'img' && !/\.(png|svg|gif)$/i.test(b[1]) && Bool
 // Services you can ask for that have no catalog items of their own: the page itself goes in the quote.
 const SERVICE_ONLY = { '/uplighting': 'Uplighting', '/pin-spots': 'Pin Spots', '/gobos': 'Gobos', '/dance-floor-lighting': 'Dance Floor Lighting', '/live-audio': 'Live Audio' };
 const splitFirst = (x) => { const a = x.split(/(?<=[.!?])\s+/); return [a[0], a.slice(1).join(' ')]; };
-// after: markup placed right under the page header (the drape swatchbook on /drapery).
 // below: markup placed under the copy panels, above the buttons (the strands of lights on /string-lighting).
 // lead: picks the panels that stay above that markup; the others follow it. Without it, every panel stays above.
-async function service(entry, trail, h, { after = '', below = '', lead = () => true } = {}) {
+async function service(entry, trail, h, { below = '', lead = () => true } = {}) {
   const entries = await allEntries();
   const d = entry.data;
   const bl = blocks(entry.body).filter((b) => !(b[0] === 'h' && b[1] === 1));
@@ -399,7 +398,7 @@ async function service(entry, trail, h, { after = '', below = '', lead = () => t
   const btns = `<div class="actions sv-act"><a class="btn solid" href="/get-a-quote">Get A Quote</a>${SERVICE_ONLY[d.path] ? addButton({ id: `service:${d.path}`, name: SERVICE_ONLY[d.path], service: SERVICE_ONLY[d.path], href: d.path, one: true }) : ''}${links.map((x) => `<a class="btn" href="${x[2]}">${esc(x[1])}</a>`).join('')}</div>`;
   const related = (d.related || []).map((p) => entries.get(p)).filter(Boolean);
   const rel = related.length ? `<section class="rel">${moreHeading ? `<h2>${inline(moreHeading)}</h2>` : ''}<ul class="posts">${related.map(postCard).join('')}</ul></section>` : '';
-  const html = `${pageHead(h.text, trail, { lede, tag: h.tag })}${after}${filmHtml}${tiles}${group(lead)}${below}${group((p) => !lead(p))}${btns}${rel}`;
+  const html = `${pageHead(h.text, trail, { lede, tag: h.tag })}${filmHtml}${tiles}${group(lead)}${below}${group((p) => !lead(p))}${btns}${rel}`;
   return { html, bodyClass: 'sv sv9 sv11 bpp bq bq8', closing: false };
 }
 // ---- LED dance floor: the four floors as drawn panels, then a slider that sizes the floor to the party.
@@ -822,7 +821,6 @@ async function stringCatalog(entry, trail, h) {
 const BY_PATH = {
   '/': home,
   '/services': services,
-  '/drapery': (entry, trail, h) => service(entry, trail, h, { after: drapeSwatchbook() }),
   '/catalog/string-lighting-catalog': stringCatalog,
   '/reviews': reviews,
   '/venue': venues,
@@ -852,6 +850,9 @@ const BY_TEMPLATE = {
   'store-category': storeCategory,
 };
 
+// Markup placed under the header of a page that has no template of its own (src/pages/[...slug].astro).
+const AFTER_HEAD = { '/drape-walls-backdrops-canopies': drapeSwatchbook };
+
 export async function renderEntry(entry) {
   const entries = await allEntries();
   const trail = trailFor(entry, entries, site.nav);
@@ -864,5 +865,5 @@ export async function renderEntry(entry) {
   const fn = BY_PATH[entry.data.path] || (servicePaths.has(entry.data.path) && entry.data.template === 'page' ? service : BY_TEMPLATE[entry.data.template]);
   let out = fn ? await fn(entry, trail, h) : null;
   if (!out && ['page', 'catalog'].includes(entry.data.template)) out = await productList(entry, trail, h);
-  return { trail, h, ...(out || {}), bespoke: Boolean(out) };
+  return { trail, h, after: AFTER_HEAD[entry.data.path]?.() || '', ...(out || {}), bespoke: Boolean(out) };
 }

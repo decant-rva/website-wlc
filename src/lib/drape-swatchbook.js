@@ -1,4 +1,4 @@
-// The drape swatchbook on /drapery (vault decision D-016): fabric samples on a line, color
+// The drape swatchbook on /drape-walls-backdrops-canopies (vault decision D-016): fabric samples on a line, color
 // families, a fan of chips sorted light to dark, and "Your mix" with a rough backdrop preview.
 // The server renders the first state; a small inline script re-renders it on each tap with
 // the same model and view code, inlined here so there is one copy of each.
@@ -57,5 +57,5 @@ export function quotePrefill() {
   return `<script>(()=>{${inlined('src/lib/drape-model.js')}
 const q=new URLSearchParams(location.search),use=parseUses(q.get('setup'));
 const D=${json(slim)},mix=parseDrapes(D,q.get('drapes'));if(!mix.length&&!use.length)return;
-(window.qkQueue=window.qkQueue||[]).push({id:'drapes:'+mix.join(','),name:'Drape mix',service:'Drapes',href:'/drapery',spec:quoteSpec(D,mix,use),one:true})})()</script>`;
+(window.qkQueue=window.qkQueue||[]).push({id:'drapes:'+mix.join(','),name:'Drape mix',service:'Drapes',href:'/drape-walls-backdrops-canopies',spec:quoteSpec(D,mix,use),one:true})})()</script>`;
 }
