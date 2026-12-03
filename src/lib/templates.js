@@ -305,7 +305,8 @@ async function catalog(entry, trail, h) {
   const bl = blocks(entry.body);
   const lede = bl.find((b) => b[0] === 'p')?.[1];
   const cards = bl.filter((b) => b[0] === 'link').map(([, label, href]) => {
-    const e = entries.get(href);
+    // These pages have no card photo of their own that shows the product, so the card keeps the one from the page it used to link to.
+    const e = entries.get({ '/stages': '/product-page/bil-jax-staging-system', '/silk-florals': '/catalog/silk-florals-catalog' }[href] || href);
     const id = e && cardPhoto(e);
     return `<li><a href="${href}">${id ? pic(id, { alt: '', sizes: '(min-width: 62rem) 24rem, 50vw' }) : '<span class="noimg"></span>'}<span class="cn">${esc(label)}</span></a></li>`;
   }).join('');

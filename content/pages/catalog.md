@@ -23,7 +23,7 @@ Find a full range of services and rentals for events of all kinds! This page has
 
 [String Lighting](/catalog/string-lighting-catalog)
 
-[Silk Florals](/catalog/silk-florals-catalog)
+[Silk Florals](/silk-florals)
 
 [Standing Lighting & Decor](/catalog/standing-lighting-decor)
 
@@ -31,7 +31,7 @@ Find a full range of services and rentals for events of all kinds! This page has
 
 [Video](/catalog/event-wedding-band-video)
 
-[Stages](/product-page/bil-jax-staging-system)
+[Stages](/stages)
 
 ## Newest Products
 
