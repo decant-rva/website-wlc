@@ -8,6 +8,7 @@ import site from '../data/site.json';
 import { allEntries, firstPhoto, latestPosts, trail as trailFor } from './entries.js';
 import { photos, capDensity } from './photos.js';
 import { blocks, cleanAlt, crumbs, cta, esc, fmtDate, friends, inline, pageHead, pic, prose } from './html.js';
+import { BANDS, bandFor, floorFor } from './dance-floor.js';
 import { BOOKING_SCALE, SUBSCRIBE_FORM, serviceGroup } from '../../server/lib/quote-form-data.js';
 import { stringLights } from './string-lights.js';
 import { drapeSwatchbook, quotePrefill } from './drape-swatchbook.js';
@@ -386,6 +387,64 @@ async function service(entry, trail, h, { after = '', below = '', lead = () => t
   const html = `${pageHead(h.text, trail, { lede, tag: h.tag })}${after}${filmHtml}${tiles}${group(lead)}${below}${group((p) => !lead(p))}${btns}${rel}`;
   return { html, bodyClass: 'sv sv9 sv11 bpp bq bq8', closing: false };
 }
+// ---- LED dance floor: the four floors as drawn panels, then a slider that sizes the floor to the party.
+// The floors are drawn here (SVG patterns, one panel each), not photographed: we hold no cut-out photo of each.
+// Key, name, and the line under it (stand-in copy until the owner approves it).
+const DF_KINDS = [
+  ['infinity', 'Infinity', 'Mirrored panels. The lights look like they run down forever.'],
+  ['glow', 'Glow', 'Frosted panels, lit edge to edge.'],
+  ['video', 'Video', 'A screen you dance on.'],
+  ['sparkle', 'Sparkle', 'Warm white twinkle under your feet.'],
+];
+// The largest floor the slider reaches; the drawing is laid out against it.
+const DF_MAX = floorFor(BANDS[BANDS.length - 1].max);
+const dfBox = (inset) => `x="${inset}" y="${inset}" width="${100 - 2 * inset}" height="${100 - 2 * inset}" fill="none"`;
+// A square of round dots: a dashed outline whose dashes have no length and round ends. Nine dots a side.
+const dfRing = (inset, w, op) => `<rect ${dfBox(inset)} stroke="#8fb6ff" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="0 ${((100 - 2 * inset) / 9).toFixed(3)}" opacity="${op}"/>`;
+// The sparkle panel: warm white points scattered over a mirror, each with a short reflection trailing below it.
+// The scatter is the same on every build (a fixed seed). The points are in two groups that twinkle in turn.
+const dfSparkle = () => {
+  let s = 20261130;
+  const rnd = () => (s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296;
+  const groups = ['', ''];
+  for (let n = 0; n < 54; n++) {
+    const x = (6 + rnd() * 88).toFixed(1);
+    const y = 5 + rnd() * 80;
+    const r = 0.8 + rnd() * 1.5;
+    const tail = 3 + rnd() * 9;
+    const col = rnd() < 0.35 ? '#fff6dc' : '#ffd27a';
+    groups[n % 2] += `<path d="M${x} ${y.toFixed(1)}v${tail.toFixed(1)}" stroke="${col}" stroke-width="${(r * 0.9).toFixed(2)}" stroke-linecap="round" opacity=".3"/><circle cx="${x}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" fill="${col}"/>`;
+  }
+  return groups.map((g, k) => `<g class="df-tw${k + 1}">${g}</g>`).join('');
+};
+const dfPattern = (k, inner) => `<pattern id="df-p-${k}" width="1" height="1" patternUnits="userSpaceOnUse" viewBox="0 0 100 100">${inner}</pattern>`;
+const DF_RINGS = [[8, 5.6, 1], [18, 4.5, 0.92], [26, 3.6, 0.78], [32.5, 2.8, 0.62], [37.5, 2.1, 0.45], [41, 1.5, 0.3]];
+const DF_DEFS = `<svg class="df-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><radialGradient id="df-g-glow"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#eef3ff"/><stop offset="1" stop-color="#c9d8fb"/></radialGradient><radialGradient id="df-g-sparkle"><stop offset="0" stop-color="#4a3410"/><stop offset="1" stop-color="#1c1305"/></radialGradient>${[
+  dfPattern('infinity', `<rect width="100" height="100" fill="#04050c"/>${DF_RINGS.map((r) => dfRing(...r)).join('')}<rect ${dfBox(1)} stroke="#000" stroke-width="2.5"/>`),
+  dfPattern('glow', `<rect width="100" height="100" fill="url(#df-g-glow)"/><rect ${dfBox(0.6)} stroke="#8d9bc4" stroke-width="1.2"/>`),
+  dfPattern('video', `<rect ${dfBox(0.4)} stroke="#000" stroke-opacity=".4" stroke-width=".8"/>`),
+  dfPattern('sparkle', `<rect width="100" height="100" fill="url(#df-g-sparkle)"/>${dfSparkle()}<rect ${dfBox(1.2)} stroke="#0d0903" stroke-width="2.4"/>`),
+].join('')}</defs></svg>`;
+// Sizes the floor from the slider. F is floorFor, the same function the build uses, inlined. Without
+// scripting the slider is hidden and the five party sizes are listed with their floors.
+const DF_JS = `<script>(()=>{const s=document.querySelector('.df-sz');if(!s)return;const F=${floorFor.toString()},B=${JSON.stringify(BANDS.map((b) => [b.min, b.max]))},L=B.length-1;const g=s.querySelector('#df-g'),st=s.querySelector('.df-stage'),q=c=>s.querySelector(c),bs=[...s.querySelectorAll('.df-bands button')];const up=()=>{const v=+g.value,f=F(v);st.style.setProperty('--c',f.cols);st.style.setProperty('--r',f.rows);q('.df-gn').textContent=v>=B[L][1]?v+'+':v;q('.df-w').textContent=f.width+' ft';q('.df-d').textContent=f.depth+' ft';q('.df-o-size').textContent=f.width+' \\u00d7 '+f.depth+' ft';q('.df-o-pan').textContent=f.cols*f.rows;q('.df-o-dan').textContent=f.dancers;q('.df-cap').hidden=!f.capped;bs.forEach((b,i)=>b.setAttribute('aria-pressed',v>=B[i][0]&&(v<=B[i][1]||i==L)))};g.addEventListener('input',up);bs.forEach((b,i)=>b.addEventListener('click',()=>{g.value=Math.round((B[i][0]+B[i][1])/2);up()}));s.classList.add('df-js');up()})()</script>`;
+async function danceFloor(entry, trail, h) {
+  const out = await service(entry, trail, h);
+  if (!out) return null;
+  const start = 100;
+  const f = floorFor(start);
+  const tile = (k) => `<span class="df-tile df-k-${k}"><svg viewBox="0 0 1 1" aria-hidden="true" focusable="false"><rect width="1" height="1" fill="url(#df-p-${k})"/></svg></span>`;
+  const opts = `<section class="df-opts" aria-labelledby="df-oh"><h2 id="df-oh">Pick your floor</h2><div class="df-ol" role="radiogroup" aria-labelledby="df-oh">${DF_KINDS.map(([k, name, line], n) => `<label class="df-o"><input type="radio" name="df-kind" id="df-s-${k}" value="${k}"${n === 0 ? ' checked' : ''}>${tile(k)}<span class="df-n">${name}</span><span class="df-s">${esc(line)}</span></label>`).join('')}</div></section>`;
+  const floorSvg = `<svg class="df-sv" viewBox="0 0 ${DF_MAX.cols} ${DF_MAX.rows}" preserveAspectRatio="none" aria-hidden="true" focusable="false">${DF_KINDS.map(([k]) => `<rect class="df-r-${k}" width="${DF_MAX.cols}" height="${DF_MAX.rows}" fill="url(#df-p-${k})"/>`).join('')}</svg>`;
+  const size = (x) => `${x.width} × ${x.depth} ft`;
+  const bands = BANDS.map((b, i) => `<li><button type="button" aria-pressed="${bandFor(start) === i}">${b.label}</button><span class="df-bs">${size(floorFor(b.max))}</span></li>`).join('');
+  const sizer = `<section class="df-sz" aria-labelledby="df-sh"><h2 id="df-sh">How big is the party?</h2><p class="df-gc"><span class="df-gn">${start}</span> guests</p><div class="df-ctl"><label class="df-lb" for="df-g">Drag to your guest count</label><input type="range" id="df-g" min="${BANDS[0].min}" max="${BANDS[BANDS.length - 1].max}" step="1" value="${start}"><ul class="df-bands">${bands}</ul></div>`
+    + `<div class="df-stage" style="--c:${f.cols};--r:${f.rows};--mc:${DF_MAX.cols};--mr:${DF_MAX.rows}" aria-hidden="true"><div class="df-plane"><div class="df-zoom"><div class="df-fw"><div class="df-fl"><span class="df-vid"></span>${floorSvg}</div><span class="df-w">${f.width} ft</span><span class="df-d">${f.depth} ft</span></div></div></div></div>`
+    + `<dl class="df-out"><div><dt>Floor size</dt><dd class="df-o-size">${size(f)}</dd></div><div><dt>2 ft panels</dt><dd class="df-o-pan">${f.cols * f.rows}</dd></div><div><dt>Dancing at once</dt><dd class="df-o-dan">${f.dancers}</dd></div></dl><p class="df-cap"${f.capped ? '' : ' hidden'}>20 × 20 ft is the biggest floor we build.</p>`
+    + `<p class="df-how">Our rule of thumb: a little under half your guests are on the floor at once, and each dancer wants about 4.5 square feet. It's a starting point. We'll check it against your room.</p><div class="actions df-act"><a class="btn solid" href="/get-a-quote">Get A Quote</a></div></section>`;
+  const html = out.html.replace('</header>', `</header><div class="df">${DF_DEFS}${opts}${sizer}</div>${DF_JS}`);
+  return { ...out, html, bodyClass: `${out.bodyClass} dfp` };
+}
 const SERVICE_PATHS = new Set(site.nav.find((n) => n.label === 'Services').children.map((c) => c.href));
 
 // ---- about
@@ -618,6 +677,7 @@ const BY_PATH = {
   '/get-a-quote': quote,
   '/catalog': catalog,
   '/chandelier-pendant-catalog': chandeliers,
+  '/led-dance-floor': danceFloor,
   '/about-wedding-lighting-co': about,
   '/faq': faq,
   '/wedding-decor-package-cost': packages,
