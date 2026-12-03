@@ -206,8 +206,11 @@ const cardIcon = (c) => serviceIcon(c.name) || pic(c.img[1], { alt: '', sizes: '
 // ---- home
 const HERO = [
   ['a16fb7_eb019a8fec284cbfb21d0b8c6fa4f89a~mv2.jpg', 'twinkle light canopy in a clear top tent for a wedding at virginia house in richmond', ''],
-  ['a16fb7_97fb74ec43184eb4944d3e1fae6e2c70~mv2.jpg', 'Cool blue uplighting around the dominion club ballroom', 'hx h2'],
-  ['a16fb7_36c036f4c13848dbadff5b21896dc4a2~mv2.jpg', 'rattan chandeliers pendants and lanterns for garden wedding maymont virginia', 'hx h3'],
+  ['wlc_bistro-dinner-maddie-joey.jpg', 'Bistro lights on poles over long dinner tables at dusk with mountains behind', 'hx h2'],
+  ['a16fb7_e29af5fcee384f189a44367bafad7f74~mv2.jpg', 'Mirrored disco balls and green garlands under a white tent ceiling with string lights', 'hx h3'],
+  ['wlc_dover-hall-chandeliers.jpg', 'Three crystal chandeliers over a reception table with flowers at Dover Hall', 'hx h4'],
+  ['wlc_draped-ceremony-strassers.jpg', 'Wedding ceremony under a hydrangea arch in front of swagged champagne drapes', 'hx h5'],
+  ['a16fb7_36c036f4c13848dbadff5b21896dc4a2~mv2.jpg', 'rattan chandeliers pendants and lanterns for garden wedding maymont virginia', 'hx h6'],
 ];
 const INTRO = [
   ['lighting, drapes, decor & more', "Find expert advice, exquisite designs, high quality rentals, and experienced industry insight for your event. Our lighting, decor & AV pros will bring your event vision to life with a turn-key solutions that meet and exceed your expectations. We can't wait to talk about your ideas, here's how we can help.", 'Services', '/services'],
@@ -834,6 +837,18 @@ async function stringCatalog(entry, trail, h) {
   return { html: `${pageHead(h.text, trail, { tag: h.tag, lede: entry.data.description })}${stringLights(entries, button, pictures)}`, bodyClass: 'slc' };
 }
 
+// ---- photo credit: the photographers' list, then every credited feature photo on one slanted film strip.
+// content/photo-credits.json holds each photographer, their site when we have it, and the photos used on feature pages.
+const CREDITS = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'content/photo-credits.json'), 'utf8'));
+function photoCredit(entry, trail, h) {
+  const intro = blocks(entry.body).find((b) => b[0] === 'p' && b[1].length >= 100);
+  if (!intro) return null;
+  const who = (c) => (c.url ? `<a href="${esc(c.url)}">${esc(c.name)}</a>` : esc(c.name));
+  const names = `<ul class="pc-names">${CREDITS.map((c) => `<li>${who(c)}</li>`).join('')}</ul>`;
+  const frames = CREDITS.flatMap((c) => c.photos.map((p) => `<figure>${pic(p.id, { alt: photos[p.id]?.alt || `Photo by ${c.name}`, sizes: '(min-width: 62rem) 22vw, 50vw' })}<figcaption>${who(c)}</figcaption></figure>`)).join('');
+  return { html: `${pageHead(h.text, trail, { lede: intro[1], tag: h.tag })}${names}<div class="pc-clip"><div class="pc-film">${frames}</div></div>`, bodyClass: 'pcr' };
+}
+
 const BY_PATH = {
   '/': home,
   '/services': services,
@@ -855,6 +870,7 @@ const BY_PATH = {
   '/stages': stages,
   '/wedding-decor-package-cost': packages,
   '/contact-us': contact,
+  '/photo-credit': photoCredit,
   '/silk-florals': async (entry, trail, h) => silkFlorals(entry, trail, h, { postCard, entries: await allEntries() }),
 };
 const BY_TEMPLATE = {

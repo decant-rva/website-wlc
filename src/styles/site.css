@@ -738,11 +738,12 @@ main>.posts .cd,main>.posts .cs,.rel .posts .cd,.rel .posts .cs{color:var(--pale
 .svct img{width:3.25rem;height:3.25rem;object-fit:contain}
 @media(max-width:61.99rem){.svct ul{grid-template-columns:repeat(3,minmax(0,1fr));padding:.6rem;gap:.5rem}.svct a{font-size:.9375rem;min-height:6.75rem;padding:.9rem .3rem .8rem}}
 
-/* hero crossfade: 3 photos, CSS only */
+/* hero crossfade: 6 photos, 6 s each, CSS only. Each photo stays until the next has covered it; the last fades to the first */
 .hero .pic .hx{opacity:0}
-@media(prefers-reduced-motion:no-preference){.hero .pic .h2{animation:hx2 18s infinite}.hero .pic .h3{animation:hx3 18s infinite}}
-@keyframes hx2{0%,28%{opacity:0}33%,72%{opacity:1}73%,100%{opacity:0}}
-@keyframes hx3{0%,61%{opacity:0}66%,95%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:no-preference){.hero .pic .hx{animation:hx 36s infinite}.hero .pic .h2{animation-delay:6s}.hero .pic .h3{animation-delay:12s}.hero .pic .h4{animation-delay:18s}.hero .pic .h5{animation-delay:24s}.hero .pic .h6{animation-name:hxl;animation-delay:30s}}
+.hero .pic .h2{object-position:8% 50%}.hero .pic .h4{object-position:50% 8%}
+@keyframes hx{0%{opacity:0}2.5%,19.2%{opacity:1}19.3%,100%{opacity:0}}
+@keyframes hxl{0%{opacity:0}2.5%,16.6%{opacity:1}19.1%,100%{opacity:0}}
 .hero .pic:has(.hp:checked) .hx{animation-play-state:paused}
 .hp{appearance:none;-webkit-appearance:none;position:absolute;z-index:4;right:.75rem;bottom:.75rem;width:2.75rem;height:2.75rem;margin:0;border:2px solid var(--white);border-radius:50%;background:var(--navy);cursor:pointer;display:grid;place-items:center}
 .hp::before{content:"";width:.75rem;height:.9rem;border-left:.28rem solid var(--white);border-right:.28rem solid var(--white);box-sizing:border-box}
@@ -3137,3 +3138,15 @@ ul.sf-tr.sf-in{list-style:none;padding:0 var(--gut)}
 .bq-chs.bq-on{counter-reset:ch 1}
 .sv11 .sv-film.sv-mid{margin-top:calc(var(--cut) * -1)}
 @media(max-width:61.99rem){.sv-film.sv-five{grid-template-columns:repeat(6,minmax(0,1fr))}.sv-five>picture>img{grid-column:span 2}.sv-five>picture:nth-child(-n+2)>img{grid-column:span 3}}
+/* photo credit: names, then the photos on a film strip laid at the beam angle (5vw in 100vw) */
+.pc-names{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:0 1.5rem;max-width:var(--max);margin:0 auto;padding:1.5rem var(--gut) 0;list-style:none;font:700 1.0625rem/1.3 "League Spartan",sans-serif}
+.pc-names li{padding:.75rem 0}
+.pc-names a{padding:.5rem 0;text-decoration-color:var(--amber);text-decoration-thickness:3px;text-underline-offset:.3em}
+.pc-clip{overflow:hidden;padding:calc(var(--cut) * .5 + 2rem) 0 calc(var(--cut) * .5 + 2.5rem)}
+.pc-film{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.35rem;background:var(--navy);padding:.35rem 0;transform:skewY(-2.862deg)}
+.pc-film figure{margin:0;overflow:hidden;background:var(--navy)}
+.pc-film picture{display:block;overflow:hidden}
+.pc-film img{width:100%;aspect-ratio:1/1;object-fit:cover;transform:skewY(2.862deg) scale(1.1)}
+.pc-film figcaption{position:relative;padding:.6rem .9rem .55rem;background:var(--navy);color:var(--white);font:700 1rem/1.25 "League Spartan",sans-serif}
+.pc-film figcaption a{display:inline-block;padding:.2rem 0;color:var(--amber);text-underline-offset:.25em}
+@media(max-width:61.99rem){.pc-names{grid-template-columns:repeat(2,minmax(0,1fr));font-size:1rem}.pc-film{grid-template-columns:repeat(2,minmax(0,1fr))}.pc-film figcaption{font-size:.95rem;padding:.5rem .7rem}}
