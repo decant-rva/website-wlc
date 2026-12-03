@@ -119,6 +119,7 @@
  },
  {
   "name": "Caterina Photography",
+  "url": "https://caterinaphotography.com/",
   "photos": [
    {
     "id": "a16fb7_cb23c6199fb54b6e932423a74fbc0ed3~mv2.jpg",
@@ -276,6 +277,10 @@
    {
     "id": "a16fb7_0fcb0009bd5441bda4474bcec95e9bd8~mv2.jpg",
     "page": "/silk-florals"
+   },
+   {
+    "id": "a16fb7_eb914fbb130040de88b4a978d2da77b9~mv2.jpg",
+    "page": "/photo-credit"
    }
   ]
  },
