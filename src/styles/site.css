@@ -3027,16 +3027,20 @@ ul.sf-tr.sf-in{list-style:none;padding:0 var(--gut)}
 .quote .qk-say{min-height:1.5em;margin:.35rem 0 .25rem;font-size:.9375rem;color:var(--slate)}
 .qk-list,.qk-list ul{list-style:none;margin:0;padding:0}
 .qk-g+.qk-g{margin-top:1rem}
-.qk-h{display:flex;align-items:stretch;width:fit-content;max-width:100%;min-height:3rem;margin:0 0 .5rem;cursor:pointer}
-.qk-tab{order:-1;display:inline-grid;flex:none;grid-template-columns:0fr;min-width:.6rem;background:var(--pb);transition:grid-template-columns .25s ease}
+/* a category heading: the colour box opens to Catalog and shines a beam across the row (owner's pick, 3 December 2026) */
+.qk-h{position:relative;display:flex;align-items:stretch;min-height:3rem;margin:0 0 .5rem;cursor:pointer}
+.qk-h::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--pc) 80%,transparent),color-mix(in srgb,var(--pc) 28%,transparent) 55%,transparent 96%);clip-path:polygon(0 18%,100% 0,100% 100%,0 82%);transform:scaleX(0);transform-origin:0 50%;transition:transform .4s ease-out;pointer-events:none}
+@media(hover:hover){.qk-h:hover::after{transform:scaleX(.35)}}
+.qk-h.qk-open::after{transform:none}
+.qk-tab{position:relative;z-index:1;order:-1;display:inline-grid;flex:none;grid-template-columns:0fr;min-width:.6rem;background:var(--pb);transition:grid-template-columns .25s ease}
 .qk-open .qk-tab{grid-template-columns:1fr}
 .qk-go{display:flex;align-items:center;min-width:0;overflow:hidden;visibility:hidden;color:var(--pn);font:700 1.1875rem/1 "League Spartan",sans-serif;text-decoration:none;white-space:nowrap;transition:visibility .25s}
-.qk-go::before,.qk-go::after{content:"";flex:none;width:1.1rem}
+.qk-go::before{content:"";flex:none;width:.9rem}
+.qk-go::after{content:"";flex:none;width:.5rem;height:.5rem;margin:-.1rem .95rem 0 .5rem;border:solid;border-width:3px 3px 0 0;transform:rotate(45deg);transition:translate .2s}
 .qk-open .qk-go{visibility:visible}
-.qk-go:hover{text-decoration:underline}
+.qk-go:hover::after{translate:.2rem 0}
 .qk-go:focus-visible{outline-offset:-4px;box-shadow:none}
-.qk-cat{padding:.2rem .9rem 0 .8rem;background:none;border:0;color:var(--navy);font:700 1.25rem/1.15 "League Spartan",sans-serif;text-align:left;cursor:pointer}
-.qk-h:hover .qk-cat{text-decoration:underline;text-underline-offset:.2em}
+.qk-cat{position:relative;z-index:1;flex:1;min-width:0;padding:.2rem .8rem 0;background:none;border:0;color:var(--navy);font:700 1.25rem/1.15 "League Spartan",sans-serif;text-align:left;cursor:pointer}
 .qk-g ul{display:grid;gap:.6rem}
 .qk-card{display:grid;grid-template-columns:4rem minmax(0,1fr) 7.25rem;grid-template-rows:minmax(5.5rem,auto) auto;gap:.5rem .8rem;align-items:center;padding:.6rem;background:var(--mist);border:2px solid transparent;transition:box-shadow .25s,opacity .25s,border-color .25s}
 .qk-ph{width:4rem;height:4rem;background:#fff}
@@ -3044,20 +3048,20 @@ ul.sf-tr.sf-in{list-style:none;padding:0 var(--gut)}
 .qk-ph img{width:100%;height:100%;object-fit:contain}
 .qk-t{min-width:0}
 .qk-nm,.qk-sp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
-.qk-nm{font-weight:500;line-height:1.25}
+.qk-nm{font-weight:500;line-height:1.25;text-decoration:none}a.qk-nm:hover{color:var(--pd)}
 .qk-sp{margin-top:.15rem;font-size:.875rem;line-height:1.35;color:var(--slate)}
 .qk-side{display:flex;flex-direction:column;align-items:flex-end;gap:.2rem}
 .qk-q{display:flex;align-items:center;border:2px solid var(--navy)}
 .qk-q button{width:2.25rem;height:2.25rem;padding:0;background:none;border:0;color:var(--navy);font:700 1.2rem/1 "DM Sans",sans-serif;cursor:pointer}
 .qk-q button:hover{background:var(--navy);color:var(--white)}
 .qk-q b{min-width:2rem;text-align:center}
-.qk-x{min-height:1.75rem;padding:0 .2rem;background:none;border:0;color:var(--slate);font:inherit;font-size:.875rem;text-decoration:underline;cursor:pointer}
+.qk-x{min-height:1.75rem;padding:0 .2rem;background:none;border:0;color:var(--slate);font:inherit;font-size:.875rem;font-weight:500;cursor:pointer}.qk-x:hover{color:var(--err)}
 .quote .qk-note{grid-column:1/-1;min-height:2.5rem;padding:.35rem .6rem;font-size:1rem;background:var(--white);border:1px solid var(--slate)}
 .qk-hot{border-color:var(--pc);box-shadow:0 0 0 1px var(--pc),0 0 22px 3px color-mix(in srgb,var(--pc) 65%,transparent)}
 .qk-dim{opacity:.55}.qk-dim:hover,.qk-dim:focus-within{opacity:1}
 .qk-lit .qk-hot{animation:qk-glow 1.8s ease-in-out 2}
 @keyframes qk-glow{50%{box-shadow:0 0 0 2px var(--pc),0 0 34px 8px color-mix(in srgb,var(--pc) 80%,transparent)}}
-@media(prefers-reduced-motion:reduce){.qk-lit .qk-hot{animation:none}.qk-card,.qk-toast,.qk-tab,.qk-go,.q6 .q5t .q5b{transition:none}}
+@media(prefers-reduced-motion:reduce){.qk-lit .qk-hot{animation:none}.qk-card,.qk-toast,.qk-tab,.qk-go,.qk-go::after,.qk-h::after,.q6 .q5t .q5b{transition:none}}
 @media(max-width:30rem){.qk-card{grid-template-columns:3.5rem minmax(0,1fr);grid-template-rows:minmax(5.5rem,auto) 2.75rem auto}.qk-ph{width:3.5rem;height:3.5rem}.qk-side{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between}.qk-x:only-child{margin-left:auto}.si{width:2.75rem;height:2.75rem}}
 /* ---- button rows: straight ends, slanted where two buttons meet (src/scripts/button-rows.js adds the classes) ---- */
 /* --l and --r are the slants, --e how far a slanted end reaches into the gap; what is left of the gap is 6px wide */
