@@ -12,6 +12,7 @@ import { BANDS, bandFor, floorFor } from './dance-floor.js';
 import { BOOKING_SCALE, SUBSCRIBE_FORM, serviceGroup } from '../../server/lib/quote-form-data.js';
 import { stringLights } from './string-lights.js';
 import { stageBuilder, stageQuotePrefill } from './stage-builder.js';
+import { silkFlorals } from './silk-florals.js';
 import { drapeSwatchbook, quotePrefill } from './drape-swatchbook.js';
 import { QUESTIONS, SCREENS, START, pickScreen } from './which-screen.js';
 import { ledTruss, slug } from './led-truss.js';
@@ -777,6 +778,7 @@ const BY_PATH = {
   '/stages': stages,
   '/wedding-decor-package-cost': packages,
   '/contact-us': contact,
+  '/silk-florals': async (entry, trail, h) => silkFlorals(entry, trail, h, { postCard, entries: await allEntries() }),
 };
 const BY_TEMPLATE = {
   product,
