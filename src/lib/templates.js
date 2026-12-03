@@ -206,8 +206,11 @@ const cardIcon = (c) => serviceIcon(c.name) || pic(c.img[1], { alt: '', sizes: '
 // ---- home
 const HERO = [
   ['a16fb7_eb019a8fec284cbfb21d0b8c6fa4f89a~mv2.jpg', 'twinkle light canopy in a clear top tent for a wedding at virginia house in richmond', ''],
-  ['a16fb7_97fb74ec43184eb4944d3e1fae6e2c70~mv2.jpg', 'Cool blue uplighting around the dominion club ballroom', 'hx h2'],
-  ['a16fb7_36c036f4c13848dbadff5b21896dc4a2~mv2.jpg', 'rattan chandeliers pendants and lanterns for garden wedding maymont virginia', 'hx h3'],
+  ['wlc_bistro-dinner-maddie-joey.jpg', 'Bistro lights on poles over long dinner tables at dusk with mountains behind', 'hx h2'],
+  ['a16fb7_e29af5fcee384f189a44367bafad7f74~mv2.jpg', 'Mirrored disco balls and green garlands under a white tent ceiling with string lights', 'hx h3'],
+  ['wlc_dover-hall-chandeliers.jpg', 'Three crystal chandeliers over a reception table with flowers at Dover Hall', 'hx h4'],
+  ['wlc_draped-ceremony-strassers.jpg', 'Wedding ceremony under a hydrangea arch in front of swagged champagne drapes', 'hx h5'],
+  ['a16fb7_36c036f4c13848dbadff5b21896dc4a2~mv2.jpg', 'rattan chandeliers pendants and lanterns for garden wedding maymont virginia', 'hx h6'],
 ];
 const INTRO = [
   ['lighting, drapes, decor & more', "Find expert advice, exquisite designs, high quality rentals, and experienced industry insight for your event. Our lighting, decor & AV pros will bring your event vision to life with a turn-key solutions that meet and exceed your expectations. We can't wait to talk about your ideas, here's how we can help.", 'Services', '/services'],
