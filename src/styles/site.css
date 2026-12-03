@@ -704,7 +704,7 @@ main>.posts .cd,main>.posts .cs,.rel .posts .cd,.rel .posts .cs{color:var(--pale
 .tp .fb a{position:relative;isolation:isolate;display:inline-flex;align-items:center;min-height:2.5rem;padding:.4rem 1.15rem .3rem;font:700 .95rem/1.15 "League Spartan",sans-serif;color:var(--navy);filter:drop-shadow(0 1px 1.5px rgba(20,28,64,.28));transform:rotate(-1.1deg)}
 .tp .fb li:nth-child(even) a{transform:rotate(.9deg)}
 .tp .fb li:nth-child(3n) a{transform:rotate(-.35deg) translateX(.25rem)}
-.tp .fb a::before,.tp .fh::after{content:"";position:absolute;z-index:-1;inset:0;background:repeating-linear-gradient(90deg,rgba(20,28,64,.045) 0 1px,transparent 1px 5px),var(--tape);clip-path:polygon(0 12%,.32rem 0,.14rem 24%,.4rem 37%,.06rem 50%,.34rem 63%,.1rem 77%,.38rem 89%,.16rem 100%,calc(100% - .3rem) 100%,100% 88%,calc(100% - .36rem) 74%,calc(100% - .08rem) 60%,calc(100% - .4rem) 46%,calc(100% - .1rem) 31%,calc(100% - .34rem) 16%,calc(100% - .12rem) 0)}
+.tp .fb a::before,.tp .fh::after{content:"";position:absolute;z-index:-1;inset:0;background:repeating-linear-gradient(90deg,rgba(20,28,64,.045) 0 1px,transparent 1px 5px),var(--tape);clip-path:polygon(.32rem 0,0 12%,.14rem 24%,.4rem 37%,.06rem 50%,.34rem 63%,.1rem 77%,.38rem 89%,.16rem 100%,calc(100% - .3rem) 100%,100% 88%,calc(100% - .36rem) 74%,calc(100% - .08rem) 60%,calc(100% - .4rem) 46%,calc(100% - .1rem) 31%,calc(100% - .34rem) 16%,calc(100% - .12rem) 0)}
 .tp .fb li:nth-child(even) a::before{clip-path:polygon(.2rem 0,.02rem 15%,.36rem 28%,.1rem 42%,.4rem 55%,.08rem 70%,.3rem 84%,0 100%,calc(100% - .14rem) 100%,calc(100% - .4rem) 86%,calc(100% - .06rem) 71%,calc(100% - .32rem) 57%,100% 43%,calc(100% - .36rem) 29%,calc(100% - .1rem) 14%,calc(100% - .3rem) 0)}
 .tp .fh{position:relative;isolation:isolate;display:inline-block;margin:0 0 .9rem -.2rem;padding:.55rem 1.3rem .4rem;color:var(--white);transform:rotate(-1.6deg);filter:drop-shadow(0 1px 1.5px rgba(20,28,64,.3))}
 .tp .fh::before{display:none}
@@ -907,7 +907,7 @@ main>.posts .cd,main>.posts .cs,.rel .posts .cd,.rel .posts .cs{color:var(--pale
 .cx5 .cats li{background:none;margin:0 -5%}
 .cx5 .cats a{align-items:center}
 .cx5 .cats img{aspect-ratio:3/4;clip-path:polygon(18% 0,100% 0,82% 100%,0 100%)}
-.cx5 .cats .cn{position:relative;z-index:1;margin-top:-1.4rem;padding:.5rem 1.1rem .35rem;background:repeating-linear-gradient(90deg,rgba(20,28,64,.05) 0 1px,transparent 1px 5px),var(--white);color:var(--navy);font:700 1.05rem/1.15 Kalam,"League Spartan",sans-serif;text-align:center;transform:rotate(-2deg);filter:drop-shadow(0 1px 2px rgba(20,28,64,.35));clip-path:polygon(0 12%,.3rem 0,.15rem 30%,.4rem 55%,.1rem 80%,.3rem 100%,calc(100% - .3rem) 100%,calc(100% - .1rem) 75%,calc(100% - .4rem) 50%,calc(100% - .15rem) 25%,calc(100% - .35rem) 0)}
+.cx5 .cats .cn{position:relative;z-index:1;margin-top:-1.4rem;padding:.5rem 1.1rem .35rem;background:repeating-linear-gradient(90deg,rgba(20,28,64,.05) 0 1px,transparent 1px 5px),var(--white);color:var(--navy);font:700 1.05rem/1.15 Kalam,"League Spartan",sans-serif;text-align:center;transform:rotate(-2deg);filter:drop-shadow(0 1px 2px rgba(20,28,64,.35));clip-path:polygon(.3rem 0,0 12%,.15rem 30%,.4rem 55%,.1rem 80%,.3rem 100%,calc(100% - .3rem) 100%,calc(100% - .1rem) 75%,calc(100% - .4rem) 50%,calc(100% - .15rem) 25%,calc(100% - .35rem) 0)}
 .cx5 .cats li:nth-child(even) .cn{transform:rotate(1.5deg)}
 @media(max-width:61.99rem){
  .cx1 .cats li,.cx1 .cats li:nth-child(-n+2){grid-column:span 6}.cx1 .cats li:nth-child(-n+2){grid-column:span 12}
@@ -1025,7 +1025,7 @@ main>.posts .cd,main>.posts .cs,.rel .posts .cd,.rel .posts .cs{color:var(--pale
 .nw2 .nwg span{background:var(--mist);padding:.9rem;clip-path:polygon(0 0,calc(100% - 1.6rem) 0,100% 1.6rem,100% 100%,0 100%)}
 .nw2 .nwg span::after{content:"";position:absolute;left:0;bottom:0;width:1.3rem;height:1.3rem;background:var(--blue);clip-path:polygon(0 0,0 100%,100% 100%)}
 /* N3 pin-spot glow */
-.nw3 h2{display:inline-block;padding:.5rem 1.3rem .35rem;background:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 1px,transparent 1px 5px),var(--navy);color:var(--white);font-family:Kalam,"League Spartan",sans-serif;transform:rotate(-1.2deg);clip-path:polygon(0 12%,.3rem 0,.15rem 30%,.4rem 55%,.1rem 80%,.3rem 100%,calc(100% - .3rem) 100%,calc(100% - .1rem) 75%,calc(100% - .4rem) 50%,calc(100% - .15rem) 25%,calc(100% - .35rem) 0)}
+.nw3 h2{display:inline-block;padding:.5rem 1.3rem .35rem;background:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 1px,transparent 1px 5px),var(--navy);color:var(--white);font-family:Kalam,"League Spartan",sans-serif;transform:rotate(-1.2deg);clip-path:polygon(.3rem 0,0 12%,.15rem 30%,.4rem 55%,.1rem 80%,.3rem 100%,calc(100% - .3rem) 100%,calc(100% - .1rem) 75%,calc(100% - .4rem) 50%,calc(100% - .15rem) 25%,calc(100% - .35rem) 0)}
 .nw3 h2::after{display:none}
 .nw3 .nwg span{padding:.8rem;background:radial-gradient(closest-side,#DCE6FB 0,#EEF2FB 55%,rgba(255,255,255,0) 100%)}
 /* N4 leaning panels */
@@ -1217,7 +1217,7 @@ main>.posts .cd,main>.posts .cs,.rel .posts .cd,.rel .posts .cs{color:var(--pale
 .vg-lean li{margin:0 -5%}
 .vg-lean a{display:flex;flex-direction:column;align-items:center;color:var(--navy);text-decoration:none}
 .vg-lean img{width:100%;aspect-ratio:3/4;object-fit:cover;clip-path:polygon(18% 0,100% 0,82% 100%,0 100%)}
-.vg-lean .vg-n,.vg-board .vg-n{position:relative;z-index:1;margin-top:-1.3rem;padding:.5rem 1rem .35rem;background:repeating-linear-gradient(90deg,rgba(20,28,64,.05) 0 1px,transparent 1px 5px),var(--white);font:700 1rem/1.15 Kalam,"League Spartan",sans-serif;text-align:center;transform:rotate(-2deg);filter:drop-shadow(0 1px 2px rgba(20,28,64,.35));clip-path:polygon(0 12%,.3rem 0,.15rem 30%,.4rem 55%,.1rem 80%,.3rem 100%,calc(100% - .3rem) 100%,calc(100% - .1rem) 75%,calc(100% - .4rem) 50%,calc(100% - .15rem) 25%,calc(100% - .35rem) 0)}
+.vg-lean .vg-n,.vg-board .vg-n{position:relative;z-index:1;margin-top:-1.3rem;padding:.5rem 1rem .35rem;background:repeating-linear-gradient(90deg,rgba(20,28,64,.05) 0 1px,transparent 1px 5px),var(--white);font:700 1rem/1.15 Kalam,"League Spartan",sans-serif;text-align:center;transform:rotate(-2deg);filter:drop-shadow(0 1px 2px rgba(20,28,64,.35));clip-path:polygon(.3rem 0,0 12%,.15rem 30%,.4rem 55%,.1rem 80%,.3rem 100%,calc(100% - .3rem) 100%,calc(100% - .1rem) 75%,calc(100% - .4rem) 50%,calc(100% - .15rem) 25%,calc(100% - .35rem) 0)}
 .vg-lean li:nth-child(even) .vg-n{transform:rotate(1.5deg)}
 /* G9 split */
 .vg-split{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);align-items:start}
@@ -1567,11 +1567,11 @@ main>.posts .cd,main>.posts .cs,.rel .posts .cd,.rel .posts .cs{color:var(--pale
 .bq10 .bp{max-width:calc(48rem + 2 * var(--gut));padding-top:3rem;padding-bottom:3rem}
 .bq10 .bp h2,.bq10 .bp h3{position:relative;isolation:isolate;display:table;margin:2.75rem 0 1.2rem -.4rem;padding:.7rem 1.5rem .45rem;color:var(--white);font:700 1.5rem/1.2 Kalam,"League Spartan",cursive;transform:rotate(-1.2deg);filter:drop-shadow(0 1px 1.5px rgba(20,28,64,.3))}
 .bq10 .bp h3:nth-of-type(even){transform:rotate(.9deg)}
-.bq10 .bp h2::after,.bq10 .bp h3::after{content:"";position:absolute;z-index:-1;inset:0;width:auto;height:auto;margin:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 1px,transparent 1px 5px),var(--navy);clip-path:polygon(0 12%,.32rem 0,.14rem 24%,.4rem 37%,.06rem 50%,.34rem 63%,.1rem 77%,.38rem 89%,.16rem 100%,calc(100% - .3rem) 100%,100% 88%,calc(100% - .36rem) 74%,calc(100% - .08rem) 60%,calc(100% - .4rem) 46%,calc(100% - .1rem) 31%,calc(100% - .34rem) 16%,calc(100% - .12rem) 0)}
+.bq10 .bp h2::after,.bq10 .bp h3::after{content:"";position:absolute;z-index:-1;inset:0;width:auto;height:auto;margin:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 1px,transparent 1px 5px),var(--navy);clip-path:polygon(.32rem 0,0 12%,.14rem 24%,.4rem 37%,.06rem 50%,.34rem 63%,.1rem 77%,.38rem 89%,.16rem 100%,calc(100% - .3rem) 100%,100% 88%,calc(100% - .36rem) 74%,calc(100% - .08rem) 60%,calc(100% - .4rem) 46%,calc(100% - .1rem) 31%,calc(100% - .34rem) 16%,calc(100% - .12rem) 0)}
 .bq10 .post .fig{position:relative;width:auto;margin:3rem auto;padding:.8rem .8rem 0;background:var(--white);box-shadow:0 .4rem 1.2rem rgba(20,28,64,.18);transform:rotate(-1.4deg)}
 .bq10 .post .fig:nth-of-type(even){transform:rotate(1.2deg)}
 .bq10 .post .fig img{display:block;width:100%}
-.bq10 .post .fig::before{content:"";position:absolute;z-index:2;left:50%;top:-1.1rem;width:8rem;height:2.1rem;margin-left:-4rem;background:repeating-linear-gradient(90deg,rgba(20,28,64,.05) 0 1px,transparent 1px 5px),rgba(255,182,39,.85);transform:rotate(-3deg);clip-path:polygon(0 12%,.32rem 0,.14rem 24%,.4rem 37%,.06rem 50%,.34rem 63%,.1rem 77%,.38rem 89%,.16rem 100%,calc(100% - .3rem) 100%,100% 88%,calc(100% - .36rem) 74%,calc(100% - .08rem) 60%,calc(100% - .4rem) 46%,calc(100% - .1rem) 31%,calc(100% - .34rem) 16%,calc(100% - .12rem) 0)}
+.bq10 .post .fig::before{content:"";position:absolute;z-index:2;left:50%;top:-1.1rem;width:8rem;height:2.1rem;margin-left:-4rem;background:repeating-linear-gradient(90deg,rgba(20,28,64,.05) 0 1px,transparent 1px 5px),rgba(255,182,39,.85);transform:rotate(-3deg);clip-path:polygon(.32rem 0,0 12%,.14rem 24%,.4rem 37%,.06rem 50%,.34rem 63%,.1rem 77%,.38rem 89%,.16rem 100%,calc(100% - .3rem) 100%,100% 88%,calc(100% - .36rem) 74%,calc(100% - .08rem) 60%,calc(100% - .4rem) 46%,calc(100% - .1rem) 31%,calc(100% - .34rem) 16%,calc(100% - .12rem) 0)}
 .bq10 .post .fig figcaption{width:auto;min-width:0;margin:0;padding:.7rem .4rem .8rem;color:var(--navy);font:700 1.15rem/1.3 Kalam,"League Spartan",cursive;text-align:center}
 .bq10 .post .fig figcaption::before,.bq10 .post .fig figcaption::after{display:none}
 .bq10 .cta{background:var(--white)}
@@ -1614,7 +1614,7 @@ main>.posts .cd,main>.posts .cs,.rel .posts .cd,.rel .posts .cs{color:var(--pale
 .bq11 .bq-ch .bp>h2::before,.bq11 .bq-ch .bp>h3::before{display:none}
 .bq11 .bq-ch .bp>h2,.bq11 .bq-ch .bp>h3{position:relative;isolation:isolate;display:table;margin:0 0 1.4rem -.4rem;padding:.7rem 1.5rem .45rem;color:var(--navy);font:700 clamp(1.3rem,2.2vw,1.7rem)/1.2 Kalam,"League Spartan",cursive;transform:rotate(-1.3deg);filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
 .bq11 .bq-ch:nth-child(even) .bp>h2,.bq11 .bq-ch:nth-child(even) .bp>h3{transform:rotate(1deg)}
-.bq11 .bq-ch .bp>h2::after,.bq11 .bq-ch .bp>h3::after{content:"";display:block;position:absolute;z-index:-1;inset:0;width:auto;height:auto;margin:0;background:repeating-linear-gradient(90deg,rgba(20,28,64,.05) 0 1px,transparent 1px 5px),#FFF6DC;clip-path:polygon(0 12%,.32rem 0,.14rem 24%,.4rem 37%,.06rem 50%,.34rem 63%,.1rem 77%,.38rem 89%,.16rem 100%,calc(100% - .3rem) 100%,100% 88%,calc(100% - .36rem) 74%,calc(100% - .08rem) 60%,calc(100% - .4rem) 46%,calc(100% - .1rem) 31%,calc(100% - .34rem) 16%,calc(100% - .12rem) 0)}
+.bq11 .bq-ch .bp>h2::after,.bq11 .bq-ch .bp>h3::after{content:"";display:block;position:absolute;z-index:-1;inset:0;width:auto;height:auto;margin:0;background:repeating-linear-gradient(90deg,rgba(20,28,64,.05) 0 1px,transparent 1px 5px),#FFF6DC;clip-path:polygon(.32rem 0,0 12%,.14rem 24%,.4rem 37%,.06rem 50%,.34rem 63%,.1rem 77%,.38rem 89%,.16rem 100%,calc(100% - .3rem) 100%,100% 88%,calc(100% - .36rem) 74%,calc(100% - .08rem) 60%,calc(100% - .4rem) 46%,calc(100% - .1rem) 31%,calc(100% - .34rem) 16%,calc(100% - .12rem) 0)}
 .bq11 .bp ol{list-style:none;padding:0;counter-reset:n}
 .bq11 .bp ol li{counter-increment:n;position:relative;margin:0;padding:1.1rem 0 1.1rem 3.5rem;border-top:1px solid rgba(255,255,255,.18)}
 .bq11 .bp ol li::before{content:counter(n);position:absolute;left:0;top:.9rem;font:800 2.2rem/1 "League Spartan",sans-serif;color:var(--blue)}
@@ -1623,7 +1623,7 @@ main>.posts .cd,main>.posts .cs,.rel .posts .cd,.rel .posts .cs{color:var(--pale
 .bq11 .bq-ch:nth-child(even) .bq-ph .fig,.bq11 .bq-ph .fig:nth-child(2){transform:rotate(1.4deg)}
 .bq11 .bq-ph .fig+.fig{margin-top:2.6rem}
 .bq11 .bq-ph .fig img,.bq11 .bq-ph .fig:nth-child(2) img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;clip-path:none}
-.bq11 .bq-ph .fig::before{content:"";display:block;position:absolute;z-index:2;inset:auto;left:50%;top:-1.1rem;width:8rem;height:2.1rem;margin-left:-4rem;background:repeating-linear-gradient(90deg,rgba(20,28,64,.05) 0 1px,transparent 1px 5px),rgba(255,182,39,.9);transform:rotate(-3deg);clip-path:polygon(0 12%,.32rem 0,.14rem 24%,.4rem 37%,.06rem 50%,.34rem 63%,.1rem 77%,.38rem 89%,.16rem 100%,calc(100% - .3rem) 100%,100% 88%,calc(100% - .36rem) 74%,calc(100% - .08rem) 60%,calc(100% - .4rem) 46%,calc(100% - .1rem) 31%,calc(100% - .34rem) 16%,calc(100% - .12rem) 0)}
+.bq11 .bq-ph .fig::before{content:"";display:block;position:absolute;z-index:2;inset:auto;left:50%;top:-1.1rem;width:8rem;height:2.1rem;margin-left:-4rem;background:repeating-linear-gradient(90deg,rgba(20,28,64,.05) 0 1px,transparent 1px 5px),rgba(255,182,39,.9);transform:rotate(-3deg);clip-path:polygon(.32rem 0,0 12%,.14rem 24%,.4rem 37%,.06rem 50%,.34rem 63%,.1rem 77%,.38rem 89%,.16rem 100%,calc(100% - .3rem) 100%,100% 88%,calc(100% - .36rem) 74%,calc(100% - .08rem) 60%,calc(100% - .4rem) 46%,calc(100% - .1rem) 31%,calc(100% - .34rem) 16%,calc(100% - .12rem) 0)}
 .bq11 .bq-ph .fig figcaption{margin:0;padding:.7rem .4rem .8rem;color:var(--navy);font:700 1.1rem/1.3 Kalam,"League Spartan",cursive;text-align:center}
 @media(max-width:61.99rem){.bq11 .bq-ph{padding:1rem .2rem 0}.bq11 .bq-ph .fig img{clip-path:none}.bq11 .bq-ph .fig::before{display:block}}
 .bq11 .bq-ph .fig+.fig{z-index:2;margin-top:3rem}
@@ -1640,7 +1640,7 @@ main>.posts .cd,main>.posts .cs,.rel .posts .cd,.rel .posts .cs{color:var(--pale
 /* ---- blog index modelled on the post page (bgx): taped prints in tidy columns ---- */
 .bgx main>.posts{counter-reset:pc;gap:3rem 2rem;padding-top:3.5rem}
 .bgx main>.posts li{counter-increment:pc;position:relative;overflow:visible;background:var(--mist);color:var(--navy);padding:.8rem .8rem 1.1rem;box-shadow:0 .5rem 1.2rem rgba(20,28,64,.28)}
-.bgx main>.posts li::before{content:"";position:absolute;z-index:2;left:50%;top:-1.1rem;width:8rem;height:2.1rem;margin-left:-4rem;background:repeating-linear-gradient(90deg,rgba(20,28,64,.05) 0 1px,transparent 1px 5px),rgba(255,182,39,.94);transform:rotate(-3deg);clip-path:polygon(0 12%,.32rem 0,.14rem 24%,.4rem 37%,.06rem 50%,.34rem 63%,.1rem 77%,.38rem 89%,.16rem 100%,calc(100% - .3rem) 100%,100% 88%,calc(100% - .36rem) 74%,calc(100% - .08rem) 60%,calc(100% - .4rem) 46%,calc(100% - .1rem) 31%,calc(100% - .34rem) 16%,calc(100% - .12rem) 0)}
+.bgx main>.posts li::before{content:"";position:absolute;z-index:2;left:50%;top:-1.1rem;width:8rem;height:2.1rem;margin-left:-4rem;background:repeating-linear-gradient(90deg,rgba(20,28,64,.05) 0 1px,transparent 1px 5px),rgba(255,182,39,.94);transform:rotate(-3deg);clip-path:polygon(.32rem 0,0 12%,.14rem 24%,.4rem 37%,.06rem 50%,.34rem 63%,.1rem 77%,.38rem 89%,.16rem 100%,calc(100% - .3rem) 100%,100% 88%,calc(100% - .36rem) 74%,calc(100% - .08rem) 60%,calc(100% - .4rem) 46%,calc(100% - .1rem) 31%,calc(100% - .34rem) 16%,calc(100% - .12rem) 0)}
 .bgx main>.posts li:nth-child(even)::before{transform:rotate(2.5deg)}
 .bgx main>.posts img{aspect-ratio:4/3;object-fit:cover;width:100%}
 .bgx main>.posts .ct{margin:0;padding:.9rem .3rem 0;isolation:auto}
@@ -1648,7 +1648,7 @@ main>.posts .cd,main>.posts .cs,.rel .posts .cd,.rel .posts .cs{color:var(--pale
 .bgx main>.posts .cd{display:flex;align-items:baseline;gap:.7rem;color:var(--navy);font:700 1.05rem/1.2 Kalam,"League Spartan",cursive}
 .bgx main>.posts .cd::before{content:counter(pc,decimal-leading-zero);font:800 2.2rem/1 "League Spartan",sans-serif;color:var(--navy)}
 .bgx main>.posts .cn{position:relative;isolation:isolate;align-self:flex-start;margin:.6rem 0 .7rem -.5rem;padding:.6rem 1.1rem .4rem;color:var(--navy);font:700 1.2rem/1.2 Kalam,"League Spartan",cursive}
-.bgx main>.posts .cn::after{content:"";position:absolute;z-index:-1;inset:0;background:repeating-linear-gradient(90deg,rgba(20,28,64,.06) 0 1px,transparent 1px 5px),var(--amber);clip-path:polygon(0 12%,.32rem 0,.14rem 24%,.4rem 37%,.06rem 50%,.34rem 63%,.1rem 77%,.38rem 89%,.16rem 100%,calc(100% - .3rem) 100%,100% 88%,calc(100% - .36rem) 74%,calc(100% - .08rem) 60%,calc(100% - .4rem) 46%,calc(100% - .1rem) 31%,calc(100% - .34rem) 16%,calc(100% - .12rem) 0)}
+.bgx main>.posts .cn::after{content:"";position:absolute;z-index:-1;inset:0;background:repeating-linear-gradient(90deg,rgba(20,28,64,.06) 0 1px,transparent 1px 5px),var(--amber);clip-path:polygon(.32rem 0,0 12%,.14rem 24%,.4rem 37%,.06rem 50%,.34rem 63%,.1rem 77%,.38rem 89%,.16rem 100%,calc(100% - .3rem) 100%,100% 88%,calc(100% - .36rem) 74%,calc(100% - .08rem) 60%,calc(100% - .4rem) 46%,calc(100% - .1rem) 31%,calc(100% - .34rem) 16%,calc(100% - .12rem) 0)}
 .bgx main>.posts .cs{color:var(--navy)}
 .bgx main>.posts a:focus-visible{outline:3px solid var(--navy);outline-offset:4px}
 .bgx main>.posts li::before{background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,transparent 1px 5px),var(--navy)}
@@ -1684,7 +1684,7 @@ main>.posts .cd,main>.posts .cs,.rel .posts .cd,.rel .posts .cs{color:var(--pale
 .ab-sb1{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:3.5rem;align-items:center}
 .ab-sb p{font-size:1.125rem;line-height:1.7}.ab-sb a{color:var(--amber)}
 .ab-sb h2{position:relative;isolation:isolate;display:table;margin:0 0 1.4rem -.4rem;padding:.7rem 1.5rem .45rem;color:var(--navy);font:700 clamp(1.3rem,2.4vw,1.8rem)/1.2 Kalam,"League Spartan",cursive;transform:rotate(-1.3deg)}
-.ab-sb h2::after,.ab-print::before,.ab-cards div::before{content:"";position:absolute;z-index:-1;inset:0;background:repeating-linear-gradient(90deg,rgba(20,28,64,.06) 0 1px,transparent 1px 5px),var(--amber);clip-path:polygon(0 12%,.32rem 0,.14rem 24%,.4rem 37%,.06rem 50%,.34rem 63%,.1rem 77%,.38rem 89%,.16rem 100%,calc(100% - .3rem) 100%,100% 88%,calc(100% - .36rem) 74%,calc(100% - .08rem) 60%,calc(100% - .4rem) 46%,calc(100% - .1rem) 31%,calc(100% - .34rem) 16%,calc(100% - .12rem) 0)}
+.ab-sb h2::after,.ab-print::before,.ab-cards div::before{content:"";position:absolute;z-index:-1;inset:0;background:repeating-linear-gradient(90deg,rgba(20,28,64,.06) 0 1px,transparent 1px 5px),var(--amber);clip-path:polygon(.32rem 0,0 12%,.14rem 24%,.4rem 37%,.06rem 50%,.34rem 63%,.1rem 77%,.38rem 89%,.16rem 100%,calc(100% - .3rem) 100%,100% 88%,calc(100% - .36rem) 74%,calc(100% - .08rem) 60%,calc(100% - .4rem) 46%,calc(100% - .1rem) 31%,calc(100% - .34rem) 16%,calc(100% - .12rem) 0)}
 .ab-print{position:relative;margin:0;padding:.8rem .8rem 2.2rem;background:var(--white);box-shadow:0 .6rem 1.6rem rgba(0,0,0,.45);transform:rotate(-1.6deg)}
 .ab-print img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
 .ab-print::before,.ab-cards div::before{z-index:2;inset:auto;left:50%;top:-1.1rem;width:7.5rem;height:2.1rem;margin-left:-3.75rem;transform:rotate(-3deg)}
@@ -1938,7 +1938,7 @@ main>.posts .cd,main>.posts .cs,.rel .posts .cd,.rel .posts .cs{color:var(--pale
 .ab9 .ab-lead{padding-bottom:3.5rem}
 /* A9: BEAUTIFULer mark at half size on a strip of navy tape under the story */
 .ab-tm{position:relative;isolation:isolate;width:min(100%,27rem);margin:2.5rem auto 0;padding:1.3rem 2rem 1.1rem;text-align:center;transform:rotate(-1.4deg);filter:drop-shadow(0 2px 3px rgba(20,28,64,.35))}
-.ab-tm::before{content:"";position:absolute;z-index:-1;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 1px,transparent 1px 5px),var(--navy);clip-path:polygon(0 6%,.4rem 0,.18rem 14%,.5rem 26%,.08rem 40%,.42rem 54%,.12rem 68%,.48rem 82%,.2rem 100%,calc(100% - .38rem) 100%,100% 86%,calc(100% - .45rem) 72%,calc(100% - .1rem) 58%,calc(100% - .5rem) 44%,calc(100% - .12rem) 30%,calc(100% - .42rem) 15%,calc(100% - .15rem) 0)}
+.ab-tm::before{content:"";position:absolute;z-index:-1;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 1px,transparent 1px 5px),var(--navy);clip-path:polygon(.4rem 0,0 6%,.18rem 14%,.5rem 26%,.08rem 40%,.42rem 54%,.12rem 68%,.48rem 82%,.2rem 100%,calc(100% - .38rem) 100%,100% 86%,calc(100% - .45rem) 72%,calc(100% - .1rem) 58%,calc(100% - .5rem) 44%,calc(100% - .12rem) 30%,calc(100% - .42rem) 15%,calc(100% - .15rem) 0)}
 .ab-tm img{display:block;width:100%;height:auto}
 .ab-tm p{margin:.3rem 0 0;color:#5E93FB;font:800 clamp(.7rem,1.9vw,1.15rem)/1.1 "League Spartan",sans-serif;letter-spacing:.06em;text-transform:uppercase;max-width:none}
 .ab9 .ab-lead{padding-bottom:4.5rem}
@@ -1949,7 +1949,7 @@ main>.posts .cd,main>.posts .cs,.rel .posts .cd,.rel .posts .cs{color:var(--pale
 .ab-ph{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:2rem}
 .ab-ph .crumbs{grid-column:1/-1}
 .ab-tag{position:relative;isolation:isolate;margin:0 0 .6rem;padding:.7rem 1.6rem .45rem;color:var(--navy);font:700 clamp(1.3rem,2.6vw,2.1rem)/1.15 Kalam,"League Spartan",cursive;transform:rotate(-2deg);justify-self:end}
-.ab-tag::before{content:"";position:absolute;z-index:-1;inset:0;background:repeating-linear-gradient(90deg,rgba(20,28,64,.06) 0 1px,transparent 1px 5px),var(--amber);clip-path:polygon(0 12%,.32rem 0,.14rem 24%,.4rem 37%,.06rem 50%,.34rem 63%,.1rem 77%,.38rem 89%,.16rem 100%,calc(100% - .3rem) 100%,100% 88%,calc(100% - .36rem) 74%,calc(100% - .08rem) 60%,calc(100% - .4rem) 46%,calc(100% - .1rem) 31%,calc(100% - .34rem) 16%,calc(100% - .12rem) 0)}
+.ab-tag::before{content:"";position:absolute;z-index:-1;inset:0;background:repeating-linear-gradient(90deg,rgba(20,28,64,.06) 0 1px,transparent 1px 5px),var(--amber);clip-path:polygon(.32rem 0,0 12%,.14rem 24%,.4rem 37%,.06rem 50%,.34rem 63%,.1rem 77%,.38rem 89%,.16rem 100%,calc(100% - .3rem) 100%,100% 88%,calc(100% - .36rem) 74%,calc(100% - .08rem) 60%,calc(100% - .4rem) 46%,calc(100% - .1rem) 31%,calc(100% - .34rem) 16%,calc(100% - .12rem) 0)}
 @media(max-width:39.99rem){.ab-ph{grid-template-columns:minmax(0,1fr)}.ab-tag{justify-self:start;margin:1rem 0 .4rem -.3rem}}
 /* A9 tape: longer strip, BEAUTIFULer mark slid left, WLC logo beside it */
 .ab-tm{width:min(100%,44rem);display:flex;align-items:center;gap:2rem;padding:1.3rem 2.75rem 1.1rem 2.25rem;text-align:left}
@@ -1971,7 +1971,7 @@ main>.posts .cd,main>.posts .cs,.rel .posts .cd,.rel .posts .cs{color:var(--pale
 .cn-w{max-width:calc(46rem + 2 * var(--gut));margin:0 auto;padding:2.5rem var(--gut) 3.5rem;font-size:1.125rem;line-height:1.7}
 .cn-off{font-size:1rem;color:var(--slate)}.cn-off b{color:var(--navy);font-family:"League Spartan",sans-serif}
 .cn-tape{position:relative;isolation:isolate;display:table;margin:0 0 1.5rem -.4rem;padding:.7rem 1.5rem .45rem;color:var(--navy);font:700 clamp(1.15rem,2.4vw,1.6rem)/1.2 Kalam,"League Spartan",cursive;transform:rotate(-1.3deg)}
-.cn-tape::before,.cn-card h2::before{content:"";position:absolute;z-index:-1;inset:0;background:repeating-linear-gradient(90deg,rgba(20,28,64,.06) 0 1px,transparent 1px 5px),var(--amber);clip-path:polygon(0 12%,.32rem 0,.14rem 24%,.4rem 37%,.06rem 50%,.34rem 63%,.1rem 77%,.38rem 89%,.16rem 100%,calc(100% - .3rem) 100%,100% 88%,calc(100% - .36rem) 74%,calc(100% - .08rem) 60%,calc(100% - .4rem) 46%,calc(100% - .1rem) 31%,calc(100% - .34rem) 16%,calc(100% - .12rem) 0)}
+.cn-tape::before,.cn-card h2::before{content:"";position:absolute;z-index:-1;inset:0;background:repeating-linear-gradient(90deg,rgba(20,28,64,.06) 0 1px,transparent 1px 5px),var(--amber);clip-path:polygon(.32rem 0,0 12%,.14rem 24%,.4rem 37%,.06rem 50%,.34rem 63%,.1rem 77%,.38rem 89%,.16rem 100%,calc(100% - .3rem) 100%,100% 88%,calc(100% - .36rem) 74%,calc(100% - .08rem) 60%,calc(100% - .4rem) 46%,calc(100% - .1rem) 31%,calc(100% - .34rem) 16%,calc(100% - .12rem) 0)}
 /* C1 */
 .cn-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;padding:.5rem .5rem 0}
 .cn-t{display:flex;flex-direction:column;justify-content:flex-end;min-height:15rem;padding:1.4rem 1.4rem 1.3rem;text-decoration:none;color:var(--navy);background:#5E93FB;clip-path:polygon(0 0,calc(100% - 2.2rem) 0,100% 2.2rem,100% 100%,0 100%)}
@@ -1994,7 +1994,7 @@ main>.posts .cd,main>.posts .cs,.rel .posts .cd,.rel .posts .cs{color:var(--pale
 .cn3 #main{background:var(--navy)}.cn3 .ph{clip-path:none;padding-bottom:1rem}
 .cn-sb{max-width:74rem;margin:0 auto;padding:2rem var(--gut) 4.5rem;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:3.5rem;align-items:center}
 .cn-card{position:relative;background:var(--mist);color:var(--navy);padding:2.2rem 2rem 1.8rem;box-shadow:0 .6rem 1.6rem rgba(0,0,0,.45);transform:rotate(1deg);font-size:1.0625rem;line-height:1.65}
-.cn-card::before{content:"";position:absolute;left:50%;top:-1.1rem;width:8rem;height:2.1rem;margin-left:-4rem;background:repeating-linear-gradient(90deg,rgba(20,28,64,.06) 0 1px,transparent 1px 5px),#5E93FB;transform:rotate(-3deg);clip-path:polygon(0 12%,.32rem 0,.14rem 24%,.4rem 37%,.06rem 50%,.34rem 63%,.1rem 77%,.38rem 89%,.16rem 100%,calc(100% - .3rem) 100%,100% 88%,calc(100% - .36rem) 74%,calc(100% - .08rem) 60%,calc(100% - .4rem) 46%,calc(100% - .1rem) 31%,calc(100% - .34rem) 16%,calc(100% - .12rem) 0)}
+.cn-card::before{content:"";position:absolute;left:50%;top:-1.1rem;width:8rem;height:2.1rem;margin-left:-4rem;background:repeating-linear-gradient(90deg,rgba(20,28,64,.06) 0 1px,transparent 1px 5px),#5E93FB;transform:rotate(-3deg);clip-path:polygon(.32rem 0,0 12%,.14rem 24%,.4rem 37%,.06rem 50%,.34rem 63%,.1rem 77%,.38rem 89%,.16rem 100%,calc(100% - .3rem) 100%,100% 88%,calc(100% - .36rem) 74%,calc(100% - .08rem) 60%,calc(100% - .4rem) 46%,calc(100% - .1rem) 31%,calc(100% - .34rem) 16%,calc(100% - .12rem) 0)}
 .cn-card h2{position:relative;isolation:isolate;display:table;margin:0 0 1.2rem -.5rem;padding:.7rem 1.6rem .45rem;font:700 clamp(1.5rem,2.8vw,2.1rem)/1.1 Kalam,"League Spartan",cursive;transform:rotate(-2deg)}
 .cn-dl{margin:1.2rem 0}.cn-dl div{padding:.6rem 0;border-top:1px dashed rgba(20,28,64,.3)}
 .cn-dl dt{font:700 1.15rem/1.2 Kalam,"League Spartan",cursive}.cn-dl dd{margin:.1rem 0 0;font-weight:500;overflow-wrap:anywhere}
@@ -2142,7 +2142,7 @@ main>.posts .cd,main>.posts .cs,.rel .posts .cd,.rel .posts .cs{color:var(--pale
 /* B2 tape trail */
 .bc2 ol{gap:.5rem .2rem}
 .bc2 a,.bc2 [aria-current]{position:relative;isolation:isolate;min-height:2.1rem;padding:.4rem 1rem .25rem;color:var(--navy);text-decoration:none;font:700 1rem/1.1 Kalam,"League Spartan",cursive;filter:drop-shadow(0 1px 1.5px rgba(20,28,64,.3))}
-.bc2 a::before,.bc2 [aria-current]::before{content:"";position:absolute;z-index:-1;inset:0;background:repeating-linear-gradient(90deg,rgba(20,28,64,.05) 0 1px,transparent 1px 5px),#F4F1E6;clip-path:polygon(0 12%,.32rem 0,.14rem 24%,.4rem 37%,.06rem 50%,.34rem 63%,.1rem 77%,.38rem 89%,.16rem 100%,calc(100% - .3rem) 100%,100% 88%,calc(100% - .36rem) 74%,calc(100% - .08rem) 60%,calc(100% - .4rem) 46%,calc(100% - .1rem) 31%,calc(100% - .34rem) 16%,calc(100% - .12rem) 0)}
+.bc2 a::before,.bc2 [aria-current]::before{content:"";position:absolute;z-index:-1;inset:0;background:repeating-linear-gradient(90deg,rgba(20,28,64,.05) 0 1px,transparent 1px 5px),#F4F1E6;clip-path:polygon(.32rem 0,0 12%,.14rem 24%,.4rem 37%,.06rem 50%,.34rem 63%,.1rem 77%,.38rem 89%,.16rem 100%,calc(100% - .3rem) 100%,100% 88%,calc(100% - .36rem) 74%,calc(100% - .08rem) 60%,calc(100% - .4rem) 46%,calc(100% - .1rem) 31%,calc(100% - .34rem) 16%,calc(100% - .12rem) 0)}
 .bc2 [aria-current]::before{background:repeating-linear-gradient(90deg,rgba(20,28,64,.06) 0 1px,transparent 1px 5px),var(--amber)}
 .bc2 li:nth-child(odd) a,.bc2 li:nth-child(odd) [aria-current]{transform:rotate(-1.5deg)}.bc2 li:nth-child(even) a,.bc2 li:nth-child(even) [aria-current]{transform:rotate(1.2deg)}
 .bc-lt .bc2 a::before{background:repeating-linear-gradient(90deg,rgba(20,28,64,.05) 0 1px,transparent 1px 5px),var(--mist)}
@@ -2196,7 +2196,7 @@ main>.posts .cd,main>.posts .cs,.rel .posts .cd,.rel .posts .cs{color:var(--pale
 /* blog cards wherever they appear (related posts) take the blog home scrapbook look */
 .rel .posts{counter-reset:pc;gap:3rem 2rem;padding-top:3.5rem}
 .rel .posts li{counter-increment:pc;position:relative;overflow:visible;background:var(--mist);color:var(--navy);padding:.8rem .8rem 1.1rem;box-shadow:0 .5rem 1.2rem rgba(20,28,64,.28)}
-.rel .posts li::before{content:"";position:absolute;z-index:2;left:50%;top:-1.1rem;width:8rem;height:2.1rem;margin-left:-4rem;background:repeating-linear-gradient(90deg,rgba(20,28,64,.05) 0 1px,transparent 1px 5px),rgba(255,182,39,.94);transform:rotate(-3deg);clip-path:polygon(0 12%,.32rem 0,.14rem 24%,.4rem 37%,.06rem 50%,.34rem 63%,.1rem 77%,.38rem 89%,.16rem 100%,calc(100% - .3rem) 100%,100% 88%,calc(100% - .36rem) 74%,calc(100% - .08rem) 60%,calc(100% - .4rem) 46%,calc(100% - .1rem) 31%,calc(100% - .34rem) 16%,calc(100% - .12rem) 0)}
+.rel .posts li::before{content:"";position:absolute;z-index:2;left:50%;top:-1.1rem;width:8rem;height:2.1rem;margin-left:-4rem;background:repeating-linear-gradient(90deg,rgba(20,28,64,.05) 0 1px,transparent 1px 5px),rgba(255,182,39,.94);transform:rotate(-3deg);clip-path:polygon(.32rem 0,0 12%,.14rem 24%,.4rem 37%,.06rem 50%,.34rem 63%,.1rem 77%,.38rem 89%,.16rem 100%,calc(100% - .3rem) 100%,100% 88%,calc(100% - .36rem) 74%,calc(100% - .08rem) 60%,calc(100% - .4rem) 46%,calc(100% - .1rem) 31%,calc(100% - .34rem) 16%,calc(100% - .12rem) 0)}
 .rel .posts li:nth-child(even)::before{transform:rotate(2.5deg)}
 .rel .posts img{aspect-ratio:4/3;object-fit:cover;width:100%}
 .rel .posts .ct{margin:0;padding:.9rem .3rem 0;isolation:auto}
@@ -2204,7 +2204,7 @@ main>.posts .cd,main>.posts .cs,.rel .posts .cd,.rel .posts .cs{color:var(--pale
 .rel .posts .cd{display:flex;align-items:baseline;gap:.7rem;color:var(--navy);font:700 1.05rem/1.2 Kalam,"League Spartan",cursive}
 .rel .posts .cd::before{content:counter(pc,decimal-leading-zero);font:800 2.2rem/1 "League Spartan",sans-serif;color:var(--navy)}
 .rel .posts .cn{position:relative;isolation:isolate;align-self:flex-start;margin:.6rem 0 .7rem -.5rem;padding:.6rem 1.1rem .4rem;color:var(--navy);font:700 1.2rem/1.2 Kalam,"League Spartan",cursive}
-.rel .posts .cn::after{content:"";position:absolute;z-index:-1;inset:0;background:repeating-linear-gradient(90deg,rgba(20,28,64,.06) 0 1px,transparent 1px 5px),var(--amber);clip-path:polygon(0 12%,.32rem 0,.14rem 24%,.4rem 37%,.06rem 50%,.34rem 63%,.1rem 77%,.38rem 89%,.16rem 100%,calc(100% - .3rem) 100%,100% 88%,calc(100% - .36rem) 74%,calc(100% - .08rem) 60%,calc(100% - .4rem) 46%,calc(100% - .1rem) 31%,calc(100% - .34rem) 16%,calc(100% - .12rem) 0)}
+.rel .posts .cn::after{content:"";position:absolute;z-index:-1;inset:0;background:repeating-linear-gradient(90deg,rgba(20,28,64,.06) 0 1px,transparent 1px 5px),var(--amber);clip-path:polygon(.32rem 0,0 12%,.14rem 24%,.4rem 37%,.06rem 50%,.34rem 63%,.1rem 77%,.38rem 89%,.16rem 100%,calc(100% - .3rem) 100%,100% 88%,calc(100% - .36rem) 74%,calc(100% - .08rem) 60%,calc(100% - .4rem) 46%,calc(100% - .1rem) 31%,calc(100% - .34rem) 16%,calc(100% - .12rem) 0)}
 .rel .posts .cs{color:var(--navy)}
 .rel .posts a:focus-visible{outline:3px solid var(--navy);outline-offset:4px}
 .rel .posts li::before{background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,transparent 1px 5px),var(--navy)}
@@ -2219,7 +2219,7 @@ main>.posts .cd,main>.posts .cs,.rel .posts .cd,.rel .posts .cs{color:var(--pale
 .rel .posts li{box-shadow:0 .5rem 1.2rem rgba(20,28,64,.22)}
 /* text links to blog posts in the services facts: a strip of tape with handwriting */
 .fx li a[href^="/post/"]{position:relative;isolation:isolate;align-self:flex-start;margin-top:auto;padding:.55rem 1rem .35rem;color:var(--navy);text-decoration:none;font:700 1rem/1.2 Kalam,"League Spartan",cursive;transform:rotate(-1.2deg)}
-.fx li a[href^="/post/"]::before{content:"";position:absolute;z-index:-1;inset:0;background:repeating-linear-gradient(90deg,rgba(20,28,64,.06) 0 1px,transparent 1px 5px),#5E93FB;clip-path:polygon(0 12%,.32rem 0,.14rem 24%,.4rem 37%,.06rem 50%,.34rem 63%,.1rem 77%,.38rem 89%,.16rem 100%,calc(100% - .3rem) 100%,100% 88%,calc(100% - .36rem) 74%,calc(100% - .08rem) 60%,calc(100% - .4rem) 46%,calc(100% - .1rem) 31%,calc(100% - .34rem) 16%,calc(100% - .12rem) 0)}
+.fx li a[href^="/post/"]::before{content:"";position:absolute;z-index:-1;inset:0;background:repeating-linear-gradient(90deg,rgba(20,28,64,.06) 0 1px,transparent 1px 5px),#5E93FB;clip-path:polygon(.32rem 0,0 12%,.14rem 24%,.4rem 37%,.06rem 50%,.34rem 63%,.1rem 77%,.38rem 89%,.16rem 100%,calc(100% - .3rem) 100%,100% 88%,calc(100% - .36rem) 74%,calc(100% - .08rem) 60%,calc(100% - .4rem) 46%,calc(100% - .1rem) 31%,calc(100% - .34rem) 16%,calc(100% - .12rem) 0)}
 .fx li:nth-child(even) a[href^="/post/"]{transform:rotate(1deg)}
 
 /* blog cards: tape removed from titles (owner). Interim default = plain bold; options CT1-CT5 below */
@@ -2318,7 +2318,7 @@ main>.posts .cd,main>.posts .cs,.rel .posts .cd,.rel .posts .cs{color:var(--pale
 .px-sb{background:var(--navy);padding-bottom:4.5rem}
 .px-sbg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:3.5rem;align-items:start;padding-top:2.5rem}
 .px-print{position:relative;padding:.9rem .9rem 2.6rem;background:var(--white);box-shadow:0 .6rem 1.6rem rgba(0,0,0,.45);transform:rotate(-2deg)}
-.px-print::before,.px-tape::before{content:"";position:absolute;z-index:-1;inset:0;background:repeating-linear-gradient(90deg,rgba(20,28,64,.06) 0 1px,transparent 1px 5px),var(--amber);clip-path:polygon(0 12%,.32rem 0,.14rem 24%,.4rem 37%,.06rem 50%,.34rem 63%,.1rem 77%,.38rem 89%,.16rem 100%,calc(100% - .3rem) 100%,100% 88%,calc(100% - .36rem) 74%,calc(100% - .08rem) 60%,calc(100% - .4rem) 46%,calc(100% - .1rem) 31%,calc(100% - .34rem) 16%,calc(100% - .12rem) 0)}
+.px-print::before,.px-tape::before{content:"";position:absolute;z-index:-1;inset:0;background:repeating-linear-gradient(90deg,rgba(20,28,64,.06) 0 1px,transparent 1px 5px),var(--amber);clip-path:polygon(.32rem 0,0 12%,.14rem 24%,.4rem 37%,.06rem 50%,.34rem 63%,.1rem 77%,.38rem 89%,.16rem 100%,calc(100% - .3rem) 100%,100% 88%,calc(100% - .36rem) 74%,calc(100% - .08rem) 60%,calc(100% - .4rem) 46%,calc(100% - .1rem) 31%,calc(100% - .34rem) 16%,calc(100% - .12rem) 0)}
 .px-print::before{z-index:2;inset:auto;left:50%;top:-1.1rem;width:8rem;height:2.2rem;margin-left:-4rem;transform:rotate(-3deg)}
 .px-card{position:relative;background:var(--white) repeating-linear-gradient(transparent 0 2.05rem,rgba(94,147,251,.22) 2.05rem 2.15rem);padding:2rem 2rem 2.2rem;box-shadow:0 .6rem 1.6rem rgba(0,0,0,.45);transform:rotate(.6deg)}
 .px3 h1,
@@ -2377,7 +2377,7 @@ main>.posts .cd,main>.posts .cs,.rel .posts .cd,.rel .posts .cs{color:var(--pale
 .pk-grid figure::after{content:"";position:absolute;right:0;bottom:0;width:1.8rem;height:1.8rem;background:var(--blue);clip-path:polygon(100% 0,0 100%,100% 100%)}
 .pk-grid figcaption{position:absolute;z-index:1;left:-.5rem;bottom:-.9rem;padding:.55rem 1.5rem .3rem;font:700 1.9rem/1 Kalam,"League Spartan",cursive;color:var(--navy);transform:rotate(-2.5deg)}
 .pk-grid li:nth-child(even) figcaption{transform:rotate(1.8deg)}
-.pk-grid figcaption::before{content:"";position:absolute;z-index:-1;inset:0;background:repeating-linear-gradient(90deg,rgba(20,28,64,.06) 0 1px,transparent 1px 5px),var(--amber);clip-path:polygon(0 12%,.32rem 0,.14rem 24%,.4rem 37%,.06rem 50%,.34rem 63%,.1rem 77%,.38rem 89%,.16rem 100%,calc(100% - .3rem) 100%,100% 88%,calc(100% - .36rem) 74%,calc(100% - .08rem) 60%,calc(100% - .4rem) 46%,calc(100% - .1rem) 31%,calc(100% - .34rem) 16%,calc(100% - .12rem) 0)}
+.pk-grid figcaption::before{content:"";position:absolute;z-index:-1;inset:0;background:repeating-linear-gradient(90deg,rgba(20,28,64,.06) 0 1px,transparent 1px 5px),var(--amber);clip-path:polygon(.32rem 0,0 12%,.14rem 24%,.4rem 37%,.06rem 50%,.34rem 63%,.1rem 77%,.38rem 89%,.16rem 100%,calc(100% - .3rem) 100%,100% 88%,calc(100% - .36rem) 74%,calc(100% - .08rem) 60%,calc(100% - .4rem) 46%,calc(100% - .1rem) 31%,calc(100% - .34rem) 16%,calc(100% - .12rem) 0)}
 @media(max-width:61.99rem){.pk-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.75rem 1rem}.pk-grid figcaption{font-size:1.4rem;padding:.45rem 1rem .25rem;left:-.3rem}}
 /* crisp vector logo for the postcard stamp and the About watermark */
 .cn-stamp{background-image:url(/img/badge.svg)}
@@ -3059,3 +3059,18 @@ ul.sf-tr.sf-in{list-style:none;padding:0 var(--gut)}
 @keyframes qk-glow{50%{box-shadow:0 0 0 2px var(--pc),0 0 34px 8px color-mix(in srgb,var(--pc) 80%,transparent)}}
 @media(prefers-reduced-motion:reduce){.qk-lit .qk-hot{animation:none}.qk-card,.qk-toast,.qk-tab,.qk-go,.q6 .q5t .q5b{transition:none}}
 @media(max-width:30rem){.qk-card{grid-template-columns:3.5rem minmax(0,1fr);grid-template-rows:minmax(5.5rem,auto) 2.75rem auto}.qk-ph{width:3.5rem;height:3.5rem}.qk-side{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between}.qk-x:only-child{margin-left:auto}.si{width:2.75rem;height:2.75rem}}
+/* ---- button rows: straight ends, slanted where two buttons meet (src/scripts/button-rows.js adds the classes) ---- */
+/* --l and --r are the slants, --e how far a slanted end reaches into the gap; what is left of the gap is 6px wide */
+.bev{--s:.85rem;--l:0px;--r:0px;--kl:0px;--kr:0px;--e:9.8px;--bf:currentColor;position:relative;isolation:isolate;background:none!important;border-color:transparent!important;transition:transform .2s}
+.hd .bev{--e:7.8px}
+.bev-l{--l:var(--s);--kl:.5px}.bev-r{--r:var(--s);--kr:.5px}
+.bev::after{content:"";position:absolute;z-index:-1;inset:-2px;background:var(--bf);clip-path:polygon(evenodd,var(--l) 0,100% 0,calc(100% - var(--r)) 100%,0 100%,var(--l) 0,calc(var(--l) + 2px + var(--kl)) 2px,calc(2px + var(--kl)) calc(100% - 2px),calc(100% - var(--r) - 2px + var(--kr)) calc(100% - 2px),calc(100% - 2px - var(--kr)) 2px,calc(var(--l) + 2px + var(--kl)) 2px)}
+.bev-l::after{left:calc(-2px - var(--e))}.bev-r::after{right:calc(-2px - var(--e))}
+.bev.solid::after,.ctaf .bev::after,.qk-add.bev[aria-pressed=true]::after{clip-path:polygon(var(--l) 0,100% 0,calc(100% - var(--r)) 100%,0 100%)}
+.bev.solid{--bf:var(--amber)}.ws-r .bev.solid,.qk-add.bev[aria-pressed=true]{--bf:var(--navy)}
+.qk-add.bev[aria-pressed=true]{filter:drop-shadow(1px 0 0 var(--amber)) drop-shadow(-1px 0 0 var(--amber)) drop-shadow(0 1px 0 var(--amber)) drop-shadow(0 -1px 0 var(--amber))}
+.ctaf .bev:nth-child(1){--bf:#5E93FB}.ctaf .bev:nth-child(2){--bf:#D6249F}.ctaf .bev:nth-child(3){--bf:#2FBF71}.ctaf .bev:nth-child(4){--bf:#FFB627}
+@media(hover:hover){.bev:hover{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.bev{transition:none}.bev:hover{transform:none}}
+/* the footer's phone button: the right end follows the slanted edge of the panel */
+@media(min-width:62rem){.ft2 .fa .btn{--fs:.85rem;isolation:isolate;background:none;border-color:transparent}.ft2 .fa .btn::after{content:"";position:absolute;z-index:-1;inset:-2px;right:calc(-2px - var(--fs)/2);background:var(--amber);clip-path:polygon(0 0,100% 0,calc(100% - var(--fs)) 100%,0 100%)}}
