@@ -212,7 +212,7 @@ h1,
 .th4.home .ban:nth-child(4),.bn1 .ban:nth-child(4){--a:.9rem;--b:0rem}
 .th4.home .ban .bt,.bn1 .ban .bt{height:10.25rem;padding-top:5rem}
 .th4.home .ban:nth-child(1){--a:0rem;--b:.9rem}.th4.home .ban:nth-child(2){--a:.9rem;--b:1.8rem}.th4.home .ban:nth-child(3){--a:1.8rem;--b:2.7rem}.th4.home .ban:nth-child(4){--a:2.7rem;--b:3.6rem}
-.th4.home .ban .bt span{color:var(--amber)}
+.th4.home .ban .bt span{margin-top:.1rem;color:var(--amber);font:700 1.2rem/1.2 "League Spartan",sans-serif}
 .bn2 .ban:nth-child(odd){--a:2.2rem;--b:0rem}.bn2 .ban:nth-child(even){--a:0rem;--b:2.2rem}
 .bn3 .ban{--a:0rem;--b:0rem}.bn3 .ban .bt{padding-top:1.4rem;border-top:.45rem solid var(--blue)}
 .bn3 .ban b::before{content:"";display:block;width:2.5rem;height:.3rem;margin-bottom:.6rem;background:var(--amber)}
@@ -350,7 +350,7 @@ main>.posts .cd,main>.posts .cs,.rel .posts .cd,.rel .posts .cs{color:var(--pale
  .q6 .q3h{padding-right:3.25rem;font-size:.6875rem;letter-spacing:.12em}
  .q6 .q5g{grid-template-columns:repeat(3,minmax(0,1fr))}
  .q6d{display:block;margin:1.75rem 0 0;color:var(--slate)}
- .th4.home .ban .bt,.bn1 .ban .bt{height:9.4rem;padding:3.1rem .9rem .8rem}.th4 .ban img{aspect-ratio:2/3}.th4 .ban .bt span{font-size:.875rem}
+ .th4.home .ban .bt,.bn1 .ban .bt{height:9.4rem;padding:3.1rem .9rem .8rem}.th4 .ban img{aspect-ratio:2/3}.th4.home .ban .bt span{font-size:1rem}
  .th4.home .ban:nth-child(odd),.bn1 .ban:nth-child(odd){--a:2rem;--b:1rem}.th4.home .ban:nth-child(even),.bn1 .ban:nth-child(even){--a:1rem;--b:0rem}
  .th4.home .ban:nth-child(odd){--a:0rem;--b:1rem}.th4.home .ban:nth-child(even){--a:1rem;--b:2rem}
  .hero::after{display:none}

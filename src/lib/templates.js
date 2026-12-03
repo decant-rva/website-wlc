@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import site from '../data/site.json';
 import { allEntries, firstPhoto, latestPosts, trail as trailFor } from './entries.js';
-import { photos, capDensity } from './photos.js';
+import { photos, capDensity, coverVw } from './photos.js';
 import { blocks, cleanAlt, crumbs, cta, esc, fmtDate, friends, inline, pageHead, pic, prose } from './html.js';
 import { BANDS, bandFor, floorFor } from './dance-floor.js';
 import { BOOKING_SCALE, SUBSCRIBE_FORM, serviceGroup } from '../../server/lib/quote-form-data.js';
@@ -226,7 +226,7 @@ async function home(entry, trail, h) {
   const slides = HERO.map(([id, alt, cls], n) => pic(id, { alt, cls, eager: n === 0, sizes: '(min-width: 62rem) 60vw, 100vw' })).join('');
   const hero = `<section class="hero"><img class="badge" src="/img/badge.webp" alt="" width="480" height="480"><div class="txt">${txt}</div><div class="pic"><p class="locs">${site.areasLine}</p>${slides}<input class="hp" type="checkbox" aria-label="Pause photo changes"></div></section>`;
   const intro = `<section class="intro"><h2>The Wedding Lighting Company</h2><div class="cols">${INTRO.map(([h, p, label, href]) => `<div><h3>${esc(h)}</h3><p>${esc(p)}</p><a class="lnk" href="${href}">${label}</a></div>`).join('')}</div></section>`;
-  const bans = `<section class="banners">${BANNERS.map(([a, b, href, id]) => `${href ? `<a class="ban" href="${href}">` : '<div class="ban">'}${pic(id, { alt: '', sizes: '(min-width: 62rem) 25vw, 50vw' })}<span class="bt"><b>${a}</b><span>${esc(b)}</span></span>${href ? '</a>' : '</div>'}`).join('')}</section>`;
+  const bans = `<section class="banners">${BANNERS.map(([a, b, href, id]) => `${href ? `<a class="ban" href="${href}">` : '<div class="ban">'}${pic(id, { alt: '', sizes: `(min-width: 62rem) ${coverVw(id, 25, 3 / 4)}, ${coverVw(id, 50, 2 / 3)}` })}<span class="bt"><b>${a}</b><span>${esc(b)}</span></span>${href ? '</a>' : '</div>'}`).join('')}</section>`;
   const k = bl.findIndex((b) => b[0] === 'raw' && b[1].includes('about'));
   const ab = k >= 0 ? bl.slice(k + 1) : [];
   const aimg = ab.find((b) => b[0] === 'img');
