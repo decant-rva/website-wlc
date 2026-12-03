@@ -26,6 +26,8 @@ Located in the heart of Richmond, Virginia, Tredegar Ironworks is home of the Am
 
 ![Wedding Lighting at Tredegar Iron Works](wix:337130_8e9851167a7f4fa9828055209dfded0a~mv2.jpg)
 
+<!-- caption -->
+
 Wedding Lighting at Tredegar Iron Works
 
 ### [9. Hilton Short Pump (Ballroom)](/portfolio)
@@ -35,6 +37,8 @@ Great staff, access, and versatility make this one of the better hotel ballrooms
 #### Recommended Wedding Lighting Services: Uplighting, Gobos, Drape
 
 ![Couple's first dance in front of a gold gobo pattern on a purple uplit wall](wix:337130_93a5d2b82c2a4f418c791f8edd624bdc~mv2.jpg)
+
+<!-- caption -->
 
 First dance at the Hilton in Short Pump
 
@@ -50,6 +54,8 @@ Despite these small challenges, SMOV makes the list. The huge walls of the rotun
 
 ![Beautiful Uplighting & Gobo Lighting look at Science Musuem of Virginia Rotunda](wix:337130_cf5f7ffd33eb41dbbc7b8ce73146b3d8~mv2.jpg)
 
+<!-- caption -->
+
 Beautiful Uplighting & Gobo Lighting look at Science Musuem of Virginia Rotunda
 
 ###
@@ -62,6 +68,8 @@ One of the smaller venues on our list, making lighting even more effective. BHH 
 
 ![Shimmering uplighting provide a fiery look on the walls at Bolling Haxall House. Pin spots bring focus to the tables and highlight the centerpieces, while providing lighting to dine in.](wix:337130_56a498f22c194594935bf0d83fb5ae53~mv2.jpg)
 
+<!-- caption -->
+
 Shimmering uplighting provide a fiery look on the walls at Bolling Haxall House. Pin spots bring focus to the tables and highlight the centerpieces, while providing lighting to dine in.
 
 ### [6. The Commonwealth Club](https://www.thecommonwealthclub.net/Default.aspx?p=DynamicModule&pageid=317169&ssid=208238&vnf=1)
@@ -71,6 +79,8 @@ The Commonwealth Club is one of the premiere wedding venues in Richmond. Known f
 #### Recommended Lighting Services: Uplighting, Pinspotting, Drape
 
 ![Bride & Groom dance surrounded by vibrant uplighting in the Commonwealth Club of VA](wix:337130_f63162b491c749e2a8fa9c342b1eca40~mv2.jpg)
+
+<!-- caption -->
 
 Vibrant Wedding uplighting at Commonwealth Club of VA
 
@@ -84,6 +94,8 @@ The Jefferson Hotel is another one of Richmond’s treasures. Our favorite histo
 
 ![Wedding Lighting cost guide pin spots example](wix:337130_aa85705848934416a83850422e9dc91f~mv2.jpg)
 
+<!-- caption -->
+
 Wedding Lighting Richmond: Pin spots bring out the detail in florals and decor at the Jefferson Hotel in Downtown Richmond
 
 ###
@@ -95,6 +107,8 @@ Main Street Station is huge. So big, sometimes couples have difficulty deciding 
 #### Recommended Lighting Services: Uplighting, Bistro Lighting, Chandeliers, Drape
 
 ![Sparkling Chandelier group hangs above a wedding at Main Street Station](wix:337130_b8a09c74944f42f99164452f1817a930~mv2.jpg)
+
+<!-- caption -->
 
 Sparkling Chandelier group hangs above a wedding at Main Street Station
 
@@ -108,6 +122,8 @@ We’ll take a trip a little outside of the city for the next venue. Dover Hall 
 
 ![Best wedding lighting company at dover hall](wix:337130_dd4f7cf1c2ba40bdaee920cfdd6c53e1~mv2.jpg)
 
+<!-- caption -->
+
 Uplighting around the balroom at Dover Hall
 
 ### [2.Linden Row Inn](https://www.lindenrowinn.com/meetings-events)
@@ -118,6 +134,8 @@ Linden Row Inn is one of our favorites. Due to its amazing and consistent staff,
 
 ![Cascading Edison bistro lghting hangs over guest's seats at Linden Row Inn. Lively uplighting gleams on the garden's trees](wix:337130_320a17b00c084ece99d7dfddcd2a9ffd~mv2.jpg)
 
+<!-- caption -->
+
 Cascading Edison bistro lghting hangs over guest’s seats at Linden Row Inn. Lively uplighting gleams on the garden’s trees
 
 ### [1. John Marshall Ballrooms](https://jmballrooms.com/ballrooms)
@@ -127,5 +145,7 @@ The John Marshall Ballrooms, located in the Hotel John Marshall, tops the list. 
 #### Recommended Lighting Services: Uplighting, Bistro Lighting, Gobo Textures, Drape
 
 ![A couple enjoys their first dance under a sparkling blanket of bistro string lighting](wix:337130_bab56e12e8484e29bd8435d3eff653b1~mv2.jpg)
+
+<!-- caption -->
 
 Wedding Lighting Richmond: A couple enjoys their first dance under a sparkling blanket of bistro string lighting

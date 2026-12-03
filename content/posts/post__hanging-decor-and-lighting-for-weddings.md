@@ -20,6 +20,8 @@ Let's look at some decor pieces and lighting we've hung recently and how we did 
 
 [![Tall ballroom of dover hall in virginia. large baby breath and white rose floral clouds hang from temporary but attractive support structure above. white drape surrounds the room](wix:a16fb7_73636e0f1d6944c4b38e09ceb042b2b3~mv2.jpg)](https://www.fleuressencefloraldesign.com/)
 
+<!-- caption -->
+
 A "Floral Cloud" collab at Dover hall with Fleuressence Floral Design
 
 ### Hanging Decor at Dover Hall - Floral "Clouds" & Lighting
@@ -30,11 +32,15 @@ Dover Hall has no ceiling rigging points for wedding vendors to use for hanging 
 
 [![Tall ballroom of dover hall in virginia. large baby breath and white rose floral clouds hang from temporary but attractive support structure above. white drape surrounds the room](wix:a16fb7_8032914d64d84d06a20e6312564cf1d2~mv2.jpg)](https://shumanev.com/)
 
+<!-- caption -->
+
 The truss structure used to suspend lighting and florals is covered in white, making it barely noticeable. Photo by Shumanev Productions
 
 The truss crank stands used to fly the truss structure are not visible. Our drape pros erect drapes up to 22' tall to surround the space and cover the crank lift. There are typically four lifts. Technicians crank everything up in unison, requiring careful coordination between techs on each crank lift.
 
 [![disco ball mobile above the dance floor in a tent in charlotteville virginia](wix:a16fb7_0ad95a1f499d4570b446cbe995fd856e~mv2.jpg)](https://ashleyeaglesonphotography.com/)
+
+<!-- caption -->
 
 A Disco Ball display over the dance floor in a tent in Charlottesville.. Virginia. Photo by Ashley Eagleson Photography
 
@@ -48,6 +54,8 @@ Disco doesn't need a tent. We can put mirror balls pretty much anywhere. There i
 
 [![disco balls hang over bar mirror ball display](wix:a16fb7_1dcec8da95c94805aafe9e341de3b795~mv2.jpg)](https://nikkisanterre.com/)
 
+<!-- caption -->
+
 Small mirror ball display over the bar for a brand launch party. Photo by: Nikki Santerre
 
 Disco balls are a classic, memorable decor effect with high appeal. They can be combined with greenery or lighting, used in a group, or as a solitary decor piece for a themed party.
@@ -55,6 +63,8 @@ Disco balls are a classic, memorable decor effect with high appeal. They can be 
 [For all mirror ball options, explore our catalog.](/product-page/mirror-disco-ball)
 
 ![wisteria blooms and rattan style lanterns hang thickly from a white tent for a garden wedding](wix:a16fb7_c590396ccd164e6390e45c008c99d008~mv2.jpg)
+
+<!-- caption -->
 
 Photo by Alyse Michelle Images
 
@@ -66,6 +76,8 @@ For this design, we use two crank lifts to raise a truss at the center of the te
 
 [![Wedding setup on the courtyard of linden row inn with a garden vibe, chandeliers hang on hooks over the table.](wix:a16fb7_0a3a5fec4ece475cb21c7d9f18dc3c27~mv2.jpg)](https://awesomesauce-photography.com/)
 
+<!-- caption -->
+
 Chandelier Goosenecks and Hooks at Linden Row Inn Photo by: Awesomesauce Photography
 
 ### Hanging Chandeliers From Hooks - Linden Row Inn
@@ -73,6 +85,8 @@ Chandelier Goosenecks and Hooks at Linden Row Inn Photo by: Awesomesauce Photogr
 Here's a simple way to bring chandeliers to your wedding: chandelier hooks and goosenecks! Hooks sit under the table and fit in seamlessly with the space. Goosenecks are customizable and can have a lot more reach. Greenery is great for wrapping hooks and goosenecks and adds to the vibe of this design.
 
 [![greenery and lighting centerpiece hung over the entire dance floor](wix:a16fb7_eb914fbb130040de88b4a978d2da77b9~mv2.jpg)](https://www.sarahmattozziphoto.com/)
+
+<!-- caption -->
 
 Floral & Lighting display hung over the dance floor. Photo by: Sarah Mattozzi
 
@@ -91,6 +105,8 @@ Why settle for a few uplights or a bit of bistro lighting when you can have your
 These types of designs have become more popular as they've become more achievable. Because LED lighting has become more attractive and affordable, large-scale lighting canopies now take way less power to accommodate.
 
 [![bride and groom first dance at wedding under twinkle lighting canopy](wix:a16fb7_ffe2ce812ff74b5d967d89650c2c55a2~mv2.jpg)](https://marievioletphotography.com/)
+
+<!-- caption -->
 
 Dancing under 10,000 lights Photo by: Marie Violet Photography
 

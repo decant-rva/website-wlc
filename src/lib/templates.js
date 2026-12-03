@@ -7,7 +7,7 @@ import path from 'node:path';
 import site from '../data/site.json';
 import { allEntries, firstPhoto, latestPosts, trail as trailFor } from './entries.js';
 import { photos, capDensity, coverVw } from './photos.js';
-import { blocks, cleanAlt, crumbs, cta, esc, fmtDate, friends, inline, pageHead, pic, prose } from './html.js';
+import { blocks, caption, cleanAlt, crumbs, cta, esc, fmtDate, friends, inline, pageHead, pic, prose } from './html.js';
 import { BANDS, bandFor, floorFor } from './dance-floor.js';
 import { BOOKING_SCALE, SUBSCRIBE_FORM, serviceGroup } from '../../server/lib/quote-form-data.js';
 import { stringLights } from './string-lights.js';
@@ -345,6 +345,8 @@ const isPhoto = (b) => b[0] === 'img' && !/\.(png|svg|gif)$/i.test(b[1]) && Bool
 // Services you can ask for that have no catalog items of their own: the page itself goes in the quote.
 const SERVICE_ONLY = { '/uplighting': 'Uplighting', '/pin-spots': 'Pin Spots', '/gobos': 'Gobos', '/dance-floor-lighting': 'Dance Floor Lighting', '/live-audio': 'Live Audio' };
 const splitFirst = (x) => { const a = x.split(/(?<=[.!?])\s+/); return [a[0], a.slice(1).join(' ')]; };
+// Pages laid out by their captioned photos: each one closes a panel, and every other photo goes in two strips.
+const BY_PHOTO = new Set(['/drapery']);
 // below: markup placed under the copy panels, above the buttons (the strands of lights on /string-lighting).
 // lead: picks the panels that stay above that markup; the others follow it. Without it, every panel stays above.
 async function service(entry, trail, h, { below = '', lead = () => true } = {}) {
@@ -358,15 +360,21 @@ async function service(entry, trail, h, { below = '', lead = () => true } = {}) 
   const [lede, restOfFirst] = splitFirst(paras[0][1]);
   // Photo band: six photos spread through the set. The others go beside the panels.
   const pickFilm = imgs.length >= 10 ? [1, 5, 9, 0, 2, 7] : [0, 1, 2, 3, 4, 5];
-  const film = pickFilm.map((k) => imgs[k]).filter(Boolean);
-  let side = imgs.filter((x) => !film.includes(x));
-  if (imgs.length >= 11) side = [imgs[10], ...side.filter((x) => x !== imgs[10])];
+  const byPhoto = BY_PHOTO.has(d.path);
+  // Some of these photos are PNG files; only the drawn icon is left out.
+  const plainImgs = bl.filter((x) => x[0] === 'img' && !x[4] && photos[x[1]] && !/ icon$/i.test(x[2]));
+  const half = Math.ceil(plainImgs.length / 2);
+  const film = byPhoto ? plainImgs.slice(0, half) : pickFilm.map((k) => imgs[k]).filter((x) => x && !x[4]);
+  const film2 = byPhoto ? plainImgs.slice(half) : [];
+  let side = byPhoto ? [] : imgs.filter((x) => !film.includes(x) && !x[4]);
+  if (!byPhoto && imgs.length >= 11 && side.includes(imgs[10])) side = [imgs[10], ...side.filter((x) => x !== imgs[10])];
   // Panels: a heading starts one; a paragraph without a heading becomes one, titled by its first sentence.
   const panels = [];
   let moreHeading = '';
   let open = null;
   const links = [];
   for (const b of bl) {
+    if (b[0] === 'img' && b[4] && panels.length) { panels[panels.length - 1].photo = b; if (byPhoto) open = null; continue; }
     if (b[0] === 'img' || b[0] === 'raw') continue;
     if (b[0] === 'link') { links.push(b); continue; }
     if (b[0] === 'h') {
@@ -381,13 +389,14 @@ async function service(entry, trail, h, { below = '', lead = () => true } = {}) 
       if (open) { open.body.push(['p', text]); continue; }
       const [t, r] = splitFirst(text);
       panels.push({ title: t, body: r ? [['p', r]] : [] });
+      if (byPhoto) open = panels[panels.length - 1];
       continue;
     }
     if (open) open.body.push(b); else if (panels.length) panels[panels.length - 1].body.push(b); else panels.push({ title: '', body: [b] });
   }
-  const fig = (x) => `<figure class="fig"><span class="bq-im">${pic(x[1], { alt: '', sizes: '(min-width: 62rem) 34rem, 100vw' })}</span>${cleanAlt(x[2]) ? `<figcaption>${esc(cleanAlt(x[2]))}</figcaption>` : ''}</figure>`;
+  const fig = (x) => `<figure class="fig"><span class="bq-im">${pic(x[1], { alt: x[2], sizes: '(min-width: 62rem) 34rem, 100vw' })}</span>${caption(x[4])}</figure>`;
   const chapter = (p, k) => {
-    const photo = side[k];
+    const photo = p.photo || side[k];
     const body = `<div class="prose post bp">${p.title ? `<h3>${inline(p.title)}</h3>` : ''}${prose(p.body)}</div>`;
     return photo
       ? `<section class="bq-ch has"><div class="bq-in">${body}<div class="bq-ph">${fig(photo)}</div></div></section>`
@@ -395,12 +404,17 @@ async function service(entry, trail, h, { below = '', lead = () => true } = {}) 
   };
   // Each panel keeps the photo it had before any were moved under the markup.
   const group = (keep) => { const o = panels.map((p, k) => (keep(p) ? chapter(p, k) : '')).join(''); return o ? `<div class="bq-chs">${o}</div>` : ''; };
-  const filmHtml = film.length >= 3 ? `<div class="ab-film sv-film">${film.map((x, k) => pic(x[1], { alt: x[2], sizes: '(min-width: 62rem) 20vw, 50vw', eager: k === 0 })).join('')}</div>` : '';
+  const strip = (set, first) => (set.length >= 3 ? `<div class="ab-film sv-film${byPhoto ? ' sv-five' : ''}${first ? '' : ' sv-mid'}">${set.map((x, k) => pic(x[1], { alt: x[2], sizes: '(min-width: 62rem) 20vw, 50vw', eager: first && k === 0 })).join('')}</div>` : '');
+  const filmHtml = strip(film, true);
+  // The second strip follows the first panel; the panels after it carry on the numbering.
+  const copy = film2.length >= 3
+    ? `<div class="bq-chs">${chapter(panels[0], 0)}</div>${strip(film2, false)}<div class="bq-chs bq-on">${panels.slice(1).map((p, k) => chapter(p, k + 1)).join('')}</div>`
+    : group(lead);
   const tiles = d.facts?.length ? `<ol class="sv-tiles">${d.facts.map((x, k) => `<li><b>${k + 1}</b><p>${esc(x)}</p></li>`).join('')}</ol>` : '';
   const btns = `<div class="actions sv-act"><a class="btn solid" href="/get-a-quote">Get A Quote</a>${SERVICE_ONLY[d.path] ? addButton({ id: `service:${d.path}`, name: SERVICE_ONLY[d.path], service: SERVICE_ONLY[d.path], href: d.path, one: true }) : ''}${links.map((x) => `<a class="btn" href="${x[2]}">${esc(x[1])}</a>`).join('')}</div>`;
   const related = (d.related || []).map((p) => entries.get(p)).filter(Boolean);
   const rel = related.length ? `<section class="rel">${moreHeading ? `<h2>${inline(moreHeading)}</h2>` : ''}<ul class="posts">${related.map(postCard).join('')}</ul></section>` : '';
-  const html = `${pageHead(h.text, trail, { lede, tag: h.tag })}${filmHtml}${tiles}${group(lead)}${below}${group((p) => !lead(p))}${btns}${rel}`;
+  const html = `${pageHead(h.text, trail, { lede, tag: h.tag })}${filmHtml}${tiles}${copy}${below}${group((p) => !lead(p))}${btns}${rel}`;
   return { html, bodyClass: 'sv sv9 sv11 bpp bq bq8', closing: false };
 }
 // ---- LED dance floor: the four floors as drawn panels, then a slider that sizes the floor to the party.

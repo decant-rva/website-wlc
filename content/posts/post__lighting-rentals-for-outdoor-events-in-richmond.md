@@ -24,6 +24,8 @@ Waterproof uplights are the secret to lighting up trees, buildings, and tent wal
 
 ![Uplighting on the trees for a wedding at linden row inn waterproo uplighting](wix:a16fb7_4d05c3efc07841f7b9bc8de52f4ef6ef~mv2.jpg)
 
+<!-- caption -->
+
 Photo by: Awesomesauce Photography
 
 ###
@@ -40,6 +42,8 @@ Twinkle lights add just the right amount of sparkle. Perfect for wrapping around
 
 ![Outdoor twinkle lighting rentals clear top tent in richmond](wix:a16fb7_7e565eaef7d2436f91121352e8f4dc40~mv2.jpg)
 
+<!-- caption -->
+
 Photo by: Nikki Santerre
 
 ### [Lighted Trees](/product-page/lighted-white-birch-tree)
@@ -53,6 +57,8 @@ Lighted trees make a stunning focal point at any outdoor event. Whether you’re
 Glow globes bring a soft, ambient light to outdoor spaces.. These round, glowing orbs can be placed on the ground, floated in water, or suspended in trees for a sculptural lighting effect. They work well for modern weddings, garden parties, and any event that calls for something a little different. Available in warm white or custom colors, glow globes are as functional as they are beautiful.
 
 ![Rental LED Glow Balls](wix:a16fb7_e4f651fd28254784b92377ca10bd6c2f~mv2.jpg)
+
+<!-- caption -->
 
 Photo by: Xylobands
 

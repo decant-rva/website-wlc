@@ -18,6 +18,8 @@ Those having their weddings in Richmond, Virginia, will be delighted with the in
 
 ![Bistro Lighting In a pole tent at Tuckahoe Plantation in Richmond Virginia](wix:a16fb7_50b214aa2442486c8a0ffb23d4c8f498~mv2.jpeg)
 
+<!-- caption -->
+
 Bistro Lighting In a pole tent at Tuckahoe Plantation in Richmond Virginia
 
 For lighting, decor, drape, and special effects, the best company for the job is The Wedding Lighting Company. Rentals can start to run together after seeing dozens of vendors. Wedding Lighting Co. focuses on offering a broad range of services and products.
@@ -27,6 +29,8 @@ Finding the balance between unique styles and wedding musts can be demanding. Ex
 For a complete catalog of services to inspire your wedding, check out THE ULTIMATE guide to wedding lighting and decor.
 
 ![Wireless lamps illuminate a silent auction at ACCA shriners Center](wix:a16fb7_b75aac01b2954f8480184c0079bff80c~mv2.jpg)
+
+<!-- caption -->
 
 Wireless lamps illuminate a silent auction for a fundraising gala at ACCA shriners Center
 
@@ -45,6 +49,8 @@ So, If you've decided you want lamps for your wedding, we can help. Here are a f
 Lamp posts are standalone fixtures perfect for illuminating small areas of interest. They are great for bar areas and outdoor gathering spaces and for lighting up the way to the bathroom! They are another excellent decor and lighting compromise. Sometimes, people even use them for ceremony spaces.
 
 ![A lamp post illuminates a bar for a wedding in Richmond virginia](wix:a16fb7_d490453d98aa46218131390c7239bf2d~mv2.jpg)
+
+<!-- caption -->
 
 A lamp post illuminates the bar area for a wedding at Linden Row Inn, Downtown Richmond.
 
@@ -70,6 +76,8 @@ Here's some floral inspiration for your wedding board. All weddings from Richmon
 
 ![A stunning wisteria & willow floral display with rattan lighting elements.](wix:a16fb7_3825af51531547f8a45b28f2bf679ac0~mv2.jpg)
 
+<!-- caption -->
+
 A stunning wisteria & willow floral display with rattan lighting elements. Photo by Alyse Michelle Images
 
 ### New Wedding chandeliers for 2024
@@ -86,12 +94,18 @@ What decor "in" for 2024 weddings? What's trendy is constantly changing, especia
 
 ![Mirror ball and greenery display in a tent hanging from the ceiling, multi sized disco balls hang at different heights in richmond virginia](wix:a16fb7_b3e8947e85984cf9bb76b952e5115c50~mv2.jpg)
 
+<!-- caption -->
+
 Mirror ball and greenery display in a tent
 
 ![Paper lanterns and bistro lighting at Linden Row Inn](wix:a16fb7_b071d5deeedb407684b1cdbca90b9219~mv2.jpg)
 
+<!-- caption -->
+
 Paper lanterns and bistro lighting at Linden Row Inn
 
 ![Star lanterns hung from above.](wix:a16fb7_f826faee492a42d28eecd9bda2ca66fc~mv2.jpg)
+
+<!-- caption -->
 
 Star lanterns hung from above.

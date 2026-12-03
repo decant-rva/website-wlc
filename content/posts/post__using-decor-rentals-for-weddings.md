@@ -20,6 +20,8 @@ Additionally, using decor rentals can give you a lot more flexibility to change 
 
 ![disco mirror ball decor rental for wedding](wix:a16fb7_bb9ac2c3f9ca41f0adef2b2cba412822~mv2.jpg)
 
+<!-- caption -->
+
 Svenja Bauer Photography
 
 [**How**](http://evolve.How)**Important are Decor Rentals For Weddings?**
@@ -30,6 +32,8 @@ Finding a local decor rental company can help bridge the gap between what your v
 
 ![Drape Decor rentals for weddings](wix:a16fb7_004b92a6cc334bbfb2293ef5c8dc3caa~mv2.jpg)
 
+<!-- caption -->
+
 Nikki Santerre Photography
 
 **Finding What Decor Works With Your Venue**
@@ -39,6 +43,8 @@ Don’t stress! Finding the right decor for your venue can be a fun process. A g
 Designers can help you find your decor vision, or find rentals to fit your existing venue & vision. Event decor technicians are highly skilled in completing your decor setup in the time allotted by your venue. Working with a local vendor makes for fewer surprises - finding someone with experience decorating your venue can be helpful.
 
 ![Twinke light and drape decor rental for weddings](wix:a16fb7_42d6ca6bd99d4b86a7b1bafbbc014782~mv2.jpeg)
+
+<!-- caption -->
 
 Tyler Bray Wedding Photography
 
@@ -51,6 +57,8 @@ Pictured: White Drape Transformation at [Dover Hall](https://dover-hall-weddings
 ![Red drapes and uplighting illuminate fireplace and tables in a grand hall at Dover Hall](wix:a16fb7_d8037013300e47ddadbff8776eed30f2~mv2.jpg)
 
 ![Brett Denfield Photography](wix:a16fb7_dee3fcc84949423eb7fcab19b36af9f1~mv2.jpg)
+
+<!-- caption -->
 
 Brett Denfield Photography
 
@@ -71,6 +79,8 @@ Your best bet is going to be to find one or two wedding vendors that can complet
 There's a lot of amazing possibilities to explore when a florist & decorator work together.
 
 ![hanging floral and lighting centerpiece over dance floor](wix:a16fb7_8771320b90fa4c3aad2ae4069d01454b~mv2.jpg)
+
+<!-- caption -->
 
 Sarah Mattozzi Photography
 

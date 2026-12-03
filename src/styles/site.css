@@ -3127,3 +3127,13 @@ ul.sf-tr.sf-in{list-style:none;padding:0 var(--gut)}
 .bq11 .bq-ch .bp>:is(h2,h3) a:focus-visible::before{outline:3px solid var(--white);outline-offset:3px}
 @media(hover:hover){.bq11 .bq-ch .bp>:is(h2,h3) a:hover::after{transform:translateX(.25em)}}
 @media(prefers-reduced-motion:reduce){.bq11 .bq-ch .bp>:is(h2,h3) a::after{transition:none}}
+
+/* photo captions: the caption, then the photographer on a smaller line */
+.fc-t,.fc-cr{display:block}
+.fc-cr{font:500 .875rem/1.35 "DM Sans",sans-serif}
+.fc-t+.fc-cr{margin-top:.2rem}
+.bq-ph .fig figcaption a{color:inherit;text-decoration:underline;text-underline-offset:.2em}
+/* a service page with two strips of five photos */
+.bq-chs.bq-on{counter-reset:ch 1}
+.sv11 .sv-film.sv-mid{margin-top:calc(var(--cut) * -1)}
+@media(max-width:61.99rem){.sv-film.sv-five{grid-template-columns:repeat(6,minmax(0,1fr))}.sv-five>picture>img{grid-column:span 2}.sv-five>picture:nth-child(-n+2)>img{grid-column:span 3}}

@@ -16,6 +16,8 @@ tags: ["/blog/tags/event-decor", "/blog/tags/event-decorators", "/blog/tags/wedd
 
 ![Svenja Bauer Photography](wix:a16fb7_e29af5fcee384f189a44367bafad7f74~mv2.jpg)
 
+<!-- caption -->
+
 Svenja Bauer Photography
 
 Meet Richmond's favorite wedding decorators. The Wedding Lighting Co. team provides high end decor treatments for weddings & events in Richmond and the surrounding area.
@@ -28,6 +30,8 @@ Uplighting is great for setting the ambiance of indoor receptions and enhancing 
 
 ![Warm uplighting and black arc lamp in ornate lounge at the Commonwealth Club](wix:a16fb7_42123265798f4ffbbd00b48b9f141740~mv2.jpg)
 
+<!-- caption -->
+
 Photo By: Nikki Santerre
 
 ## [String Lighting](/string-lighting)
@@ -35,6 +39,8 @@ Photo By: Nikki Santerre
 Ideal for creating an inviting atmosphere, string lighting options include wedding bistro lights, twinkle lights, and pendants in various shapes, sizes, and colors. These lights are versatile for both indoor and outdoor events.
 
 ![Photo by: Nikki Santerre](wix:a16fb7_2b5cbc9b85ad4bc498895f613b8cedc5~mv2.jpg)
+
+<!-- caption -->
 
 Photo by: Nikki Santerre
 
@@ -52,6 +58,8 @@ Whether it's a grand floral chandelier over the dance floor or a delicate canopy
 
 ![Sarah Mattozzi Photography](wix:a16fb7_d5c804f98c6c4751a4270d9000a7d079~mv2.jpg)
 
+<!-- caption -->
+
 Sarah Mattozzi Photography
 
 ## [Drapery Backdrops](/drape-walls-backdrops)
@@ -59,6 +67,8 @@ Sarah Mattozzi Photography
 A drapery backdrop serves as an elegant focal point for a wedding ceremony, sweetheart table, or photo booth. These fabric installations create a soft, romantic atmosphere and can be customized in various colors, textures, and styles to match the wedding theme. Whether cascading in luxurious folds, layered with sheer and opaque fabrics, or accented with lighting and floral arrangements, drapery backdrops enhance the visual appeal of the space. They also provide a practical function by covering plain walls, dividing large venues, or framing important moments like the exchange of vows or the couple’s grand entrance.
 
 ![Kimie James Photography](wix:a16fb7_b88a32603b65472cb2f536e9bac839ac~mv2.jpg)
+
+<!-- caption -->
 
 Kimie James Photography
 
@@ -68,6 +78,8 @@ A canopy of drape transforms a wedding space into a breathtakingly intimate sett
 
 ![Anne Mark Photo](wix:a16fb7_658d4affc4394a08b3828bd90716f6c0~mv2.jpg)
 
+<!-- caption -->
+
 Anne Mark Photo
 
 ## Draping Tent Legs
@@ -76,6 +88,8 @@ Draping tent legs is a stylish way to elevate the look of an outdoor wedding ten
 
 ![Brittany Boote Photography](wix:a16fb7_109e6c286f5947c499320fffd8beb3ef~mv2.png)
 
+<!-- caption -->
+
 Brittany Boote Photography
 
 ## [Chandeliers & Pendants](/chandelier-pendant-catalog)
@@ -83,6 +97,8 @@ Brittany Boote Photography
 With a constantly expanding inventory, The Wedding Lighting Company provides stunning modern and traditional crystal chandeliers, as well as rustic chandeliers, to perfectly suit various event themes and visions.
 
 ![Brittany Boote Photography](wix:a16fb7_6f168744802141eb9024a0e9292ebff3~mv2.jpg)
+
+<!-- caption -->
 
 Brittany Boote Photography
 
@@ -108,6 +124,8 @@ A disco ball display is a dazzling way to add a touch of glamour and excitement 
 
 ![Svenja Bauer Photography](wix:a16fb7_853f23c9d0174e60b66b901b2fe09a89~mv2.jpg)
 
+<!-- caption -->
+
 Svenja Bauer Photography
 
 ## Special Effects
@@ -121,6 +139,8 @@ For those seeking to make a grand impression, special effects such as confetti, 
 Using **silk florals** for wedding décor is a stunning and practical alternative to fresh flowers, offering lasting beauty and endless design possibilities. High-quality silk flowers mimic the look and feel of real blooms while providing durability, making them perfect for intricate installations such as floral arches, ceiling arrangements, and large centerpieces. They are also ideal for couples wanting out-of-season flowers or allergy-friendly décor without compromising on aesthetics. Silk florals can be repurposed throughout the event, from the ceremony to the reception, ensuring consistency in design and cost-effectiveness. Whether paired with greenery, drapery, or elegant lighting, silk florals bring timeless elegance to any wedding setting.
 
 ![Alyse Michelle Images](wix:a16fb7_3825af51531547f8a45b28f2bf679ac0~mv2.jpg)
+
+<!-- caption -->
 
 Alyse Michelle Images
 

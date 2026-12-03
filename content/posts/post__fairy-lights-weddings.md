@@ -20,6 +20,8 @@ Now, most lighting rental businesses carry all manner of small-source string lig
 
 ![fairy light canopy in tent](wix:a16fb7_6217a5e8d3d44cfe9cab19cbdb0c92e0~mv2.jpg)
 
+<!-- caption -->
+
 Photo by: [Marie Violet Photography](http://marievioletphotography.com/)
 
 ## Fairy Lights Are Trendy
@@ -27,6 +29,8 @@ Photo by: [Marie Violet Photography](http://marievioletphotography.com/)
 But why are they so popular? They are perfect for the job. Their small profile and classic look are decor items themselves. Fairly lights provide lighting for your space and provide a design feature.
 
 ![Wedding under starry night lighting twinkle fairy lights](wix:a16fb7_9faa564e0aff4572a71e6444b431ab95~mv2.jpg)
+
+<!-- caption -->
 
 Photo by: [Nikki Santerre](https://nikkisanterre.com/)
 

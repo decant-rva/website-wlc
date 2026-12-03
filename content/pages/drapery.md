@@ -47,17 +47,25 @@ All completed in any color and in many different fabric types. Custom drape back
 
 ![White drum pendant lights over a linen dressed table on a stone patio](wix:a16fb7_94cdc65d0e4a47f59413ab8b06a41720~mv2.jpg)
 
+<!-- caption -->
+
 Linen & Linens, combining [linen chandeliers](/category/chandeliers) & sheer drape creates a gorgeous coast vibe.
+
+<!-- caption -->
 
 Photo: Darina K Photography
 
-[Drape canopies](/)for tents and ballrooms are usually custom-cut specifically for your event. We tailor each installation to fit the exact dimensions and design vision of your venue, whether it’s a romantic ballroom or an open-air tent. The fabric is measured, sewn, and rigged to create flowing lines, soft textures, and dramatic overhead visuals that elevate the entire space.
+[Drape canopies](/) for tents and ballrooms are usually custom-cut specifically for your event. We tailor each installation to fit the exact dimensions and design vision of your venue, whether it’s a romantic ballroom or an open-air tent. The fabric is measured, sewn, and rigged to create flowing lines, soft textures, and dramatic overhead visuals that elevate the entire space.
 
 With options like sheer voile, satin, or rich velvets, and the ability to layer colors or add lighting elements, drape canopies transform plain structures into elegant, immersive environments. Work closely with an experienced team to ensure every canopy complements the theme and enhances the guest experience.
 
 ![White drapery with string lights and crystal chandeliers over a vaulted barn ceiling](wix:a16fb7_bece41502f6e45eab13bbee97530039a~mv2.jpg)
 
+<!-- caption -->
+
 Sheer drape canopy, Mount Ida Event Barns
+
+<!-- caption -->
 
 Photo: Xiaoqi Li Photography
 
@@ -66,6 +74,8 @@ Combining drapes with other elements can create an even bigger impact. Drapes pr
 Uplighting can boost a drape look by casting warm or colorful glows onto the fabric, enhancing texture and depth while tying the overall color palette together. The result is a cohesive, dramatic design that turns any venue into a breathtaking event space.
 
 ![Three crystal chandeliers illuminate white draped backdrop in an industrial ceremony hall](wix:a16fb7_d1f74f374e3243b2bb25a0b617dc1901~mv2.jpg)
+
+<!-- caption -->
 
 Sheer drape backdrop combined with beautiful crystal chandeliers
 

@@ -84,6 +84,8 @@ Bistro lighting in tents: While many tenting companies offer lighting services f
 
 ![Bride and here father dance under a sparkling canopy of bistro lighting](wix:337130_76566ee56b004436a4e0c3f6ee6e392b~mv2.jpg)
 
+<!-- caption -->
+
 A bride and here father dance under a bistro light canopy on a warm summer evening
 
 ###

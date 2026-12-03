@@ -70,7 +70,11 @@ We use both black and white twinkle light strings at various lengths to accompli
 
 ![Rattan pendant lights and warm string lights under a white sailcloth tent](wix:a16fb7_a8fbfed6a6e04faf9118be08eaa48303~mv2.jpg)
 
+<!-- caption -->
+
 Better together: Add chandeliers or pendants and silk florals to bistro lights for even more customization.
+
+<!-- caption -->
 
 Photo: Marshall Arts Photography
 

@@ -60,6 +60,8 @@ Batteries are expensive, and good batteries are even more expensive. Professiona
 
 [![Apple AirPod ct scan](wix:a16fb7_0c482253417f402390c0d2b190a518d7~mv2.png)](https://www.lumafield.com/article/real-vs-fake-apple-products-through-industrial-ct-airpods-pro-macbook-magsafe-charger)
 
+<!-- caption -->
+
 CT Scan of an AirPods and two counterfeit AirPods reveals the deficiencies of the frauds.
 
 So, what's wrong with a cheaper battery?

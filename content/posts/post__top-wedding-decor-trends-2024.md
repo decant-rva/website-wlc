@@ -34,6 +34,8 @@ Here are just a few of the wedding lighting & decor trends that make us do a dou
 
 ![Photo of Table Top Lamps Top wedding decor trends 2024](wix:a16fb7_21a6181099214418911e0b9539560384~mv2.png)
 
+<!-- caption -->
+
 Photo by: Larissa Cleaveland Photo
 
 Table top lamps bring a charming, yet practical touch to your wedding day. Nestled among your floral arrangements, lamps are great for conveying your theme while adding a touch of light.
@@ -43,6 +45,8 @@ Many lighting fixtures add to your ambience. But this eye catching addition help
 Fill your wedding reception with soft and warm lighting by choosing from a variety of table-top lamps.
 
 ![Wedding lighting trends tabletop lamps selection gold white black](wix:a16fb7_a8287574a96e4b8494268d5e83b78832~mv2.png)
+
+<!-- caption -->
 
 Lamp selection from Ultimate Guide to Wedding Lighting & Decor 2024
 
@@ -62,6 +66,8 @@ Or, learn more about new wedding decor trends by reading The Ultimate Guide to W
 
 ![Townsend chandelier with gold candelabras and black trim number 4 top wedding decor trends 2024](wix:a16fb7_1a7df6d1b08a4feb8af5200486b8b589~mv2.jpg)
 
+<!-- caption -->
+
 Townsend chandelier with gold candelabras and black trim
 
 Townsend Chandeliers are starting to find their place in the Richmond wedding Scene. These simplistic chandeliers began to find popularity in late 2021. They are due to reach peak popularity just in time for wedding season 2024.
@@ -75,6 +81,8 @@ Wedding vendors often add Florals, greenery, and even drape to further customize
 ## 3. Creative Free-standing Chandelier Supports
 
 ![Chandelier arches supports for top 5 wedding decor trends 2024](wix:a16fb7_bc986b6647db4ccba7e3f52129cd646f~mv2.jpg)
+
+<!-- caption -->
 
 Photo: Crescent Moon
 
@@ -95,6 +103,8 @@ Chandelier arches add a touch of drama to any look. You can consider them ifIf y
 ## 2. Tent Transformation Looks
 
 ![Total tent transformation Maymont number two top five wedding decor trends 2024](wix:a16fb7_102a25cb17024fc7aa288540f2566584~mv2.jpg)
+
+<!-- caption -->
 
 Photo: Alyse Michelle Images
 
@@ -117,6 +127,8 @@ But a tent allows you to have peace of mind, while still enjoying the lovely wea
 
 ![Wedding string lighting canopy Virginia House top wedding lighting trends 2024](wix:a16fb7_a671049644704cffbab24b7098b9375e~mv2.jpg)
 
+<!-- caption -->
+
 String Lighting Canopy; Photo Nikki Santerre
 
 Making a tent transform from a blank canvas into a beautiful wedding experience requires an expert team and superb communication. It’s not uncommon for a big look to require a couple of vendors.
@@ -126,6 +138,8 @@ Making a tent transform from a blank canvas into a beautiful wedding experience 
 ## 1. Epic Bridal Looks
 
 ![Epic Bridal photo with cold sparks Maymont Richmond Virginia wedding lighting decor trends of 2024](wix:a16fb7_ccfdf0365a6c4c2aa959b6a0045734b1~mv2.jpg)
+
+<!-- caption -->
 
 Photo: Carbone Photography
 
@@ -155,6 +169,8 @@ Onsite technicians activate cold sparks remotely. They are perfect for epic pict
 **Confetti/Streamers** - Our technicians also cue these remotely. We load them up with your custom colors, and shoot them off remotely right on cue. Streamers are a lot easier to clean up, so they are the more popular option.
 
 ![Wedding special effects confetti blast wedding decor trends 2024](wix:a16fb7_71aafeb5650c4f48b1afe45f3fa14ecf~mv2.jpg)
+
+<!-- caption -->
 
 Confetti for a New Year's Eve event
 
