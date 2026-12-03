@@ -11,6 +11,7 @@ import { blocks, cleanAlt, crumbs, cta, esc, fmtDate, friends, inline, pageHead,
 import { BANDS, bandFor, floorFor } from './dance-floor.js';
 import { BOOKING_SCALE, SUBSCRIBE_FORM, serviceGroup } from '../../server/lib/quote-form-data.js';
 import { stringLights } from './string-lights.js';
+import { stageBuilder, stageQuotePrefill } from './stage-builder.js';
 import { drapeSwatchbook, quotePrefill } from './drape-swatchbook.js';
 import { QUESTIONS, SCREENS, START, pickScreen } from './which-screen.js';
 
@@ -568,6 +569,15 @@ async function hanging(entry, trail, h) {
   const html = `${head}<section class="hg" aria-label="${esc(h.text)}"><ul class="hg-l">${lis}</ul><div class="actions hg-act"><a class="btn solid" href="/get-a-quote">Get A Quote</a><a class="btn" href="/catalog">Browse Catalog</a></div></section>${HANG_JS}`;
   return { html, bodyClass: 'hgp', closing: false, quoteBar: false };
 }
+// ---- stages: the stage builder under the page header, then the page's own words (vault decision D-029).
+// The drawn staging icon that opened the page is left out: the builder takes its place.
+function stages(entry, trail, h) {
+  const bl = blocks(entry.body).filter((x) => !(x[0] === 'h' && x[1] === 1) && (x[0] !== 'img' || isPhoto(x)));
+  const html = `${pageHead(h.text, trail, { tag: h.tag, cls: 'stg-head' })}${stageBuilder()}<article class="prose">${prose(bl)}</article>`;
+  return { html, bodyClass: 'stgp' };
+}
+// The quote form, plus the script that reads a stage sent from the builder.
+const quoteWithStage = async (entry, trail, h) => { const out = await quote(entry, trail, h); return { ...out, html: out.html + stageQuotePrefill() }; };
 
 // ---- catalog sub-pages: a Markdown list of product links becomes a product grid
 async function productList(entry, trail, h) {
@@ -732,7 +742,7 @@ const BY_PATH = {
   '/venue': venues,
   // The old page listed 36 venues by a cover photo each; the previous host no longer serves 31 of those.
   '/portfolio': venues,
-  '/get-a-quote': quote,
+  '/get-a-quote': quoteWithStage,
   '/catalog': catalog,
   '/chandelier-pendant-catalog': chandeliers,
   '/led-dance-floor': danceFloor,
@@ -740,6 +750,7 @@ const BY_PATH = {
   '/hanging-decor': hanging,
   '/about-wedding-lighting-co': about,
   '/faq': faq,
+  '/stages': stages,
   '/wedding-decor-package-cost': packages,
   '/contact-us': contact,
 };
