@@ -2936,3 +2936,43 @@ ul.sf-tr.sf-in{list-style:none;padding:0 var(--gut)}
 .ltr-keys i:first-child{margin-right:auto;border-radius:.1rem;width:.9rem;height:.3rem;align-self:center;background:rgb(94 147 251 / calc(.2 + var(--ltr-lv)*.8))}
 .ltr-act{justify-content:center;max-width:var(--max);margin:3rem auto 0}
 @media(prefers-reduced-motion:reduce){.ltr-l>li,.ltr-js .ltr-pg{transition:none}}
+/* ---- lamp showroom (sr): the lamps stand side by side on the lit shelves of one cabinet, with a brass placard on the
+   shelf edge under each. Two to a shelf on a phone, three from 40rem, five from 64rem. Each list item draws its own
+   stretch of back wall and shelf, and they join into one shelf. The product photos are on white, so each is cut to its
+   lamp (--a, --iw, --x, --y from lamp-showroom.js) and multiplied onto the wall; --h is how tall the lamp stands.
+   With scripting the lights all come up together when the cabinet scrolls into view, each at its own speed (--ramp),
+   and a lamp is a button that turns its own light off (li.off) and on. The placard on the shelf edge is the link. */
+.ph.sr-head{clip-path:none;padding-bottom:1.5rem}
+.sr{position:relative;margin-top:-1px;padding:2rem var(--gut) calc(var(--cut) + 3rem);background:linear-gradient(var(--navy),rgba(20,28,64,0) 10rem),radial-gradient(70rem 34rem at 50% 30rem,rgba(94,147,251,.17),transparent 70%),var(--navy);color:var(--white);clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cut)),0 100%)}
+/* the cabinet: steel sides, a lid and a base. Inside are the shelves (.sr-l) and, under them, the taller floor level (.sr-fl). */
+.sr-cab{max-width:var(--max);margin:0 auto 2.5rem;border:solid #46527F;border-width:0 .4rem;background:#1B244D;box-shadow:0 0 3.5rem rgba(255,182,39,.2),0 1.6rem 1.4rem -1rem rgba(0,0,0,.7)}
+.sr-l{--n:2;--bh:10.5rem;list-style:none;display:flex;flex-wrap:wrap;margin:0;padding:0}
+.sr-fl{--bh:17rem}
+.sr-cab::before,.sr-cab::after{content:"";display:block}
+.sr-cab::before{height:.9rem;background:linear-gradient(#5A679A,#2A3566)}
+.sr-cab::after{height:1.1rem;background:linear-gradient(#232D58,#141C40)}
+.sr-l>li{display:flex;flex:1 1 calc(100% / var(--n));flex-direction:column;min-width:0}
+/* a stretch of lit back wall: the strip light under the shelf above, that shelf's shadow, the lamp's shadow on this shelf */
+.sr-bay{position:relative;display:flex;align-items:flex-end;justify-content:center;height:var(--bh);padding:1.1rem 5% 0;overflow:hidden;background:linear-gradient(var(--amber),var(--amber)) 0 0/100% .2rem no-repeat,linear-gradient(rgba(20,28,64,.3),rgba(20,28,64,0) 1.5rem),radial-gradient(34% .55rem at 50% 100%,rgba(20,28,64,.34),rgba(20,28,64,0)),linear-gradient(#FFF6DC,#EFE7D2 60%,#DDD4BD)}
+/* the dark of a lamp that is off, and the glow of one that is on */
+.sr-bay::before,.sr-bay::after{content:"";position:absolute;z-index:2;inset:0;pointer-events:none;transition:opacity var(--ramp,.35s) ease-in-out}
+.sr-bay::before{background:linear-gradient(90deg,rgba(20,28,64,.3),rgba(20,28,64,.76) 28% 72%,rgba(20,28,64,.3));opacity:0}
+.sr-bay::after{background:radial-gradient(circle at 50% 40%,rgba(255,206,110,.2),rgba(255,206,110,0) 60%)}
+.sr-l>li.off .sr-bay::before{opacity:1}
+.sr-l>li.off .sr-bay::after{opacity:0}
+.sr-js .sr-bay{cursor:pointer}
+.sr-lamp{position:relative;flex:none;height:var(--h,90%);aspect-ratio:var(--a,1);max-width:100%;overflow:hidden}
+.sr-lamp picture{display:block}
+.sr-lamp img{position:absolute;left:var(--x,0);top:var(--y,0);width:var(--iw,100%);max-width:none;height:auto;mix-blend-mode:multiply}
+.sr-lift img{filter:brightness(1.16) contrast(1.12)}
+.sr-whole img{inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%}
+/* the shelf: its top face, then its front edge with the placard */
+.sr-edge{display:flex;flex:1;flex-direction:column;align-items:center;gap:.35rem;padding:.7rem .4rem .85rem;border-top:.45rem solid #6471A6;background:linear-gradient(#2A3566,#1B244D);color:inherit;text-align:center;text-decoration:none}
+.sr-pl{display:inline-block;max-width:100%;padding:.42rem .65rem .22rem;background:linear-gradient(135deg,#FFCB5C,var(--amber) 55%,#E7A21A);color:var(--navy);font:800 clamp(.8125rem,1.5vw,1rem)/1.1 "League Spartan",system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase;overflow-wrap:anywhere;box-shadow:0 .1rem .25rem rgba(0,0,0,.4)}
+.sr-k{font-size:.8125rem;line-height:1.25;color:var(--pale)}
+.sr-act{justify-content:center;margin-top:.5rem}
+.sr-bay:focus-visible,.sr-edge:focus-visible{outline:.2rem solid var(--blue);outline-offset:-.3rem;box-shadow:none}
+@media(min-width:40rem){.sr-l{--n:3;--bh:clamp(12rem,27vw,15rem)}.sr-fl{--bh:clamp(19rem,44vw,24rem)}.sr-k{font-size:.875rem}}
+@media(min-width:64rem){.sr-l{--n:5;--bh:15.5rem}.sr-fl{--bh:26rem}}
+@media(hover:hover){.sr-edge:hover .sr-pl{box-shadow:0 0 1rem rgba(255,182,39,.7)}}
+@media(prefers-reduced-motion:reduce){.sr-bay::before,.sr-bay::after{transition:none}}
