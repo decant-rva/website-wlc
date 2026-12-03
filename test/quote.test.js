@@ -497,11 +497,15 @@ test('3x screens get photos sized for 2x', () => {
   assert.match(html, /sizes="[^"]*\(min-resolution: 2\.5dppx\)/);
 });
 
-test('home, /services and the quote form show the same 14 service icons', () => {
+test('home, /services and the quote form show the same service icons', () => {
   const icons = (page) => [...fs.readFileSync(new URL(`../dist/${page}.html`, import.meta.url), 'utf8').matchAll(/<svg class="si".*?<\/svg>/gs)].map((m) => m[0]);
   const quote = icons('get-a-quote');
   assert.equal(quote.length, 14);
-  for (const page of ['index', 'services']) assert.deepEqual(icons(page), quote, page);
+  assert.deepEqual(icons('index'), quote, 'index');
+  // The LED dance floor is on the Catalog page instead of /services; the other 13 are the same, in the same order.
+  const services = icons('services');
+  assert.equal(services.length, 13);
+  assert.deepEqual(services, quote.filter((x) => services.includes(x)), 'services');
 });
 
 test('every icon link on /services has an accessible name', () => {
