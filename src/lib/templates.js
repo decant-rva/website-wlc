@@ -14,6 +14,7 @@ import { stringLights } from './string-lights.js';
 import { stageBuilder, stageQuotePrefill } from './stage-builder.js';
 import { drapeSwatchbook, quotePrefill } from './drape-swatchbook.js';
 import { QUESTIONS, SCREENS, START, pickScreen } from './which-screen.js';
+import { ledTruss, slug } from './led-truss.js';
 
 const sentences = (s) => s.split(/(?<=[.?!])\s+/);
 
@@ -613,6 +614,28 @@ async function videoCatalog(entry, trail, h) {
   const chooser = `<section class="ws" data-place="${START.place}" data-light="${START.light}" data-crowd="${START.crowd}" data-pick="${r.pick}" aria-labelledby="ws-h"><div class="ws-in"><h3 id="ws-h">Which screen do you need?</h3><p class="ws-l">Answer three quick questions and we'll point you to the right one.</p><div class="ws-g"><form class="ws-q">${qs}<p class="ws-ds">Just need a welcome sign, a seating chart or a schedule on a screen? That's <a href="/product-page/digital-signage">Digital Signage</a>, and it can change on its own through the night.</p></form><div class="ws-v">${scene}${result}</div></div></div></section>${WS_JS}`;
   const html = out.html.replace('<ul class="prods">', `${chooser}<h3 class="ws-all">Or go straight to</h3><ul class="prods">`);
   return { ...out, html, bodyClass: `${out.bodyClass || ''} wsp`.trim() };
+// ---- LED Lighting catalog: the page's Markdown list, as lights on a truss (src/lib/led-truss.js).
+// A list item that links to a product page is that product. A plain item is a light with no product page yet:
+// it gets a tile with no link, and its photo is public/img/led/<name as a slug>.webp if that file is there.
+async function ledCatalog(entry, trail, h) {
+  const entries = await allEntries();
+  const rows = blocks(entry.body).filter((b) => b[0] === 'ul').flatMap((b) => b[1]).map((x) => x.trim()).filter(Boolean);
+  const sizes = '(min-width: 62rem) 10rem, (min-width: 40rem) 22vw, 33vw';
+  const lights = rows.map((x, k) => {
+    const m = x.match(/^\[(.+)\]\(([^)]+)\)$/);
+    if (!m) {
+      const key = slug(x);
+      const file = `img/led/${key}.webp`;
+      const has = fs.existsSync(path.resolve(process.cwd(), 'public', file));
+      return { name: x, key, photo: has ? `<img src="/${file}" alt="" width="520" height="520" loading="lazy" decoding="async">` : '' };
+    }
+    const e = entries.get(decodeURI(m[2])) || entries.get(m[2]);
+    if (!e) return null;
+    const id = firstPhoto(e) || cardPhoto(e);
+    return { name: e.data.h1[0] || m[1], key: e.data.path.split('/').pop(), href: e.data.path, photo: id ? pic(id, { alt: '', sizes, eager: k < 2 }) : '' };
+  }).filter(Boolean);
+  if (lights.length < 3) return null;
+  return { html: `${pageHead(h.text, trail, { tag: h.tag, lede: entry.data.description })}${ledTruss(lights)}`, bodyClass: 'ltrp' };
 }
 
 // ---- get a quote: what to know on the left, the form on the right, then reviews, services, featured and FAQ
@@ -748,6 +771,7 @@ const BY_PATH = {
   '/led-dance-floor': danceFloor,
   '/catalog/event-wedding-band-video': videoCatalog,
   '/hanging-decor': hanging,
+  '/led-lighting-catalog': ledCatalog,
   '/about-wedding-lighting-co': about,
   '/faq': faq,
   '/stages': stages,
