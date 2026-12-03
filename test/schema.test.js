@@ -127,3 +127,12 @@ test('venue pages carry the business and their breadcrumb trail', () => {
     assert.deepEqual(crumbs.itemListElement.map((i) => i.item), [SITE, `${SITE}/venue`, `${SITE}${u}`], u);
   }
 });
+
+test('every page but the home page has a Go Back link, and catalog pages sit under Catalog', () => {
+  const dist = DIST + path.sep;
+  const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((f) => (f.isDirectory() ? walk(path.join(d, f.name) + path.sep) : [`${d}${f.name}`]));
+  const missing = walk(dist).filter((f) => f.endsWith('.html') && !fs.readFileSync(f, 'utf8').includes('class="gobk"'));
+  assert.deepEqual(missing.map((f) => f.slice(dist.length)), ['index.html']);
+  const led = fs.readFileSync(`${dist}led-lighting-catalog.html`, 'utf8');
+  assert.match(led, /<li><a href="\/">Home<\/a><\/li><li><a href="\/catalog">Catalog<\/a><\/li><li><span aria-current="page">LED Lighting Catalog</);
+});

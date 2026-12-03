@@ -1,4 +1,4 @@
-// The strands of lights on /string-lighting, between the copy panels: one for every string light in the catalog, grouped
+// The strands of lights on /catalog/string-lighting-catalog: one for every string light in the catalog, grouped
 // by kind. Each is an SVG drawn for one width, hung from the left edge of the page to the right
 // edge. The server draws them 720 wide and the browser scales that to fit, so they span the page
 // without scripting; a small inline script then redraws them at the real width, which keeps the
@@ -26,8 +26,10 @@ export const GROUPS = [
   ] },
   { name: 'Spanish Moss Lighting', items: [['moss', '', '/product-page/spanish-moss-lighting-twinkle-garland']] },
   { name: 'Meteor Shower Lights', items: [['meteor', '', '/product-page/meteor-shower-lights']] },
+  // No drawing: the curtain is a sheet of lights, not a strand.
+  { name: 'Fairy Light Curtain', items: [['', '', '/product-page/fairy-light-curtain']] },
 ];
-export const STYLES = GROUPS.flatMap((g) => g.items.map((x) => x[0]));
+export const STYLES = GROUPS.flatMap((g) => g.items.map((x) => x[0])).filter(Boolean);
 
 /**
  * One strand, drawn for a page `width` px wide. Returns { w, h, html }: the viewBox size and
@@ -211,20 +213,29 @@ export function strand(style, width) {
 // Redraws each strand at the section's real width, now and whenever the width changes.
 const REDRAW = `const el=document.querySelector('.sl');if(el){const S=[...el.querySelectorAll('.sl-s')];let w=0;const d=()=>{const W=el.clientWidth;if(!W||W===w)return;w=W;S.forEach(s=>{const r=strand(s.dataset.k,W);s.setAttribute('viewBox','0 0 '+r.w+' '+r.h);s.innerHTML=r.html})};d();if('ResizeObserver' in window)new ResizeObserver(d).observe(el);else addEventListener('resize',d)}`;
 
+// "See Them" opens the real pictures of a light, which slide in from the left edge of the page.
+const SEE = `const L=document.querySelector('.sl');if(L){L.classList.add('sl-js');L.addEventListener('click',e=>{const b=e.target.closest('.sl-see');if(!b)return;L.classList.add('sl-go');const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);b.firstElementChild.textContent=o?'Hide Them':'See Them';document.getElementById(b.getAttribute('aria-controls')).classList.toggle('sl-open',o)})}`;
+
 /**
- * The band of strands, placed between the copy panels on /string-lighting.
+ * The String Lighting catalog: every light as a drawn strand, with its + button and its real pictures.
  * `pages` is the set (or map) of paths that exist; a name links to its product page only if it is there.
+ * button(href): the add button. pictures(href, group): the markup of its real photos.
  */
-export function stringLights(pages, button = () => '') {
+export function stringLights(pages, button = () => '', pictures = () => '') {
   const link = (text, href) => (pages?.has(href) ? `<a href="${href}">${esc(text)}</a>` : esc(text));
   const groups = GROUPS.map((g) => {
     const solo = g.items.length === 1 && !g.items[0][1];
     const rows = g.items.map(([style, label, href]) => {
-      const r = strand(style, 720);
+      const r = style ? strand(style, 720) : null;
       const name = label ? `${g.name}, ${label}` : g.name;
-      return `${label ? `<p class="sl-o">${link(label, href)}${button(href)}</p>` : ''}<svg class="sl-s" data-k="${style}" viewBox="0 0 ${r.w} ${r.h}" role="img" aria-label="${esc(`A strand of ${name}`)}">${r.html}</svg>`;
+      const id = `sl-p-${href.split('/').pop()}`;
+      const shots = pictures(href, g.name);
+      const see = shots ? `<button type="button" class="sl-see" aria-expanded="false" aria-controls="${id}"><span>See Them</span><span class="sr-only"> (${esc(name)})</span></button>` : '';
+      const tools = button(href) || see ? `<span class="sl-b">${button(href)}${see}</span>` : '';
+      const head = label || tools ? `<div class="sl-o">${label ? `<span class="sl-n">${link(label, href)}</span>` : ''}${tools}</div>` : '';
+      return `${head}${r ? `<svg class="sl-s" data-k="${style}" viewBox="0 0 ${r.w} ${r.h}" role="img" aria-label="${esc(`A strand of ${name}`)}">${r.html}</svg>` : ''}${shots ? `<div class="sl-pop" id="${id}"><div class="sl-clip"><div class="sl-strip">${shots}</div></div></div>` : ''}`;
     }).join('');
-    return `<li><h2>${solo ? link(g.name, g.items[0][2]) : esc(g.name)}</h2>${solo && button(g.items[0][2]) ? `<p class="sl-o">${button(g.items[0][2])}</p>` : ''}${rows}</li>`;
+    return `<li><h2>${solo ? link(g.name, g.items[0][2]) : esc(g.name)}</h2>${rows}</li>`;
   }).join('');
-  return `<section class="sl" aria-label="String lighting styles"><ul>${groups}</ul></section><script>(()=>{${strand.toString()};${REDRAW}})()</script>`;
+  return `<section class="sl" aria-label="String lighting styles"><ul>${groups}</ul></section><script>(()=>{${strand.toString()};${REDRAW};${SEE}})()</script>`;
 }

@@ -19,7 +19,7 @@ Find a full range of services and rentals for events of all kinds! This page has
 
 [Hanging Decor](/hanging-decor)
 
-[LED Lighting](/led-lighting-catalog)
+[Lighting Products](/led-lighting-catalog)
 
 [String Lighting](/catalog/string-lighting-catalog)
 
@@ -32,6 +32,16 @@ Find a full range of services and rentals for events of all kinds! This page has
 [Video](/catalog/event-wedding-band-video)
 
 [Stages](/stages)
+
+[Uplighting](/uplighting)
+
+[Pin Spots](/pin-spots)
+
+[Audio](/live-audio)
+
+[Dance Floors](/led-dance-floor)
+
+[Special Effects](/catalog/special-effects)
 
 ## Newest Products
 

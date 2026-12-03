@@ -275,10 +275,12 @@ async function facts() {
   }).join('');
   return `<section class="fx"><h2>What do I need to know about event lighting?</h2><ol>${items}</ol></section>`;
 }
+// On the Catalog page instead. The entry stays in services.md: the quote form's tiles are read from it.
+const IN_CATALOG = new Set(['/led-dance-floor']);
 async function services(entry, trail, h) {
   const bl = blocks(entry.body);
   const lede = bl.find((b) => b[0] === 'p')?.[1];
-  const cards = serviceCards(bl);
+  const cards = serviceCards(bl).filter((c) => !IN_CATALOG.has(c.href));
   const list = cards.map((c) => `<li><a class="ico" href="${c.img[3] || c.href}" aria-label="${esc(String(c.name).replace(/[*_`\\]/g, ''))}">${pic(c.img[1], { alt: '', sizes: '8rem' })}</a><h2>${inline(c.name)}</h2><p>${inline(c.text)}</p><a class="lnk" href="${c.href}">${esc(c.label)}</a></li>`).join('');
   return { html: `${pageHead(h.text, trail, { lede, tag: h.tag })}<ul class="svcs">${list}</ul>${await facts()}${serviceBand(cards)}`, closing: false };
 }
@@ -303,6 +305,8 @@ export function timeChart({ heading = 'What we spend our time doing', stats = tr
 const SUBSCRIBE = SUBSCRIBE_FORM;
 // Discipline of each of the eight newest products, in page order.
 const NEWEST = ['de', 'li', 'li', 'li', 'de', 'de', 'de', 'li'];
+// Card photos for pages whose share photo is the company's general one.
+const CATALOG_PHOTO = { '/uplighting': 'a16fb7_fda6905df6b544d383ecb12b1761fc95~mv2.jpg', '/pin-spots': 'a16fb7_b89c9d7696cd49e4ab98e5007298b28e~mv2.jpg', '/live-audio': 'a16fb7_f43aa8e2176a420fab49ad42f58ae326~mv2.jpg' };
 async function catalog(entry, trail, h) {
   const entries = await allEntries();
   const bl = blocks(entry.body);
@@ -310,7 +314,7 @@ async function catalog(entry, trail, h) {
   const cards = bl.filter((b) => b[0] === 'link').map(([, label, href]) => {
     // These pages have no card photo of their own that shows the product, so the card keeps the one from the page it used to link to.
     const e = entries.get({ '/stages': '/product-page/bil-jax-staging-system', '/silk-florals': '/catalog/silk-florals-catalog' }[href] || href);
-    const id = e && cardPhoto(e);
+    const id = CATALOG_PHOTO[href] || (e && cardPhoto(e));
     return `<li><a href="${href}">${id ? pic(id, { alt: '', sizes: '(min-width: 62rem) 24rem, 50vw' }) : '<span class="noimg"></span>'}<span class="cn">${esc(label)}</span></a></li>`;
   }).join('');
   // Cut-out product photos live in public/img/newest, named after the photo ID.
@@ -794,13 +798,32 @@ export function venuePage(v) {
   return `${pageHead(v.name, trail)}<div class="vg-ven">${figs}</div><p class="kcat-b"><a class="btn" href="/venue">Pictures by Venue</a></p>`;
 }
 
-const stringBand = async () => { const entries = await allEntries(); return stringLights(entries, (href) => (entries.has(href) ? productButton(entries.get(href), entries) : '')); };
+// ---- String Lighting catalog: drawn strands (src/lib/string-lights.js) with the product photo and, for the kinds
+// named in a photo's own description, photos from events. Those show the kind; the cord colour in them is not known.
+const STRING_EVENTS = {
+  'Edison Bistro': ['337130_0a2bdcd8f5c54caebe9f2a15d412e86d~mv2.jpg', 'a16fb7_b448073eb3e14bfba9dee0caff8bfa06~mv2.jpg', 'a16fb7_bcc4f3ce861c4657abd08d01a89db936~mv2.jpg'],
+  'Globe Bistro': ['a16fb7_0fcb0009bd5441bda4474bcec95e9bd8~mv2.jpg', '337130_7dc34e5d19b2419392266e8c69b8bec0~mv2.jpg', '337130_bcab982e28404d058dfb876710ce419b~mv2.jpg'],
+  'Twinkle Lights': ['337130_fde8d225526d4d359de8ee4c84d318de~mv2.webp', 'a16fb7_75f863ba13194ea79b71c93bb4feefc7~mv2.jpg', 'a16fb7_6150ffea79124935ae9e4716ce539d1f~mv2.jpg'],
+  'Spanish Moss Lighting': ['a16fb7_287fc827f63e4b2ba1617a83371b8211~mv2.jpg'],
+  '/product-page/icicle-twinkle-lights': ['a16fb7_2c75eaa20e434bd5b7d02e63817496cd~mv2.jpg'],
+  '/product-page/drop-down-edison-bistro-rgb': [],
+};
+async function stringCatalog(entry, trail, h) {
+  const entries = await allEntries();
+  const button = (href) => (entries.has(href) ? productButton(entries.get(href), entries, { mini: true }) : '');
+  const pictures = (href, group) => {
+    const own = blocks(entries.get(href)?.body || '').filter((b) => b[0] === 'img').map((b) => [b[1], b[2]]);
+    const events = (STRING_EVENTS[href] || STRING_EVENTS[group] || []).map((id) => [id, photos[id]?.alt || '']);
+    return [...own, ...events].filter(([id]) => photos[id]).map(([id, alt]) => `<figure>${pic(id, { alt: cleanAlt(alt), sizes: '20rem' })}</figure>`).join('');
+  };
+  return { html: `${pageHead(h.text, trail, { tag: h.tag, lede: entry.data.description })}${stringLights(entries, button, pictures)}`, bodyClass: 'slc' };
+}
 
 const BY_PATH = {
   '/': home,
   '/services': services,
   '/drapery': (entry, trail, h) => service(entry, trail, h, { after: drapeSwatchbook() }),
-  '/string-lighting': async (entry, trail, h) => service(entry, trail, h, { below: await stringBand(), lead: (p) => p.title === 'String Lighting' }),
+  '/catalog/string-lighting-catalog': stringCatalog,
   '/reviews': reviews,
   '/venue': venues,
   // The old page listed 36 venues by a cover photo each; the previous host no longer serves 31 of those.

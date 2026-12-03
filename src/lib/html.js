@@ -61,12 +61,15 @@ export function pic(id, { alt, sizes = '(min-width: 62rem) 50vw, 100vw', eager =
   return `<picture><source type="image/avif" srcset="${p.avif}" sizes="${p.sizes}"><source type="image/webp" srcset="${p.webp}" sizes="${p.sizes}"><img${c} src="${p.fallback}" alt="${text}" width="${p.width}" height="${p.height}" ${load} decoding="async"></picture>`;
 }
 
+/** Go Back, at the end of the breadcrumb. Without scripting it goes up one page (src/scripts/go-back.js). */
+export const goBack = (up = '/') => `<a class="gobk" href="${up}"><span aria-hidden="true">\u2190</span>Go Back</a>`;
+
 /** Breadcrumb: string lights. trail is [{ name, path }], home first. */
 export function crumbs(trail) {
   if (!trail.length) return '';
   const last = trail[trail.length - 1];
   const links = trail.slice(0, -1).map((c) => `<li><a href="${c.path}">${esc(c.name)}</a></li>`).join('');
-  return `<nav class="crumbs bc bc7" aria-label="Breadcrumb"><ol>${links}<li><span aria-current="page">${esc(last.name)}</span></li></ol></nav>`;
+  return `<nav class="crumbs bc bc7" aria-label="Breadcrumb"><ol>${links}<li><span aria-current="page">${esc(last.name)}</span></li></ol>${goBack(trail.at(-2)?.path)}</nav>`;
 }
 
 /** Navy page header with the breadcrumb, the H1 and an optional lede. */

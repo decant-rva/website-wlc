@@ -32,7 +32,7 @@ for (const name of fs.readdirSync(dir).filter((f) => f.endsWith('.css'))) {
     // The quote cart's classes (qk-) are added by src/scripts/quote-cart.js.
     // The button row classes (bev) are added by src/scripts/button-rows.js.
     // The LED catalog's classes are added by its script (src/lib/led-truss.js).
-    safelist: ['bad', 'qerr', /^dsw-/, /^ltr-/, /^qk-/, /^bev(-[lr])?$/],
+    safelist: ['bad', 'qerr', /^dsw-/, /^ltr-/, /^qk-/, /^sl-(js|open|go)$/, /^bev(-[lr])?$/],
   });
   if (!out) throw new Error(`PurgeCSS returned nothing for ${file}`);
   const hash = crypto.createHash('sha256').update(out.css).digest('base64url').slice(0, 8);

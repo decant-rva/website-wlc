@@ -3074,3 +3074,38 @@ ul.sf-tr.sf-in{list-style:none;padding:0 var(--gut)}
 @media(prefers-reduced-motion:reduce){.bev{transition:none}.bev:hover{transform:none}}
 /* the footer's phone button: the right end follows the slanted edge of the panel */
 @media(min-width:62rem){.ft2 .fa .btn{--fs:.85rem;isolation:isolate;background:none;border-color:transparent}.ft2 .fa .btn::after{content:"";position:absolute;z-index:-1;inset:-2px;right:calc(-2px - var(--fs)/2);background:var(--amber);clip-path:polygon(0 0,100% 0,calc(100% - var(--fs)) 100%,0 100%)}}
+/* ---- Go Back, at the end of the breadcrumb ---- */
+.crumbs.bc7{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.75rem}
+.crumbs.bc7 .gobk{position:relative;isolation:isolate;display:inline-flex;flex:none;align-items:center;gap:.55rem;min-height:3rem;padding:.15rem 1.25rem 0 1.75rem;color:var(--navy);font:700 1rem/1 "League Spartan",sans-serif;letter-spacing:.02em;text-transform:none;transition:transform .2s}
+.crumbs.bc7 .gobk::before{content:"";position:absolute;z-index:-1;inset:0;background:var(--blue);clip-path:polygon(.85rem 0,100% 0,100% 100%,0 100%)}
+.crumbs.bc7 .gobk span{color:inherit;font:700 1.2rem/1 Arial,sans-serif}
+.crumbs.bc7 .gobk:hover{color:var(--navy)}
+@media(hover:hover){.crumbs.bc7 .gobk:hover{transform:translateX(-3px)}}
+@media(prefers-reduced-motion:reduce){.crumbs.bc7 .gobk{transition:none}.crumbs.bc7 .gobk:hover{transform:none}}
+/* the photo fills the row; a fixed shape made it wider than the page once the text beside it grew */
+@media(min-width:62rem){.kcat-sl .svp{aspect-ratio:auto;min-height:39vw}}
+/* ---- String Lighting catalog: the + and See Them on each strand, and the pictures that slide in from the left ---- */
+.sl .sl-o{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.25rem}
+.sl .sl-n{min-width:4.5rem}
+.sl-b{display:inline-flex;align-items:stretch;min-height:3.5rem}
+.qk-js .sl .qk-add.qk-mini{position:relative;isolation:isolate;right:auto;top:auto;display:inline-flex;width:4.25rem;height:3.5rem;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:none;color:var(--navy)}
+.sl .qk-mini::after{content:"";position:absolute;z-index:-1;inset:0;background:var(--blue);clip-path:polygon(0 0,100% 0,calc(100% - .85rem) 100%,0 100%)}
+.sl .qk-add.qk-mini::before{margin-right:.5rem;font-size:2.5rem}.sl .qk-add.qk-mini[aria-pressed=true]::before{font-size:1.9rem}
+.sl .qk-mini[aria-pressed=true]::after,.sl .qk-mini:hover::after{background:var(--amber)}
+.sl-see{position:relative;isolation:isolate;min-height:3.5rem;padding:.15rem 1.4rem 0 1.9rem;border:0;background:none;color:var(--white);font:700 1.0625rem/1 "League Spartan",sans-serif;cursor:pointer}
+.qk-js .sl .qk-add+.sl-see{margin-left:-.45rem}
+.sl-see::before{content:"";position:absolute;z-index:-1;inset:0;background:#2A3566;clip-path:polygon(.85rem 0,100% 0,100% 100%,0 100%)}
+.sl-see:hover::before,.sl-see[aria-expanded=true]::before{background:var(--white)}.sl-see:hover,.sl-see[aria-expanded=true]{color:var(--navy)}
+.sl-see .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sl:not(.sl-js) .sl-see{display:none}
+.sl-pop{display:grid;grid-template-rows:1fr}
+.sl-clip{min-height:0;overflow:hidden}
+.slc #main{background:#0A0E22}.slc .cta{color:var(--navy)}
+.sl-strip{scrollbar-width:thin;scrollbar-color:var(--blue) transparent;display:flex;gap:.75rem;overflow-x:auto;padding:.75rem var(--gut) 1.25rem}
+.sl-strip figure{flex:none;margin:0;width:min(20rem,76vw)}
+.sl-strip img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#fff}
+.sl-js .sl-pop{grid-template-rows:0fr;visibility:hidden}.sl-go .sl-pop{transition:grid-template-rows .4s ease,visibility .4s}
+.sl-js .sl-strip{transform:translateX(-100%)}.sl-go .sl-strip{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.sl-js .sl-pop.sl-open{grid-template-rows:1fr;visibility:visible}
+.sl-js .sl-open .sl-strip{transform:none}
+@media(prefers-reduced-motion:reduce){.sl-go .sl-pop,.sl-go .sl-strip{transition:none}}

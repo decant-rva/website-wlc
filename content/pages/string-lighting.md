@@ -84,6 +84,8 @@ RGB Festoons - string lights with individually controlable colorful bulbs, great
 
 Icicle Twinkle Lights - classic icicle christmas lights for even more robust twinkle light canopies and specialty use.
 
+[String Lighting Catalog](/catalog/string-lighting-catalog)
+
 [LED Lighting Catalog](/led-lighting-catalog)
 
 [Return to Services Overview](/services)
