@@ -585,7 +585,7 @@ main>.posts .cd,main>.posts .cs,.rel .posts .cd,.rel .posts .cs{color:var(--pale
 .q3g p.w{grid-column:1/-1}
 .q3g label{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--slate)}
 .q3g input,.q3g textarea{border:0;padding-left:0;font-size:1.15rem;box-shadow:inset 0 -2px 0 var(--mist)}
-.q3f{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem;background:var(--mist)}
+.q3f{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem;background:var(--white)}
 .q3f p{margin:0}.q3f .qc{margin:0}
 .q4p img{width:100%;height:clamp(16rem,38vw,30rem);object-fit:cover}
 .q4c{position:relative;max-width:52rem;margin:-11rem auto 0;padding:5rem clamp(1.25rem,4vw,3rem) 3rem;background:var(--white);clip-path:polygon(0 3rem,100% 0,100% 100%,0 100%)}
@@ -3049,7 +3049,7 @@ ul.sf-tr.sf-in{list-style:none;padding:0 var(--gut)}
 .qk-go:focus-visible{outline-offset:-4px;box-shadow:none}
 .qk-cat{position:relative;z-index:1;flex:1;min-width:0;padding:.2rem .8rem 0;background:none;border:0;color:var(--navy);font:700 1.25rem/1.15 "League Spartan",sans-serif;text-align:left;cursor:pointer}
 .qk-g ul{display:grid;gap:.6rem}
-.qk-card{display:grid;grid-template-columns:4rem minmax(0,1fr) 7.25rem;grid-template-rows:minmax(5.5rem,auto) auto;gap:.5rem .8rem;align-items:center;padding:.6rem;background:var(--mist);border:2px solid transparent;transition:box-shadow .25s,opacity .25s,border-color .25s}
+.qk-card{display:grid;grid-template-columns:4rem minmax(0,1fr) 7.25rem;grid-template-rows:minmax(5.5rem,auto) auto;gap:.5rem .8rem;align-items:center;padding:.6rem;background:var(--white);border:2px solid transparent;transition:box-shadow .25s,opacity .25s,border-color .25s}
 .qk-ph{width:4rem;height:4rem;background:#fff}
 .qk-ph:empty{background:var(--pc)}.qk-ph .si{width:100%;height:100%;padding:.5rem;--tb:#fff}
 .qk-ph img{width:100%;height:100%;object-fit:contain}
