@@ -614,6 +614,8 @@ async function ledCatalog(entry, trail, h) {
   }).filter(Boolean);
   if (lights.length < 3) return null;
   return { html: `${pageHead(h.text, trail, { tag: h.tag, lede: entry.data.description })}${ledTruss(lights)}`, bodyClass: 'ltrp' };
+}
+
 // ---- video catalog: "Which screen do you need?" above the product grid.
 // Three questions pick a video wall, a projector or a TV (src/lib/which-screen.js), and a drawn scene
 // follows the answers. The copy is a stand-in until the owner approves it. Without scripting the
