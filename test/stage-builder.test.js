@@ -93,7 +93,7 @@ test('the quote form script turns ?stage= into a quote item and leaves the detai
   const run = (query) => { const p = fakePage(query); p.ctx.window = p.ctx; vm.runInNewContext(src, p.ctx); return p; };
   const a = run('?stage=79e780-8-black');
   assert.equal(a.details.value, '');
-  assert.equal(JSON.stringify(a.ctx.qkQueue), JSON.stringify([{ id: 'stage:79e780-8-black', name: 'Stage', service: 'Staging', href: '/stages', spec: '16 x 12 ft footprint, 192 sq ft (12 squares of 4 x 4 ft), 8 in high, black skirt. Plan, back wall at the top: .####. / .####. / .####. / ......', one: true }]));
+  assert.equal(JSON.stringify(a.ctx.qkQueue), JSON.stringify([{ id: 'stage:79e780-8-black', name: 'Stage', service: 'Stages', href: '/stages', spec: '16 x 12 ft footprint, 192 sq ft (12 squares of 4 x 4 ft), 8 in high, black skirt. Plan, back wall at the top: .####. / .####. / .####. / ......', one: true }]));
   for (const bad of ['', '?stage=', '?stage=<script>alert(1)</script>', '?stage=000000-8-black', '?other=1']) {
     const c = run(bad);
     assert.equal(c.ctx.qkQueue, undefined, bad);

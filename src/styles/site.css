@@ -2518,6 +2518,25 @@ ul.sf-tr.sf-in{list-style:none;padding:0 var(--gut)}
 .sf-why ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.75rem;margin:1.5rem 0 2rem}
 .sf-why h3{margin:0 0 .35rem;font-size:1.375rem}
 .sf-why li p{margin:0;color:var(--slate)}
+/* drape swatchbook: the rows that scroll sideways (phones and tablets) */
+.dsw-rail{position:relative;min-width:0;--fade:#fff}
+.dsw-rail-tabs{--fade:var(--white)}.dsw-rail-fan{--fade:var(--paper)}
+.dsw-rail::before,.dsw-rail::after{content:"";position:absolute;z-index:208;top:0;bottom:0;width:3.5rem;opacity:0;pointer-events:none;transition:opacity .2s}
+.dsw-rail::before{left:0;background:linear-gradient(90deg,var(--fade),transparent)}
+.dsw-rail::after{right:0;background:linear-gradient(270deg,var(--fade),transparent)}
+.dsw-hasl::before,.dsw-hasr::after{opacity:1}
+.dsw-ar{position:absolute;z-index:210;right:.25rem;top:calc(50% - 1.375rem);display:grid;place-items:center;width:2.75rem;height:2.75rem;padding:0;border:2px solid #fff;border-radius:50%;background:var(--navy);box-shadow:0 3px 8px rgba(20,28,64,.35);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.dsw-al{right:auto;left:.25rem}
+.dsw-ar::before{content:"";width:.6rem;height:.6rem;margin-left:-.25rem;border:solid var(--amber);border-width:3px 3px 0 0;transform:rotate(45deg)}
+.dsw-al::before{margin:0 0 0 .25rem;transform:rotate(225deg)}
+.dsw-hasl .dsw-al,.dsw-hasr .dsw-ar:not(.dsw-al){opacity:1;visibility:visible}
+.dsw-rail-line .dsw-ar{top:7rem}
+.dsw-pos{display:none;position:relative;height:6px;margin:.75rem 1.5rem .25rem;border-radius:3px;background:var(--line)}
+.dsw-more .dsw-pos{display:block}.dsw-rail-tabs .dsw-pos{display:none}
+.dsw-pos i{position:absolute;top:0;bottom:0;left:0;border-radius:3px;background:var(--navy)}
+.dsw-rail-line::before,.dsw-rail-line::after,.dsw-rail-fan::before,.dsw-rail-fan::after{bottom:1.5rem}
+.dsw-more>:first-child{scrollbar-width:none}.dsw-more>:first-child::-webkit-scrollbar{display:none}
+@media(prefers-reduced-motion:reduce){.dsw-ar,.dsw-rail::before,.dsw-rail::after{transition:none}}
 /* drape swatchbook on /drape-walls-backdrops-canopies (src/lib/drape-view.js). Classes start dsw- so tools/prune-css.js keeps them. */
 .dsw{max-width:var(--max);margin:1.5rem auto 3rem;padding:0 var(--gut);display:flex;flex-direction:column;gap:2rem;color:var(--navy)}
 .dsw ul{list-style:none;margin:0;padding:0}

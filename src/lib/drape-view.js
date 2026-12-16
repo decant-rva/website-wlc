@@ -19,6 +19,10 @@ const pressed = (on) => ` aria-pressed="${on ? 'true' : 'false'}"`;
 // A textured swatch: the fabric's weave comes from its class; sheers sit over a striped backing.
 const tx = (fabric, hex, sheer, extra = '') => `class="dsw-tx dsw-t-${esc(fabric)}${sheer ? ' dsw-see' : ''}${extra}" style="--c:${esc(hex)}"`;
 
+// A row that scrolls sideways when it does not fit. The page script shows the arrows and the bar
+// only while there is more to see. They repeat what a swipe or the Tab key does, so screen readers skip them.
+const rail = (name, row) => `<div class="dsw-rail dsw-rail-${name}" data-rail="${name}">${row}<button type="button" class="dsw-ar dsw-al" data-go="-1" tabindex="-1" aria-hidden="true"></button><button type="button" class="dsw-ar" data-go="1" tabindex="-1" aria-hidden="true"></button><span class="dsw-pos" aria-hidden="true"><i></i></span></div>`;
+
 function line(M, data, st) {
   const items = [{ id: 'all', name: 'All fabrics', feel: 'a bit of everything' }, ...data.fabrics];
   const n = items.length;
@@ -42,7 +46,7 @@ function line(M, data, st) {
   const note = f
     ? `<strong>${esc(f.name)}</strong> <span class="dsw-k">${esc(f.feel)}</span> · ${esc(f.blurb)} ${f.sheer ? 'Lets light through.' : 'Opaque.'}`
     : `<strong>All fabrics</strong> <span class="dsw-k">${data.fabrics.length} textures</span> · Every drape we stock, from airy sheer to heavy velour. Pull one off the line to narrow the fan.`;
-  return `<div class="dsw-line"><div class="dsw-hd"><h2 class="dsw-k">then feel the fabric</h2><p>Tap a sample to pull it off the line</p></div><div class="dsw-scroll"><div class="dsw-rope"><svg viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 14 Q500 62 1000 14"/></svg><ul class="dsw-ss">${lis}</ul></div></div><p class="dsw-fn">${note}</p></div>`;
+  return `<div class="dsw-line"><div class="dsw-hd"><h2 class="dsw-k">then feel the fabric</h2><p>Tap a sample to pull it off the line</p></div>${rail('line', `<div class="dsw-scroll"><div class="dsw-rope"><svg viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 14 Q500 62 1000 14"/></svg><ul class="dsw-ss">${lis}</ul></div></div>`)}<p class="dsw-fn">${note}</p></div>`;
 }
 
 function families(M, data, st) {
@@ -52,7 +56,7 @@ function families(M, data, st) {
     const grad = `linear-gradient(90deg,${all.map((p) => p.hex).join(',')})`;
     return `<li><button type="button" class="dsw-tab${on ? ' dsw-on' : ''}" data-act="fam" data-v="${i}"${pressed(on)}><span class="dsw-gr" style="--g:${grad}"></span><span class="dsw-fl">${esc(g.name)} <b>${M.fabricCount(data, i, st.fab)}</b></span></button></li>`;
   }).join('');
-  return `<div class="dsw-fams"><h2 class="dsw-k">pick a color family</h2><ul class="dsw-tabs">${lis}</ul></div>`;
+  return `<div class="dsw-fams"><h2 class="dsw-k">pick a color family</h2>${rail('tabs', `<ul class="dsw-tabs">${lis}</ul>`)}</div>`;
 }
 
 /** The pair the fan and detail card show: the one picked, if it is in this fan, else the first. */
@@ -84,7 +88,7 @@ function stage(M, data, st) {
     const label = inMix ? 'In your mix' : full ? 'Your mix is full' : 'Add to my mix';
     det = `<div class="dsw-det"><span ${tx(sel.fabric, sel.hex, sel.sheer, ' dsw-big')}></span><div class="dsw-di"><p class="dsw-ey">${esc(f.name)} · ${esc(fam ? fam.name : '')}</p><h3>${esc(sel.color)}</h3><p>${esc(f.blurb)} <span class="dsw-sz"><strong>Sizes:</strong> ${esc(f.sizes)}.</span></p></div><div class="dsw-da"><button type="button" class="btn solid" data-act="add" data-v="${esc(sel.key)}"${inMix || full ? ' disabled' : ''}>${label}</button><a class="btn" href="/get-a-quote">Ask for a real swatch</a></div></div>`;
   }
-  return `<div class="dsw-stage"><div class="dsw-fan">${fan}</div><div aria-live="polite">${det}</div></div>`;
+  return `<div class="dsw-stage">${rail('fan', `<div class="dsw-fan">${fan}</div>`)}<div aria-live="polite">${det}</div></div>`;
 }
 
 function mixPanel(M, data, st) {

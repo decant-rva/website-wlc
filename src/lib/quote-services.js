@@ -11,7 +11,7 @@ const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').
 const BY_CATEGORY = [
   ['chandeliers', 'Chandeliers'], ['string-lighting', 'String Lighting'], ['silk-florals', 'Silk Florals & Trees'],
   ['drape-walls', 'Drapes'], ['drape-canopies', 'Drapes'], ['special-effects', 'Special Effects'], ['video', 'Video'],
-  ['staging', 'Staging'], ['table-decor', 'Decor Lighting'], ['hanging-decor', 'Decor'], ['standing-decor', 'Decor Lighting'],
+  ['staging', 'Stages'], ['table-decor', 'Decor Lighting'], ['hanging-decor', 'Decor'], ['standing-decor', 'Decor Lighting'],
 ];
 // LED lights split over several services, and the few products whose category does not say it.
 const BY_PRODUCT = {

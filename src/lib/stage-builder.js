@@ -51,5 +51,5 @@ export function stageQuotePrefill() {
   return `<script>(()=>{${inlined('src/lib/stage-model.js')}
 const st=parseStage(new URLSearchParams(location.search).get('stage'));if(!st)return;
 const text=quoteText(st);if(!text)return;
-(window.qkQueue=window.qkQueue||[]).push({id:'stage:'+encodeStage(st),name:'Stage',service:'Staging',href:'/stages',spec:text.replace(/^Stage from the stage builder: /,'').replace(/\\n(Plan, back wall at the top)[^\\n]*\\n/,' $1: ').replace(/\\n/g,' / '),one:true})})()</script>`;
+(window.qkQueue=window.qkQueue||[]).push({id:'stage:'+encodeStage(st),name:'Stage',service:'Stages',href:'/stages',spec:text.replace(/^Stage from the stage builder: /,'').replace(/\\n(Plan, back wall at the top)[^\\n]*\\n/,' $1: ').replace(/\\n/g,' / '),one:true})})()</script>`;
 }

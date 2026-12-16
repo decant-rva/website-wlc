@@ -1,4 +1,4 @@
-// The 14 service icons on the home page, /services and the quote form, redrawn from the owner's artwork (3 December 2026) on one
+// The 15 service icons on the home page, /services and the quote form (Stages: the form only), redrawn from the owner's artwork (3 December 2026) on one
 // 64 unit box, so they all read as the same size. Drawn in the current text colour; .si-0 is a hole,
 // filled with the background behind it (--tb).
 const STAR = 'M0-6.5C.8-1.6 1.6-.8 6.5 0 1.6.8.8 1.6 0 6.5-.8 1.6-1.6.8-6.5 0-1.6-.8-.8-1.6 0-6.5z';
@@ -25,6 +25,7 @@ const ICONS = {
   'Pin Spots': both(`<path d="M10.500 29V8h14v18"/><g transform="translate(17 38) rotate(-35)"><rect ${F} x="-12" y="-9.500" width="26" height="19" rx="7"/><ellipse class="si-0" cx="-9" rx="5.500" ry="9"/></g>`),
   'Special Effects': `<g transform="translate(20 43) rotate(-40)"><path d="M15-9H-13c-4 4-4 14 0 18h28"/><ellipse cx="15" rx="4.500" ry="9"/></g><path class="si-0" d="M6 60h16l-5-8h-6z"/><g ${F}><rect x="-3.200" y="-4.200" width="6.400" height="8.400" transform="translate(25 14) rotate(-25)"/><rect x="36.500" y="3" width="6.400" height="8.400"/><rect x="-3.200" y="-4.200" width="6.400" height="8.400" transform="translate(56 10) rotate(50)"/><rect x="-3.200" y="-4.200" width="6.400" height="8.400" transform="translate(48 41) rotate(102)"/></g><path d="M38 29c4-8 9-9 13-5 4 3.500 8 2 9.500-5"/>`,
   Video: `<rect x="4" y="8" width="56" height="37" rx="3"/><path ${F} d="M26 17.500v18L41 26.500z"/><path d="M32 45v13M28 47 17 58M36 47l11 11"/>`,
+  Stages: `<rect ${F} x="28" y="4" width="8" height="13" rx="4"/><path d="M24 13a8 8 0 0 0 16 0M32 21v13"/><path d="M13 33h38l9 9H4z"/><path ${F} d="M3 42h58v16H3z"/><path ${H} d="M23 42h18v5.300h4v5.400h4V60H15v-7.300h4v-5.400h4z"/><path d="M23 47.300h18M19 52.700h26M15 58.500h34" stroke-width="2.500"/>`,
   'Live Audio': `<rect ${F} x="14" y="4" width="36" height="56" rx="5"/><circle ${H} cx="32" cy="17" r="7"/><circle ${F} cx="32" cy="17" r="3.800"/><circle ${H} cx="32" cy="40" r="13.500"/><circle ${F} cx="32" cy="40" r="10.500"/><circle ${H} cx="32" cy="40" r="5.500"/><circle ${F} cx="32" cy="40" r="2.500"/>`,
 };
 

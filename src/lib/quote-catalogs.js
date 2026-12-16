@@ -15,7 +15,7 @@ export const CATALOGS = {
   'Special Effects': '/catalog/special-effects',
   Video: '/catalog/event-wedding-band-video',
   'Live Audio': '/live-audio',
-  Staging: '/stages',
+  Stages: '/stages',
   'Package looks': '/wedding-decor-package-cost',
 };
 export const catalogFor = (service) => (Object.hasOwn(CATALOGS, service) ? CATALOGS[service] : '/catalog');

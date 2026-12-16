@@ -744,7 +744,8 @@ async function quote(entry, trail, h) {
   const info = `<dl class="qif"><div><dt>Order minimum</dt><dd>$1,500</dd></div><div><dt>Locations</dt><dd>${site.areasLine}</dd></div><div><dt>Deposit</dt><dd>Due at signing</dd></div></dl><h2>When to book</h2><p class="qis">Availability, by how long before your event you book</p><ol class="qib">${BOOKING.map(([t, a, n]) => `<li><span class="qt">${esc(t)}</span><span class="qm" aria-hidden="true">${[0, 1, 2, 3, 4, 5].map((k) => `<i${k < n ? ' class="on"' : ''}></i>`).join('')}</span><span class="qa">${esc(a)}</span></li>`).join('')}</ol>`;
   const rate = `<p class="rating">${STARS}Based on 87+ <a href="/reviews">Reviews on Google</a></p>`;
   const cont = `<p class="qc"><a href="tel:${site.phone}">${site.phone}</a><a href="mailto:${site.email}">${site.email}</a></p>`;
-  const tiles = cards.map((c) => `<label class="q5t qk-${serviceGroup(c.name)}"><input type="checkbox" name="services" value="${esc(c.name)}"><span class="q5b">${cardIcon(c)}<span>${inline(c.name)}</span><b class="qk-n" hidden><span></span><span class="vh"></span></b></span></label>`).join('');
+  // Stages is in the catalog, not on /services, so its tile is added here (owner, 3 December 2026).
+  const tiles = [...cards, { name: 'Stages' }].map((c) => `<label class="q5t qk-${serviceGroup(c.name)}"><input type="checkbox" name="services" value="${esc(c.name)}"><span class="q5b">${cardIcon(c)}<span>${inline(c.name)}</span><b class="qk-n" hidden><span></span><span class="vh"></span></b></span></label>`).join('');
   const F = [
     ['q-name', 'Full Name', '<input name="name" autocomplete="name" required>', true],
     ['q-email', 'Email', '<input name="email" type="email" autocomplete="email" required>', true],

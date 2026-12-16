@@ -17,12 +17,12 @@ const field = (t, k) => JSON.parse((t.match(new RegExp(`^${k}: (.*)$`, 'm')) || 
 const entries = new Map(content('pages').map((t) => [field(t, 'path'), { data: { items: field(t, 'items') || [] } }]));
 
 test('every service tile has a drawn icon, and every icon a tile', () => {
-  assert.equal(tiles.length, 14);
+  assert.equal(tiles.length, 15);
   assert.deepEqual([...SERVICE_ICONS].sort(), [...tiles].sort());
-  assert.equal((read('get-a-quote.html').match(/<svg class="si"/g) || []).length, 14);
+  assert.equal((read('get-a-quote.html').match(/<svg class="si"/g) || []).length, 15);
 });
-test('every product we offer belongs to a tile, or to Staging', () => {
-  const groups = new Set([...tiles, 'Staging']);
+test('every product we offer belongs to a tile', () => {
+  const groups = new Set(tiles);
   const bad = content('products').map((t) => field(t, 'path')).filter((p) => !NOT_OFFERED.has(p) && !groups.has(productService(p, entries)));
   assert.deepEqual(bad, []);
   for (const p of NOT_OFFERED) assert.equal(productService(p, entries), '');
@@ -38,7 +38,7 @@ test('every product page has its button, and the ones not offered have none', ()
   }
 });
 test('every add button in the build names a tile or a known group, and its picture is in the photo list', () => {
-  const groups = new Set([...tiles, 'Staging', 'Package looks']);
+  const groups = new Set([...tiles, 'Package looks']);
   const media = new Set([...fs.readFileSync('content/photos.json', 'utf8').matchAll(/"([^"]+\.(?:webp|jpe?g|png|avif|gif|svg))"/g)].map((m) => m[1]));
   let n = 0;
   const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).forEach((e) => {
@@ -65,7 +65,7 @@ test('the quote form has the item list and its hidden field; the stylesheet keep
   for (const c of ['.qk-hot', '.qk-dim', '.qk-cart', '.qk-toast', '.qk-cur', '.qk-open .qk-tab', '.qk-js .qk-add', '@keyframes qk-glow']) assert.ok(css.includes(c), c);
 });
 test('every group in the item list has a catalog page, and the page is in the build', () => {
-  assert.deepEqual(Object.keys(CATALOGS).sort(), [...tiles, 'Staging', 'Package looks'].sort());
+  assert.deepEqual(Object.keys(CATALOGS).sort(), [...tiles, 'Package looks'].sort());
   for (const p of [...Object.values(CATALOGS), catalogFor('constructor'), catalogFor('')]) assert.ok(fs.existsSync(path.join(DIST, `${p.slice(1)}.html`)), p);
 });
 test('names and sizes are escaped, and an item with no service gets no button', () => {

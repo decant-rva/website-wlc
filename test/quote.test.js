@@ -500,9 +500,10 @@ test('3x screens get photos sized for 2x', () => {
 test('home, /services and the quote form show the same service icons', () => {
   const icons = (page) => [...fs.readFileSync(new URL(`../dist/${page}.html`, import.meta.url), 'utf8').matchAll(/<svg class="si".*?<\/svg>/gs)].map((m) => m[0]);
   const quote = icons('get-a-quote');
-  assert.equal(quote.length, 14);
-  assert.deepEqual(icons('index'), quote, 'index');
-  // The LED dance floor is on the Catalog page instead of /services; the other 13 are the same, in the same order.
+  assert.equal(quote.length, 15);
+  // Stages has a tile on the form only.
+  assert.deepEqual(icons('index'), quote.slice(0, 14), 'index');
+  // The LED dance floor and the stages are on the Catalog page instead of /services; the other 13 are the same, in the same order.
   const services = icons('services');
   assert.equal(services.length, 13);
   assert.deepEqual(services, quote.filter((x) => services.includes(x)), 'services');
@@ -670,7 +671,7 @@ test('posts refused for coming too often are not counted against the address', a
 });
 
 // The quote cart (items picked around the site).
-const ITEMS = [{ id: 'x', name: 'Remy <b>', service: 'Decor Lighting', href: '/product-page/remy', spec: '12 in', qty: 2, note: 'by the bar' }, { name: 'Stage', service: 'Staging', spec: '16 x 12 ft' }];
+const ITEMS = [{ id: 'x', name: 'Remy <b>', service: 'Decor Lighting', href: '/product-page/remy', spec: '12 in', qty: 2, note: 'by the bar' }, { name: 'Stage', service: 'Stages', spec: '16 x 12 ft' }];
 
 test('picked items are saved, put in the email and added to what GigFriend gets', async () => {
   const { app, pool, sent } = await setup();
@@ -681,9 +682,9 @@ test('picked items are saved, put in the email and added to what GigFriend gets'
   assert.deepEqual(JSON.parse(row.items).map((x) => [x.name, x.qty]), [['Remy <b>', 2], ['Stage', 1]]);
   assert.equal(sent.email.length, 1);
   const { text, html } = quoteEmail(row);
-  assert.match(text, /\nItems: 2 x Remy <b> \(Decor Lighting\), 12 in\. Note: by the bar\n {2}1 x Stage \(Staging\), 16 x 12 ft$/);
+  assert.match(text, /\nItems: 2 x Remy <b> \(Decor Lighting\), 12 in\. Note: by the bar\n {2}1 x Stage \(Stages\), 16 x 12 ft$/);
   assert.ok(html.includes('Items picked (2)') && html.includes('https://www.weddinglightingco.com/product-page/remy') && html.includes('Remy &lt;b&gt;') && !html.includes('Remy <b>'));
-  assert.equal(intakeDetails(row), `${good.details}\n\nItems picked on the website:\n2 x Remy <b> (Decor Lighting), 12 in. Note: by the bar\n1 x Stage (Staging), 16 x 12 ft`);
+  assert.equal(intakeDetails(row), `${good.details}\n\nItems picked on the website:\n2 x Remy <b> (Decor Lighting), 12 in. Note: by the bar\n1 x Stage (Stages), 16 x 12 ft`);
   assert.equal(intakeDetails({ details: 'Hi', items: '' }), 'Hi');
   assert.equal(intakeDetails({ details: 'Hi' }), 'Hi');
 });

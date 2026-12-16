@@ -19,6 +19,24 @@ const CONTROLLER = `
 const M={${NAMES.join(',')}};
 const root=document.getElementById('dsw'),D=JSON.parse(document.getElementById('dsw-data').textContent);
 let st={...START};
+// The rows that scroll sideways: arrows, faded edges and a bar while there is more to see.
+const rails=()=>[...root.querySelectorAll('.dsw-rail')];
+const mark=(r)=>{
+  const x=r.firstElementChild,max=x.scrollWidth-x.clientWidth,more=max>4&&getComputedStyle(x).overflowX==='auto';
+  r.classList.toggle('dsw-more',more);
+  r.classList.toggle('dsw-hasl',more&&x.scrollLeft>4);
+  r.classList.toggle('dsw-hasr',more&&x.scrollLeft<max-4);
+  const i=r.querySelector('.dsw-pos i');
+  if(more){const w=x.clientWidth/x.scrollWidth*100;i.style.width=w+'%';i.style.left=x.scrollLeft/max*(100-w)+'%'}
+};
+const markAll=()=>rails().forEach(mark);
+root.addEventListener('scroll',(e)=>{const r=e.target.closest('.dsw-rail');if(r)mark(r)},{capture:true,passive:true});
+addEventListener('resize',markAll);
+root.addEventListener('click',(e)=>{
+  const b=e.target.closest('[data-go]');if(!b)return;
+  const x=b.parentElement.firstElementChild;
+  x.scrollBy({left:Number(b.dataset.go)*x.clientWidth*.75,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+});
 // Fabrics with no colors in a family (they drop off the line).
 const gone=(s)=>D.fabrics.filter((f)=>M.fabricCount(D,s.fam,f.id)===0).map((f)=>f.id);
 root.addEventListener('click',(e)=>{
@@ -37,13 +55,18 @@ root.addEventListener('click',(e)=>{
   else if(a==='use')st={...st,use:M.toggleUse(st.use,v)};
   else if(a==='light')st={...st,light:Number(v)};
   else return;
+  // The redraw must not send the rows back to their start. A new family or fabric is a new fan, so that one does start over.
+  const was=new Map(rails().map((r)=>[r.dataset.rail,r.firstElementChild.scrollLeft]));
   root.innerHTML=swatchbookInner(M,D,st);
+  rails().forEach((r)=>{if(r.dataset.rail!=='fan'||(a!=='fam'&&a!=='fab'))r.firstElementChild.scrollLeft=was.get(r.dataset.rail)||0});
+  markAll();
   st={...st,fresh:null};
   // Keep keyboard focus on the control that was used, or the nearest one that can take it
   // ("Add to my mix" is disabled once the color is in the mix, so focus moves to "Send my mix").
   const ok=':not([disabled])',same=root.querySelector('button[data-act="'+a+'"][data-v="'+CSS.escape(v)+'"]'+ok)||root.querySelector('button[data-act="'+a+'"]'+ok)||root.querySelector('.dsw-send');
   if(same)same.focus({preventScroll:true});
-});`;
+});
+markAll();`;
 
 export function drapeSwatchbook() {
   const script = `(()=>{${inlined('src/lib/drape-model.js')}\n${inlined('src/lib/drape-view.js')}\n${CONTROLLER}})()`;

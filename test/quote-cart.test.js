@@ -76,11 +76,15 @@ test('countByService counts items, not quantities, and is safe for odd names', (
   assert.equal(countByService([full({ id: 'p', name: 'p', service: 'constructor' })]).get('constructor'), 1);
 });
 test('groupItems follows the order of the tiles, then anything else in the order it was added', () => {
-  const l = [full({ id: 's', name: 'S', service: 'Staging' }), full({ id: 'b', name: 'B', service: 'Decor' }), full({ id: 'c', name: 'C', service: 'Chandeliers' }), full({ id: 'd', name: 'D', service: 'Decor' }), full({ id: 'n', name: 'N' })];
-  assert.deepEqual(groupItems(l, ['Chandeliers', 'Decor', 'Video']).map((g) => [g.service, g.items.map((x) => x.id)]), [['Chandeliers', ['c']], ['Decor', ['b', 'd']], ['Staging', ['s']], ['', ['n']]]);
+  const l = [full({ id: 's', name: 'S', service: 'Stages' }), full({ id: 'b', name: 'B', service: 'Decor' }), full({ id: 'c', name: 'C', service: 'Chandeliers' }), full({ id: 'd', name: 'D', service: 'Decor' }), full({ id: 'n', name: 'N' })];
+  assert.deepEqual(groupItems(l, ['Chandeliers', 'Decor', 'Video']).map((g) => [g.service, g.items.map((x) => x.id)]), [['Chandeliers', ['c']], ['Decor', ['b', 'd']], ['Stages', ['s']], ['', ['n']]]);
   assert.deepEqual(groupItems([], ['Decor']), []);
 });
 test('formValue is what the form sends: no picture, trimmed notes, empty string for an empty cart', () => {
   assert.equal(formValue([]), '');
   assert.deepEqual(JSON.parse(formValue(setNote(addItem([], lamp), lamp.id, ' by the bar '))), [{ id: lamp.id, name: 'Remy', service: 'Decor Lighting', href: lamp.href, spec: '12 in tall', qty: 1, note: 'by the bar' }]);
+});
+
+test('a stage saved under its old name moves to the Stages tile', () => {
+  assert.equal(cleanItem({ id: 's', name: 'Stage', service: 'Staging' }).service, 'Stages');
 });

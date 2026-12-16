@@ -3,7 +3,7 @@
 // and the tests share them. Every function returns a new list.
 // Drafted by Glow (glow-autofix), reviewed and finished by hand.
 // An item: { id, name, service, href, img, spec, one, qty, note }. `service` is the name of a tile
-// on the quote form, or a group with no tile (Staging). `one` marks things that have no quantity.
+// on the quote form, or a group with no tile (Package looks). `one` marks things that have no quantity.
 export const MAX_ITEMS = 40;
 export const MAX_NOTE = 300;
 
@@ -62,6 +62,8 @@ export function cleanItem(x) {
     }
   }
 
+  // Lists saved before 3 December 2026 have stages under their old name.
+  if (out.service === 'Staging') out.service = 'Stages';
   if (out.one) out.qty = 1;
 
   if (!isSafeHref(out.href)) out.href = '';
