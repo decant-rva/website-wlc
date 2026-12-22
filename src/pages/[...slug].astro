@@ -25,7 +25,7 @@ const { Content } = page.bespoke ? {} : await render(entry);
     ? <Fragment set:html={page.html} />
     : (
       <Fragment>
-        <Fragment set:html={pageHead(page.h.text, page.trail, { tag: page.h.tag })} />
+        <Fragment set:html={pageHead(page.h.text, page.trail, { tag: page.h.tag }) + page.after} />
         <article class="prose">
           <Content />
           {d.path === '/subscribe' && <SubscribeForm />}

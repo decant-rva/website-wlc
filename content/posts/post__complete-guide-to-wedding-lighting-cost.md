@@ -26,6 +26,8 @@ What will your wedding lighting cost? It depends on the scope of your wedding!
 
 ![Wedding lighting cost](wix:337130_7dc34e5d19b2419392266e8c69b8bec0~mv2.jpg)
 
+<!-- caption -->
+
 Marquee LOVE letters and bistro lighting add an essential touch to an outdoor tent wedding
 
 ### Lighting is essential to setting the ambiance.
@@ -41,6 +43,8 @@ Many weddings, especially daytime events, don’t require lighting. But you will
 When deciding on your lighting budget, you’ll want to get an idea of what you’re looking for first. [Uplighting](/post/why-you-need-wedding-uplighting) is great in most settings, as it can be used to hide the wall color. This is a good option if the color doesn’t match your theme, or if you don’t like the color! If you want to cover something completely, your lighting and decor company can do that too! Free-standing pipe and drape is a practical and elegant way to combat ugly art and unsightly walls.
 
 ![Wedding Lighting cost guide pin spots example](wix:337130_21c18aed70ef49bc95c52fef00c99bc7~mv2.jpg)
+
+<!-- caption -->
 
 Pin spots bring out the detail in florals and decor.
 
@@ -86,6 +90,8 @@ Pin spots add to a wedding lighting design by drawing attention to centerpieces,
 
 ![Wedding lighting cost uplighting example image](wix:337130_75ebf9d867e44e1d8cadcd2a11ea4feb~mv2.jpg)
 
+<!-- caption -->
+
 Professional uplights have the power to reach heights that others can’t.
 
 ### Getting more out of your budget
@@ -103,6 +109,8 @@ Lighting can be the most affordable way transform your event space. It’s also 
 Lighting affects everything from the cake to your dress, even your guests. A well-executed lighting design will totally transform your venue, instantly enhance the reception decor, and create amazing photo ops for you and your guests. Lighting is not only a decor item itself; it’s an upgrade to every single element of your wedding.
 
 ![Wedding lighting cost guide drape and uplighting photo](wix:337130_70ca4034b373473a91956db6a73494a6~mv2.jpg)
+
+<!-- caption -->
 
 One service lighting service can make a big difference, but combining services will make your wedding stand out.
 

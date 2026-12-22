@@ -1,10 +1,12 @@
 ---
 // Shown after a quote request is saved. The owner approved the wording on 30 November 2026.
 import Base from '../layouts/Base.astro';
+import { crumbs } from '../lib/html.js';
 import site from '../data/site.json';
 ---
 <Base title="Request sent | Wedding Lighting Co" noindex closing={false} quoteBar={false} section="/get-a-quote">
   <header class="ph nf">
+    <Fragment set:html={crumbs([{ name: 'Home', path: '/' }, { name: 'Get A Quote', path: '/get-a-quote' }, { name: 'Request sent', path: '' }])} />
     <h1>We got your request</h1>
     <p class="lede">Thank you. We will get right back to you.</p>
     <div class="actions"><a class="btn" href="/">Home</a><a class="btn" href="/venue">Pictures</a><a class="btn" href={`tel:${site.phone}`}>{site.phone}</a></div>

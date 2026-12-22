@@ -50,6 +50,9 @@ async function referenced() {
       if (!ids.has(m[1])) ids.set(m[1], '');
     }
   }
+  // Photos added on this site (wlc_...) that only template code places, such as the home page slideshow.
+  const templates = await fs.readFile(path.join(ROOT, 'src/lib/templates.js'), 'utf8');
+  for (const m of templates.matchAll(/'(wlc_[\w-]+\.(?:jpe?g|png|webp))'/g)) if (!ids.has(m[1])) ids.set(m[1], '');
   return ids;
 }
 

@@ -29,8 +29,10 @@ for (const name of fs.readdirSync(dir).filter((f) => f.endsWith('.css'))) {
     defaultExtractor: (content) => content.match(/[A-Za-z0-9_-]+/g) || [],
     // Classes the server adds to the quote form when it sends it back with problems marked.
     // and the drape swatchbook's classes, which appear only after a tap (src/lib/drape-view.js).
+    // The quote cart's classes (qk-) are added by src/scripts/quote-cart.js.
+    // The button row classes (bev) are added by src/scripts/button-rows.js.
     // The LED catalog's classes are added by its script (src/lib/led-truss.js).
-    safelist: ['bad', 'qerr', /^dsw-/, /^ltr-/],
+    safelist: ['bad', 'qerr', /^dsw-/, /^ltr-/, /^qk-/, /^sl-(js|open|go)$/, /^bev(-[lr])?$/],
   });
   if (!out) throw new Error(`PurgeCSS returned nothing for ${file}`);
   const hash = crypto.createHash('sha256').update(out.css).digest('base64url').slice(0, 8);

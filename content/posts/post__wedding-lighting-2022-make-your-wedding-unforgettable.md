@@ -20,6 +20,8 @@ What will be better about 2022? For one thing, youâ€™re getting MARRIED. And itâ
 
 ![groups of couples attend a bridal convention to learn about weddings and wedding lighting 2022 will see a hugh increase in weddings.](wix:337130_7bb1583d7076424bb28a968986e8a648~mv2.jpg)
 
+<!-- caption -->
+
 Brides & Grooms attend a bridal convention to learn about weddings and wedding lighting 2022 will see a huge increase in weddings.
 
 ### Where to begin?

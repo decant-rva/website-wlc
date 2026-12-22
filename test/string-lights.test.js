@@ -12,7 +12,7 @@ test('every string light in the catalog has a strand, in a group', () => {
   assert.equal(new Set(STYLES).size, 12);
   assert.deepEqual(GROUPS[0].items.map((x) => x[1]), ['White', 'Black', 'RGB']);
   const catalog = fs.readFileSync(new URL('../content/pages/catalog__string-lighting-catalog.md', import.meta.url), 'utf8');
-  const listed = [...catalog.matchAll(/\]\((\/product-page\/[^)]+)\)/g)].map((m) => m[1]).filter((p) => p !== '/product-page/fairy-light-curtain');
+  const listed = [...catalog.matchAll(/\]\((\/product-page\/[^)]+)\)/g)].map((m) => m[1]);
   assert.deepEqual(GROUPS.flatMap((g) => g.items.map((x) => x[2])).sort(), listed.sort());
   for (const s of STYLES) {
     const r = strand(s, 1440);
@@ -91,12 +91,22 @@ test('the section: a heading per group, small labels only where a group has opti
   const html = stringLights(pages);
   assert.equal(count(html, /<svg class="sl-s"/g), 12);
   assert.equal(count(html, /<h2>/g), GROUPS.length);
-  assert.equal(count(html, /<p class="sl-o">/g), 8);
-  assert.ok(html.includes('<h2>Edison Bistro</h2><p class="sl-o"><a href="/product-page/drop-down-edison-bistro-white">White</a></p>'));
+  assert.equal(count(html, /<div class="sl-o">/g), 8);
+  assert.ok(html.includes('<h2>Edison Bistro</h2><div class="sl-o"><span class="sl-n"><a href="/product-page/drop-down-edison-bistro-white">White</a></span></div>'));
   assert.ok(html.includes('<h2><a href="/product-page/rgb-festoons">RGB Festoons</a></h2><svg'));
   assert.equal(count(html, /role="img" aria-label="A strand of /g), 12);
   assert.ok(!/<\/script>[\s\S]*<\/script>/.test(html), 'one script, and nothing inside it closes the tag early');
   // A product page that is gone is named but not linked.
   assert.ok(stringLights(new Set()).includes('<h2>RGB Festoons</h2>'));
   assert.ok(!stringLights().includes('<a '));
+});
+
+test('the catalog page has every light with a + and real pictures; the service page has none of them', () => {
+  const read = (f) => fs.readFileSync(new URL(`../dist/${f}.html`, import.meta.url), 'utf8');
+  const html = read('catalog/string-lighting-catalog');
+  assert.equal(count(html, /<svg class="sl-s"/g), 12);
+  assert.equal(count(html, /class="qk-add qk-mini"/g), 13);
+  assert.equal(count(html, /class="sl-see"/g), 13);
+  for (const [, id] of html.matchAll(/aria-controls="(sl-p-[^"]+)"/g)) assert.match(html, new RegExp(`id="${id}"><div class="sl-clip"><div class="sl-strip"><figure><`));
+  assert.ok(!read('string-lighting').includes('class="sl-s"'));
 });

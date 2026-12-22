@@ -6,16 +6,19 @@ import fs from 'node:fs';
 import path from 'node:path';
 import site from '../data/site.json';
 import { allEntries, firstPhoto, latestPosts, trail as trailFor } from './entries.js';
-import { photos, capDensity } from './photos.js';
-import { blocks, cleanAlt, crumbs, cta, esc, fmtDate, friends, inline, pageHead, pic, prose } from './html.js';
+import { photos, capDensity, coverVw } from './photos.js';
+import { blocks, caption, cleanAlt, crumbs, cta, esc, fmtDate, friends, inline, pageHead, pic, prose } from './html.js';
 import { BANDS, bandFor, floorFor } from './dance-floor.js';
 import { BOOKING_SCALE, SUBSCRIBE_FORM, serviceGroup } from '../../server/lib/quote-form-data.js';
 import { stringLights } from './string-lights.js';
-import { silkFlorals } from './silk-florals.js';
 import { stageBuilder, stageQuotePrefill } from './stage-builder.js';
+import { silkFlorals } from './silk-florals.js';
 import { drapeSwatchbook, quotePrefill } from './drape-swatchbook.js';
-import { ledTruss, slug } from './led-truss.js';
 import { QUESTIONS, SCREENS, START, pickScreen } from './which-screen.js';
+import { ledTruss, slug } from './led-truss.js';
+import { addButton, productButton, productService, thumb } from './quote-services.js';
+import { serviceIcon } from './service-icons.js';
+import { FLOOR_LAMPS, FULL_HEIGHT, LAMP_BOX, LAMP_LIFT, SHOWROOM_JS, SHOWROOM_PATH, heightInches, lampCut, placard, standHeight } from './lamp-showroom.js';
 
 const sentences = (s) => s.split(/(?<=[.?!])\s+/);
 
@@ -33,16 +36,17 @@ function postCard(entry) {
   return `<li><a href="${d.path}">${id ? pic(id, { alt: '', sizes: '(min-width: 62rem) 24rem, 100vw' }) : ''}<span class="ct"><span class="cd">${date}</span><span class="cn">${esc(d.h1[0] || d.title)}</span><span class="cs">${esc(d.description)}</span></span></a></li>`;
 }
 
-function productCard(entry) {
+function productCard(entry, entries) {
   const d = entry.data;
   const id = cardPhoto(entry);
   const name = d.h1[0] || d.title.split(' | ')[0];
-  return `<li><a href="${d.path}">${id ? pic(id, { alt: '', sizes: '(min-width: 62rem) 18rem, 50vw' }) : '<span class="noimg"></span>'}<span class="cn">${esc(name)}</span></a></li>`;
+  return `<li><a href="${d.path}">${id ? pic(id, { alt: '', sizes: '(min-width: 62rem) 18rem, 50vw' }) : '<span class="noimg"></span>'}<span class="cn">${esc(name)}</span></a>${productButton(entry, entries, { mini: true })}</li>`;
 }
 
 // ---- product: fixture in a pool of light, name and buttons beside it, description and specs below
 const SPEC = /\s*(Dimensions|Weight \(lbs\)|Color|Bulbs|Power|Wattage)\s+/;
-function product(entry, trail, h) {
+async function product(entry, trail, h) {
+  const add = productButton(entry, await allEntries());
   const bl = blocks(entry.body);
   const img = bl.find((b) => b[0] === 'img');
   let specs = '';
@@ -57,7 +61,7 @@ function product(entry, trail, h) {
     } else keep.push(b);
   }
   const h1 = `<${h.tag}${h.tag === 'h1' ? '' : ' class="h1"'}>${inline(h.text)}</${h.tag}>`;
-  const actions = '<div class="actions"><a class="btn solid" href="/get-a-quote">Get A Quote</a><a class="btn" href="/catalog">Browse Catalog</a></div>';
+  const actions = '<div class="actions"><a class="btn solid" href="/get-a-quote">Get A Quote</a>' + add + '<a class="btn" href="/catalog">Browse Catalog</a></div>';
   const photo = img ? `<figure class="px-pool">${pic(img[1], { alt: img[2], sizes: '(min-width: 62rem) 30rem, 22rem', eager: true })}</figure>` : '';
   const html = `<div class="px px1"><section class="px-stage"><div class="px-in">${crumbs(trail)}<div class="px-sg">${photo}<div class="px-t">${h1}${actions}</div></div></div></section><div class="px-in px-two"><div class="px-copy">${prose(keep)}</div>${specs}</div></div>`;
   return { html, bodyClass: 'prod pxo', quoteBar: false };
@@ -116,7 +120,7 @@ async function postListing(entry, trail, h) {
 // ---- store category: product grid
 async function storeCategory(entry, trail, h) {
   const entries = await allEntries();
-  const cards = (entry.data.items || []).map((p) => entries.get(p)).filter(Boolean).map(productCard).join('');
+  const cards = (entry.data.items || []).map((p) => entries.get(p)).filter(Boolean).map((e) => productCard(e, entries)).join('');
   return { html: `${pageHead(h.text, trail, { tag: h.tag })}<ul class="prods">${cards}</ul>` };
 }
 
@@ -145,7 +149,7 @@ function packages(entry, trail, h) {
     if (bl[i][0] === 'img' && bl[i + 1]?.[0] === 'p' && /^\$[\d,]+$/.test(bl[i + 1][1])) looks.push([Number(bl[i + 1][1].replace(/\D/g, '')), bl[i], bl[i + 1][1]]);
   }
   looks.sort((a, b) => a[0] - b[0]);
-  const cards = looks.map(([, img, price], k) => `<li><figure>${pic(img[1], { alt: img[2], sizes: '(min-width: 62rem) 24rem, 50vw', eager: k < 3 })}<figcaption>${esc(price)}</figcaption></figure></li>`).join('');
+  const cards = looks.map(([, img, price], k) => `<li><figure>${pic(img[1], { alt: img[2], sizes: '(min-width: 62rem) 24rem, 50vw', eager: k < 3 })}<figcaption>${esc(price)}</figcaption></figure>${addButton({ id: `look:${img[1]}`, name: `Package look, ${price}`, service: 'Package looks', href: entry.data.path, img: thumb(img[1]), spec: cleanAlt(img[2]), one: true }, { mini: true })}</li>`).join('');
   const html = `${pageHead(h.text, trail, { lede: intro[0]?.[1], tag: h.tag })}${intro[1] ? `<p class="pk-cat">${inline(intro[1][1])}</p>` : ''}<ul class="pk-grid">${cards}</ul>`;
   return { html, bodyClass: 'pkp' };
 }
@@ -194,14 +198,19 @@ function serviceCards(bl) {
   }
   return out;
 }
+/** A service card's drawing, the same on the home page, /services and the quote form; its picture if it has none. */
+const cardIcon = (c) => serviceIcon(c.name) || pic(c.img[1], { alt: '', sizes: '8rem' });
 // Discipline colour for each service (lights blue, decor green, AV red, drapes magenta): serviceGroup()
 // in server/lib/quote-form-data.js, shared with the notification email.
 
 // ---- home
 const HERO = [
   ['a16fb7_eb019a8fec284cbfb21d0b8c6fa4f89a~mv2.jpg', 'twinkle light canopy in a clear top tent for a wedding at virginia house in richmond', ''],
-  ['a16fb7_97fb74ec43184eb4944d3e1fae6e2c70~mv2.jpg', 'Cool blue uplighting around the dominion club ballroom', 'hx h2'],
-  ['a16fb7_36c036f4c13848dbadff5b21896dc4a2~mv2.jpg', 'rattan chandeliers pendants and lanterns for garden wedding maymont virginia', 'hx h3'],
+  ['wlc_bistro-dinner-maddie-joey.jpg', 'Bistro lights on poles over long dinner tables at dusk with mountains behind', 'hx h2'],
+  ['a16fb7_e29af5fcee384f189a44367bafad7f74~mv2.jpg', 'Mirrored disco balls and green garlands under a white tent ceiling with string lights', 'hx h3'],
+  ['wlc_dover-hall-chandeliers.jpg', 'Three crystal chandeliers over a reception table with flowers at Dover Hall', 'hx h4'],
+  ['wlc_draped-ceremony-strassers.jpg', 'Wedding ceremony under a hydrangea arch in front of swagged champagne drapes', 'hx h5'],
+  ['a16fb7_36c036f4c13848dbadff5b21896dc4a2~mv2.jpg', 'rattan chandeliers pendants and lanterns for garden wedding maymont virginia', 'hx h6'],
 ];
 const INTRO = [
   ['lighting, drapes, decor & more', "Find expert advice, exquisite designs, high quality rentals, and experienced industry insight for your event. Our lighting, decor & AV pros will bring your event vision to life with a turn-key solutions that meet and exceed your expectations. We can't wait to talk about your ideas, here's how we can help.", 'Services', '/services'],
@@ -222,13 +231,13 @@ async function home(entry, trail, h) {
   const slides = HERO.map(([id, alt, cls], n) => pic(id, { alt, cls, eager: n === 0, sizes: '(min-width: 62rem) 60vw, 100vw' })).join('');
   const hero = `<section class="hero"><img class="badge" src="/img/badge.webp" alt="" width="480" height="480"><div class="txt">${txt}</div><div class="pic"><p class="locs">${site.areasLine}</p>${slides}<input class="hp" type="checkbox" aria-label="Pause photo changes"></div></section>`;
   const intro = `<section class="intro"><h2>The Wedding Lighting Company</h2><div class="cols">${INTRO.map(([h, p, label, href]) => `<div><h3>${esc(h)}</h3><p>${esc(p)}</p><a class="lnk" href="${href}">${label}</a></div>`).join('')}</div></section>`;
-  const bans = `<section class="banners">${BANNERS.map(([a, b, href, id]) => `${href ? `<a class="ban" href="${href}">` : '<div class="ban">'}${pic(id, { alt: '', sizes: '(min-width: 62rem) 25vw, 50vw' })}<span class="bt"><b>${a}</b><span>${esc(b)}</span></span>${href ? '</a>' : '</div>'}`).join('')}</section>`;
+  const bans = `<section class="banners">${BANNERS.map(([a, b, href, id]) => `${href ? `<a class="ban" href="${href}">` : '<div class="ban">'}${pic(id, { alt: '', sizes: `(min-width: 62rem) ${coverVw(id, 25, 3 / 4)}, ${coverVw(id, 50, 2 / 3)}` })}<span class="bt"><b>${a}</b><span>${esc(b)}</span></span>${href ? '</a>' : '</div>'}`).join('')}</section>`;
   const k = bl.findIndex((b) => b[0] === 'raw' && b[1].includes('about'));
   const ab = k >= 0 ? bl.slice(k + 1) : [];
   const aimg = ab.find((b) => b[0] === 'img');
   const about = aimg ? `<section class="about"><figure>${pic(aimg[1], { alt: 'wedding decorators' })}</figure><div>${prose(ab.filter((b) => b[0] !== 'img' && b[0] !== 'raw'))}</div></section>` : '';
   const cards = serviceCards(blocks(entries.get('/services').body));
-  const tiles = `<section class="svct"><h2>Services</h2><ul>${cards.map((c) => `<li><a class="${serviceGroup(c.name)}" href="${c.href}">${pic(c.img[1], { alt: '', sizes: '8rem' })}<span>${inline(c.name)}</span></a></li>`).join('')}</ul></section>`;
+  const tiles = `<section class="svct"><h2>Services</h2><ul>${cards.map((c) => `<li><a class="${serviceGroup(c.name)} qk-${serviceGroup(c.name)}" href="${c.href}">${cardIcon(c)}<span>${inline(c.name)}</span></a></li>`).join('')}</ul></section>`;
   return { html: `${hero}${intro}<div class="fband">${featured()}</div>${bans}${cta()}${about}${tiles}`, bodyClass: 'home', closing: false };
 }
 
@@ -271,11 +280,13 @@ async function facts() {
   }).join('');
   return `<section class="fx"><h2>What do I need to know about event lighting?</h2><ol>${items}</ol></section>`;
 }
+// On the Catalog page instead. The entry stays in services.md: the quote form's tiles are read from it.
+const IN_CATALOG = new Set(['/led-dance-floor']);
 async function services(entry, trail, h) {
   const bl = blocks(entry.body);
   const lede = bl.find((b) => b[0] === 'p')?.[1];
-  const cards = serviceCards(bl);
-  const list = cards.map((c) => `<li><a class="ico" href="${c.img[3] || c.href}" aria-label="${esc(String(c.name).replace(/[*_`\\]/g, ''))}">${pic(c.img[1], { alt: '', sizes: '8rem' })}</a><h2>${inline(c.name)}</h2><p>${inline(c.text)}</p><a class="lnk" href="${c.href}">${esc(c.label)}</a></li>`).join('');
+  const cards = serviceCards(bl).filter((c) => !IN_CATALOG.has(c.href));
+  const list = cards.map((c) => `<li><a class="ico qk-${serviceGroup(c.name)}" href="${c.img[3] || c.href}" aria-label="${esc(String(c.name).replace(/[*_`\\]/g, ''))}">${cardIcon(c)}</a><h2>${inline(c.name)}</h2><p>${inline(c.text)}</p><a class="lnk" href="${c.href}">${esc(c.label)}</a></li>`).join('');
   return { html: `${pageHead(h.text, trail, { lede, tag: h.tag })}<ul class="svcs">${list}</ul>${await facts()}${serviceBand(cards)}`, closing: false };
 }
 
@@ -299,13 +310,16 @@ export function timeChart({ heading = 'What we spend our time doing', stats = tr
 const SUBSCRIBE = SUBSCRIBE_FORM;
 // Discipline of each of the eight newest products, in page order.
 const NEWEST = ['de', 'li', 'li', 'li', 'de', 'de', 'de', 'li'];
+// Card photos for pages whose share photo is the company's general one.
+const CATALOG_PHOTO = { '/uplighting': 'a16fb7_fda6905df6b544d383ecb12b1761fc95~mv2.jpg', '/pin-spots': 'a16fb7_b89c9d7696cd49e4ab98e5007298b28e~mv2.jpg', '/live-audio': 'a16fb7_f43aa8e2176a420fab49ad42f58ae326~mv2.jpg' };
 async function catalog(entry, trail, h) {
   const entries = await allEntries();
   const bl = blocks(entry.body);
   const lede = bl.find((b) => b[0] === 'p')?.[1];
   const cards = bl.filter((b) => b[0] === 'link').map(([, label, href]) => {
-    const e = entries.get(href);
-    const id = e && cardPhoto(e);
+    // These pages have no card photo of their own that shows the product, so the card keeps the one from the page it used to link to.
+    const e = entries.get({ '/stages': '/product-page/bil-jax-staging-system', '/silk-florals': '/catalog/silk-florals-catalog' }[href] || href);
+    const id = CATALOG_PHOTO[href] || (e && cardPhoto(e));
     return `<li><a href="${href}">${id ? pic(id, { alt: '', sizes: '(min-width: 62rem) 24rem, 50vw' }) : '<span class="noimg"></span>'}<span class="cn">${esc(label)}</span></a></li>`;
   }).join('');
   // Cut-out product photos live in public/img/newest, named after the photo ID.
@@ -331,11 +345,14 @@ function reviews(entry, trail, h) {
 // ---- service page: photo band, optional fact tiles, the copy as large panels with a photo each
 // A photograph we hold files for. Drawn icons (PNG, SVG) and photos missing from the manifest are left out.
 const isPhoto = (b) => b[0] === 'img' && !/\.(png|svg|gif)$/i.test(b[1]) && Boolean(photos[b[1]]);
+// Services you can ask for that have no catalog items of their own: the page itself goes in the quote.
+const SERVICE_ONLY = { '/uplighting': 'Uplighting', '/pin-spots': 'Pin Spots', '/gobos': 'Gobos', '/dance-floor-lighting': 'Dance Floor Lighting', '/live-audio': 'Live Audio' };
 const splitFirst = (x) => { const a = x.split(/(?<=[.!?])\s+/); return [a[0], a.slice(1).join(' ')]; };
-// after: markup placed right under the page header (the drape swatchbook on /drapery).
+// Pages laid out by their captioned photos: each one closes a panel, and every other photo goes in two strips.
+const BY_PHOTO = new Set(['/drapery']);
 // below: markup placed under the copy panels, above the buttons (the strands of lights on /string-lighting).
 // lead: picks the panels that stay above that markup; the others follow it. Without it, every panel stays above.
-async function service(entry, trail, h, { after = '', below = '', lead = () => true } = {}) {
+async function service(entry, trail, h, { below = '', lead = () => true } = {}) {
   const entries = await allEntries();
   const d = entry.data;
   const bl = blocks(entry.body).filter((b) => !(b[0] === 'h' && b[1] === 1));
@@ -346,15 +363,21 @@ async function service(entry, trail, h, { after = '', below = '', lead = () => t
   const [lede, restOfFirst] = splitFirst(paras[0][1]);
   // Photo band: six photos spread through the set. The others go beside the panels.
   const pickFilm = imgs.length >= 10 ? [1, 5, 9, 0, 2, 7] : [0, 1, 2, 3, 4, 5];
-  const film = pickFilm.map((k) => imgs[k]).filter(Boolean);
-  let side = imgs.filter((x) => !film.includes(x));
-  if (imgs.length >= 11) side = [imgs[10], ...side.filter((x) => x !== imgs[10])];
+  const byPhoto = BY_PHOTO.has(d.path);
+  // Some of these photos are PNG files; only the drawn icon is left out.
+  const plainImgs = bl.filter((x) => x[0] === 'img' && !x[4] && photos[x[1]] && !/ icon$/i.test(x[2]));
+  const half = Math.ceil(plainImgs.length / 2);
+  const film = byPhoto ? plainImgs.slice(0, half) : pickFilm.map((k) => imgs[k]).filter((x) => x && !x[4]);
+  const film2 = byPhoto ? plainImgs.slice(half) : [];
+  let side = byPhoto ? [] : imgs.filter((x) => !film.includes(x) && !x[4]);
+  if (!byPhoto && imgs.length >= 11 && side.includes(imgs[10])) side = [imgs[10], ...side.filter((x) => x !== imgs[10])];
   // Panels: a heading starts one; a paragraph without a heading becomes one, titled by its first sentence.
   const panels = [];
   let moreHeading = '';
   let open = null;
   const links = [];
   for (const b of bl) {
+    if (b[0] === 'img' && b[4] && panels.length) { panels[panels.length - 1].photo = b; if (byPhoto) open = null; continue; }
     if (b[0] === 'img' || b[0] === 'raw') continue;
     if (b[0] === 'link') { links.push(b); continue; }
     if (b[0] === 'h') {
@@ -369,13 +392,14 @@ async function service(entry, trail, h, { after = '', below = '', lead = () => t
       if (open) { open.body.push(['p', text]); continue; }
       const [t, r] = splitFirst(text);
       panels.push({ title: t, body: r ? [['p', r]] : [] });
+      if (byPhoto) open = panels[panels.length - 1];
       continue;
     }
     if (open) open.body.push(b); else if (panels.length) panels[panels.length - 1].body.push(b); else panels.push({ title: '', body: [b] });
   }
-  const fig = (x) => `<figure class="fig"><span class="bq-im">${pic(x[1], { alt: '', sizes: '(min-width: 62rem) 34rem, 100vw' })}</span>${cleanAlt(x[2]) ? `<figcaption>${esc(cleanAlt(x[2]))}</figcaption>` : ''}</figure>`;
+  const fig = (x) => `<figure class="fig"><span class="bq-im">${pic(x[1], { alt: x[2], sizes: '(min-width: 62rem) 34rem, 100vw' })}</span>${caption(x[4])}</figure>`;
   const chapter = (p, k) => {
-    const photo = side[k];
+    const photo = p.photo || side[k];
     const body = `<div class="prose post bp">${p.title ? `<h3>${inline(p.title)}</h3>` : ''}${prose(p.body)}</div>`;
     return photo
       ? `<section class="bq-ch has"><div class="bq-in">${body}<div class="bq-ph">${fig(photo)}</div></div></section>`
@@ -383,12 +407,17 @@ async function service(entry, trail, h, { after = '', below = '', lead = () => t
   };
   // Each panel keeps the photo it had before any were moved under the markup.
   const group = (keep) => { const o = panels.map((p, k) => (keep(p) ? chapter(p, k) : '')).join(''); return o ? `<div class="bq-chs">${o}</div>` : ''; };
-  const filmHtml = film.length >= 3 ? `<div class="ab-film sv-film">${film.map((x, k) => pic(x[1], { alt: x[2], sizes: '(min-width: 62rem) 20vw, 50vw', eager: k === 0 })).join('')}</div>` : '';
+  const strip = (set, first) => (set.length >= 3 ? `<div class="ab-film sv-film${byPhoto ? ' sv-five' : ''}${first ? '' : ' sv-mid'}">${set.map((x, k) => pic(x[1], { alt: x[2], sizes: '(min-width: 62rem) 20vw, 50vw', eager: first && k === 0 })).join('')}</div>` : '');
+  const filmHtml = strip(film, true);
+  // The second strip follows the first panel; the panels after it carry on the numbering.
+  const copy = film2.length >= 3
+    ? `<div class="bq-chs">${chapter(panels[0], 0)}</div>${strip(film2, false)}<div class="bq-chs bq-on">${panels.slice(1).map((p, k) => chapter(p, k + 1)).join('')}</div>`
+    : group(lead);
   const tiles = d.facts?.length ? `<ol class="sv-tiles">${d.facts.map((x, k) => `<li><b>${k + 1}</b><p>${esc(x)}</p></li>`).join('')}</ol>` : '';
-  const btns = `<div class="actions sv-act"><a class="btn solid" href="/get-a-quote">Get A Quote</a>${links.map((x) => `<a class="btn" href="${x[2]}">${esc(x[1])}</a>`).join('')}</div>`;
+  const btns = `<div class="actions sv-act"><a class="btn solid" href="/get-a-quote">Get A Quote</a>${SERVICE_ONLY[d.path] ? addButton({ id: `service:${d.path}`, name: SERVICE_ONLY[d.path], service: SERVICE_ONLY[d.path], href: d.path, one: true }) : ''}${links.map((x) => `<a class="btn" href="${x[2]}">${esc(x[1])}</a>`).join('')}</div>`;
   const related = (d.related || []).map((p) => entries.get(p)).filter(Boolean);
   const rel = related.length ? `<section class="rel">${moreHeading ? `<h2>${inline(moreHeading)}</h2>` : ''}<ul class="posts">${related.map(postCard).join('')}</ul></section>` : '';
-  const html = `${pageHead(h.text, trail, { lede, tag: h.tag })}${after}${filmHtml}${tiles}${group(lead)}${below}${group((p) => !lead(p))}${btns}${rel}`;
+  const html = `${pageHead(h.text, trail, { lede, tag: h.tag })}${filmHtml}${tiles}${copy}${below}${group((p) => !lead(p))}${btns}${rel}`;
   return { html, bodyClass: 'sv sv9 sv11 bpp bq bq8', closing: false };
 }
 // ---- LED dance floor: the four floors as drawn panels, then a slider that sizes the floor to the party.
@@ -445,7 +474,7 @@ async function danceFloor(entry, trail, h) {
   const sizer = `<section class="df-sz" aria-labelledby="df-sh"><h2 id="df-sh">How big is the party?</h2><p class="df-gc"><span class="df-gn">${start}</span> guests</p><div class="df-ctl"><label class="df-lb" for="df-g">Drag to your guest count</label><input type="range" id="df-g" min="${BANDS[0].min}" max="${BANDS[BANDS.length - 1].max}" step="1" value="${start}"><ul class="df-bands">${bands}</ul></div>`
     + `<div class="df-stage" style="--c:${f.cols};--r:${f.rows};--mc:${DF_MAX.cols};--mr:${DF_MAX.rows}" aria-hidden="true"><div class="df-plane"><div class="df-zoom"><div class="df-fw"><div class="df-fl"><span class="df-vid"></span>${floorSvg}</div><span class="df-w">${f.width} ft</span><span class="df-d">${f.depth} ft</span></div></div></div></div>`
     + `<dl class="df-out"><div><dt>Floor size</dt><dd class="df-o-size">${size(f)}</dd></div><div><dt>2 ft panels</dt><dd class="df-o-pan">${f.cols * f.rows}</dd></div><div><dt>Dancing at once</dt><dd class="df-o-dan">${f.dancers}</dd></div></dl><p class="df-cap"${f.capped ? '' : ' hidden'}>20 × 20 ft is the biggest floor we build.</p>`
-    + `<p class="df-how">Our rule of thumb: a little under half your guests are on the floor at once, and each dancer wants about 4.5 square feet. It's a starting point. We'll check it against your room.</p><div class="actions df-act"><a class="btn solid" href="/get-a-quote">Get A Quote</a></div></section>`;
+    + `<p class="df-how">Our rule of thumb: a little under half your guests are on the floor at once, and each dancer wants about 4.5 square feet. It's a starting point. We'll check it against your room.</p><div class="actions df-act"><a class="btn solid" href="/get-a-quote">Get A Quote</a>${addButton({ id: 'led-dance-floor', name: 'LED dance floor', service: 'LED Dance Floor', href: entry.data.path, one: true }, { from: 'floor' })}</div></section>`;
   const html = out.html.replace('</header>', `</header><div class="df">${DF_DEFS}${opts}${sizer}</div>${DF_JS}`);
   return { ...out, html, bodyClass: `${out.bodyClass} dfp` };
 }
@@ -525,7 +554,7 @@ async function chandeliers(entry, trail, h) {
   const cards = all.map((x) => {
     const id = cardPhoto(x.entry);
     const name = x.entry.data.h1[0] || x.entry.data.title.split(' | ')[0];
-    return `<li data-s="${slug(x.style)}"><a href="${x.path}"><span class="st st${x.tier + 1}">${CH.tierNames[x.tier]}</span>${id ? pic(id, { alt: '', sizes: '(min-width: 62rem) 16rem, 50vw' }) : ''}<span class="cn">${esc(name)}</span><span class="tg tg-${slug(x.style)}">${glyph(slug(x.style))}${esc(x.style)}</span></a></li>`;
+    return `<li data-s="${slug(x.style)}"><a href="${x.path}"><span class="st st${x.tier + 1}">${CH.tierNames[x.tier]}</span>${id ? pic(id, { alt: '', sizes: '(min-width: 62rem) 16rem, 50vw' }) : ''}<span class="cn">${esc(name)}</span><span class="tg tg-${slug(x.style)}">${glyph(slug(x.style))}${esc(x.style)}</span></a>${productButton(x.entry, entries, { mini: true })}</li>`;
   }).join('');
   const hide = `${styles.map((s) => `.chc:has(#st-${slug(s)}:checked) .chp li:not([data-s="${slug(s)}"])`).join(',')}{display:none}`;
   const cat = `<section class="chc" id="items"><style>${hide}</style><h2 class="kcat-h">Chandeliers &amp; Pendants Catalog</h2><fieldset class="chf"><legend class="vh">Style</legend>${chips}</fieldset><ul class="chp">${cards}</ul></section>`;
@@ -565,12 +594,13 @@ async function hanging(entry, trail, h) {
     const name = d.h1[0] || d.title.split(' | ')[0];
     const shape = HANG_SHAPE[d.path] || 'card';
     const blurb = sentences(d.description || '')[0] || '';
-    return `<li class="hg-${shape}"><span class="hg-cab"></span><a class="hg-a" href="${d.path}"><span class="hg-sw"><span class="hg-cord"></span><span class="hg-gl"><span class="hg-ph">${id ? pic(id, { alt: '', sizes: '(min-width: 64rem) 14rem, (min-width: 40rem) 30vw, 45vw', eager: k < 2 }) : ''}</span></span><span class="hg-tag">${esc(name)}</span></span></a>${blurb ? `<p class="hg-s">${esc(blurb)}</p>` : ''}</li>`;
+    return `<li class="hg-${shape}"><span class="hg-cab"></span><a class="hg-a" href="${d.path}"><span class="hg-sw"><span class="hg-cord"></span><span class="hg-gl"><span class="hg-ph">${id ? pic(id, { alt: '', sizes: '(min-width: 64rem) 14rem, (min-width: 40rem) 30vw, 45vw', eager: k < 2 }) : ''}</span></span><span class="hg-tag">${esc(name)}</span></span></a>${blurb ? `<p class="hg-s">${esc(blurb)}</p>` : ''}${productButton(e, entries)}</li>`;
   }).join('');
   const head = pageHead(h.text, trail, { tag: h.tag, lede: entry.data.description, cls: 'hg-head' });
   const html = `${head}<section class="hg" aria-label="${esc(h.text)}"><ul class="hg-l">${lis}</ul><div class="actions hg-act"><a class="btn solid" href="/get-a-quote">Get A Quote</a><a class="btn" href="/catalog">Browse Catalog</a></div></section>${HANG_JS}`;
   return { html, bodyClass: 'hgp', closing: false, quoteBar: false };
 }
+
 // ---- stages: the stage builder under the page header, then the page's own words (vault decision D-029).
 // The drawn staging icon that opened the page is left out: the builder takes its place.
 function stages(entry, trail, h) {
@@ -581,6 +611,31 @@ function stages(entry, trail, h) {
 // The quote form, plus the script that reads a stage sent from the builder.
 const quoteWithStage = async (entry, trail, h) => { const out = await quote(entry, trail, h); return { ...out, html: out.html + stageQuotePrefill() }; };
 
+// ---- lamp showroom: the lamps on the page stand side by side on the lit shelves of one cabinet, each cut out of its
+// photo so it sits on the shelf. The brass placard on the shelf edge links to the product page. The lights all come up
+// together when the cabinet scrolls into view, and a click on a lamp turns its light off or on (see lamp-showroom.js).
+// Under the shelves is a taller floor level for the floor lamp and the lamp posts (FLOOR_LAMPS).
+async function lampShowroom(entry, trail, h) {
+  const entries = await allEntries();
+  const find = (paths) => paths.map((p) => entries.get(decodeURI(p)) || entries.get(p)).filter(Boolean);
+  const shelf = find(entry.data.items || []);
+  const floor = find(FLOOR_LAMPS);
+  if (!shelf.length) return null;
+  const lis = (items, full, eager) => items.map((e, k) => {
+    const d = e.data;
+    const id = firstPhoto(e) || cardPhoto(e);
+    const { name, kind } = placard(d.h1[0] || d.title.split(' | ')[0]);
+    const cut = id && photos[id] ? lampCut(LAMP_BOX[d.path], photos[id].width, photos[id].height) : null;
+    const photo = id ? pic(id, { alt: '', sizes: '(min-width: 40rem) 28rem, 80vw', eager: eager && k < 2 }) : '';
+    const lamp = cut ? `<span class="sr-lamp${LAMP_LIFT.has(d.path) ? ' sr-lift' : ''}" style="--h:${standHeight(heightInches(e.body), full)}%;${cut}">${photo}</span>` : `<span class="sr-lamp sr-whole">${photo}</span>`;
+    return `<li><span class="sr-bay" data-light="${esc(name)} light">${lamp}</span><a class="sr-edge" href="${d.path}"><span class="sr-pl">${esc(name)}</span>${kind ? `<span class="sr-k">${esc(kind)}</span>` : ''}</a>${productButton(e, entries, { mini: true })}</li>`;
+  }).join('');
+  const floorLevel = floor.length ? `<ul class="sr-l sr-fl">${lis(floor, FULL_HEIGHT.floor, false)}</ul>` : '';
+  const head = pageHead(h.text, trail, { tag: h.tag, cls: 'sr-head' });
+  const html = `${head}<section class="sr" aria-label="${esc(h.text)}"><div class="sr-cab"><ul class="sr-l">${lis(shelf, FULL_HEIGHT.shelf, true)}</ul>${floorLevel}</div><div class="actions sr-act"><a class="btn solid" href="/get-a-quote">Get A Quote</a><a class="btn" href="/catalog">Browse Catalog</a></div></section>${SHOWROOM_JS}`;
+  return { html, bodyClass: 'srp', closing: false, quoteBar: false };
+}
+
 // ---- catalog sub-pages: a Markdown list of product links becomes a product grid
 async function productList(entry, trail, h) {
   const entries = await allEntries();
@@ -589,31 +644,7 @@ async function productList(entry, trail, h) {
   const cards = items.map((m) => entries.get(decodeURI(m[2])) || entries.get(m[2])).filter(Boolean);
   if (cards.length < 3 || cards.length < items.length / 2) return null;
   const lede = bl.find((b) => b[0] === 'p')?.[1];
-  return { html: `${pageHead(h.text, trail, { lede, tag: h.tag })}<ul class="prods">${cards.map(productCard).join('')}</ul>` };
-}
-
-// ---- LED Lighting catalog: the page's Markdown list, as lights on a truss (src/lib/led-truss.js).
-// A list item that links to a product page is that product. A plain item is a light with no product page yet:
-// it gets a tile with no link, and its photo is public/img/led/<name as a slug>.webp if that file is there.
-async function ledCatalog(entry, trail, h) {
-  const entries = await allEntries();
-  const rows = blocks(entry.body).filter((b) => b[0] === 'ul').flatMap((b) => b[1]).map((x) => x.trim()).filter(Boolean);
-  const sizes = '(min-width: 62rem) 10rem, (min-width: 40rem) 22vw, 33vw';
-  const lights = rows.map((x, k) => {
-    const m = x.match(/^\[(.+)\]\(([^)]+)\)$/);
-    if (!m) {
-      const key = slug(x);
-      const file = `img/led/${key}.webp`;
-      const has = fs.existsSync(path.resolve(process.cwd(), 'public', file));
-      return { name: x, key, photo: has ? `<img src="/${file}" alt="" width="520" height="520" loading="lazy" decoding="async">` : '' };
-    }
-    const e = entries.get(decodeURI(m[2])) || entries.get(m[2]);
-    if (!e) return null;
-    const id = firstPhoto(e) || cardPhoto(e);
-    return { name: e.data.h1[0] || m[1], key: e.data.path.split('/').pop(), href: e.data.path, photo: id ? pic(id, { alt: '', sizes, eager: k < 2 }) : '' };
-  }).filter(Boolean);
-  if (lights.length < 3) return null;
-  return { html: `${pageHead(h.text, trail, { tag: h.tag, lede: entry.data.description })}${ledTruss(lights)}`, bodyClass: 'ltrp' };
+  return { html: `${pageHead(h.text, trail, { lede, tag: h.tag })}<ul class="prods">${cards.map((e) => productCard(e, entries)).join('')}</ul>` };
 }
 
 // ---- video catalog: "Which screen do you need?" above the product grid.
@@ -639,6 +670,30 @@ async function videoCatalog(entry, trail, h) {
   const chooser = `<section class="ws" data-place="${START.place}" data-light="${START.light}" data-crowd="${START.crowd}" data-pick="${r.pick}" aria-labelledby="ws-h"><div class="ws-in"><h3 id="ws-h">Which screen do you need?</h3><p class="ws-l">Answer three quick questions and we'll point you to the right one.</p><div class="ws-g"><form class="ws-q">${qs}<p class="ws-ds">Just need a welcome sign, a seating chart or a schedule on a screen? That's <a href="/product-page/digital-signage">Digital Signage</a>, and it can change on its own through the night.</p></form><div class="ws-v">${scene}${result}</div></div></div></section>${WS_JS}`;
   const html = out.html.replace('<ul class="prods">', `${chooser}<h3 class="ws-all">Or go straight to</h3><ul class="prods">`);
   return { ...out, html, bodyClass: `${out.bodyClass || ''} wsp`.trim() };
+}
+
+// ---- LED Lighting catalog: the page's Markdown list, as lights on a truss (src/lib/led-truss.js).
+// A list item that links to a product page is that product. A plain item is a light with no product page yet:
+// it gets a tile with no link, and its photo is public/img/led/<name as a slug>.webp if that file is there.
+async function ledCatalog(entry, trail, h) {
+  const entries = await allEntries();
+  const rows = blocks(entry.body).filter((b) => b[0] === 'ul').flatMap((b) => b[1]).map((x) => x.trim()).filter(Boolean);
+  const sizes = '(min-width: 62rem) 10rem, (min-width: 40rem) 22vw, 33vw';
+  const lights = rows.map((x, k) => {
+    const m = x.match(/^\[(.+)\]\(([^)]+)\)$/);
+    if (!m) {
+      const key = slug(x);
+      const file = `img/led/${key}.webp`;
+      const has = fs.existsSync(path.resolve(process.cwd(), 'public', file));
+      return { name: x, key, add: addButton({ id: `led:${key}`, name: x, service: productService(`/product-page/${key}`, entries), href: entry.data.path, img: has ? `/${file}` : '' }), photo: has ? `<img src="/${file}" alt="" width="520" height="520" loading="lazy" decoding="async">` : '' };
+    }
+    const e = entries.get(decodeURI(m[2])) || entries.get(m[2]);
+    if (!e) return null;
+    const id = firstPhoto(e) || cardPhoto(e);
+    return { name: e.data.h1[0] || m[1], key: e.data.path.split('/').pop(), add: productButton(e, entries), href: e.data.path, photo: id ? pic(id, { alt: '', sizes, eager: k < 2 }) : '' };
+  }).filter(Boolean);
+  if (lights.length < 3) return null;
+  return { html: `${pageHead(h.text, trail, { tag: h.tag, lede: entry.data.description })}${ledTruss(lights)}`, bodyClass: 'ltrp' };
 }
 
 // ---- get a quote: what to know on the left, the form on the right, then reviews, services, featured and FAQ
@@ -689,7 +744,8 @@ async function quote(entry, trail, h) {
   const info = `<dl class="qif"><div><dt>Order minimum</dt><dd>$1,500</dd></div><div><dt>Locations</dt><dd>${site.areasLine}</dd></div><div><dt>Deposit</dt><dd>Due at signing</dd></div></dl><h2>When to book</h2><p class="qis">Availability, by how long before your event you book</p><ol class="qib">${BOOKING.map(([t, a, n]) => `<li><span class="qt">${esc(t)}</span><span class="qm" aria-hidden="true">${[0, 1, 2, 3, 4, 5].map((k) => `<i${k < n ? ' class="on"' : ''}></i>`).join('')}</span><span class="qa">${esc(a)}</span></li>`).join('')}</ol>`;
   const rate = `<p class="rating">${STARS}Based on 87+ <a href="/reviews">Reviews on Google</a></p>`;
   const cont = `<p class="qc"><a href="tel:${site.phone}">${site.phone}</a><a href="mailto:${site.email}">${site.email}</a></p>`;
-  const tiles = cards.map((c) => `<label class="q5t"><input type="checkbox" name="services" value="${esc(c.name)}"><span class="q5b">${pic(c.img[1], { alt: '', sizes: '6rem' })}<span>${inline(c.name)}</span></span></label>`).join('');
+  // Stages is in the catalog, not on /services, so its tile is added here (owner, 3 December 2026).
+  const tiles = [...cards, { name: 'Stages' }].map((c) => `<label class="q5t qk-${serviceGroup(c.name)}"><input type="checkbox" name="services" value="${esc(c.name)}"><span class="q5b">${cardIcon(c)}<span>${inline(c.name)}</span><b class="qk-n" hidden><span></span><span class="vh"></span></b></span></label>`).join('');
   const F = [
     ['q-name', 'Full Name', '<input name="name" autocomplete="name" required>', true],
     ['q-email', 'Email', '<input name="email" type="email" autocomplete="email" required>', true],
@@ -707,7 +763,9 @@ async function quote(entry, trail, h) {
   const siteKey = String(process.env.PUBLIC_TURNSTILE_SITEKEY || '').trim();
   const turnstile = siteKey ? `<div class="cf-turnstile" data-sitekey="${esc(siteKey)}" data-theme="light"></div>` : '';
   const turnstileJs = siteKey ? '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>' : '';
-  const form = `<form class="quote" action="/api/quote" method="post" enctype="multipart/form-data"><div class="q3h"><img src="/img/badge.webp" alt="" width="480" height="480"><span>RICHMOND | CHARLOTTESVILLE | DC | BOSTON</span></div><fieldset class="q6s"><legend>Services <span>Select all that apply</span></legend><div class="q5g">${tiles}</div></fieldset><div class="q3g">${fields}${trap}</div><div class="q3f">${turnstile}<p><button class="btn solid" type="submit">Submit</button></p></div></form>`;
+  // The items picked around the site (src/scripts/quote-cart.js). Hidden until there is one.
+  const items = '<section class="qk-box" id="my-items" aria-labelledby="my-items-h" hidden><h2 id="my-items-h" tabindex="-1">My items <b class="qk-tot"></b></h2><p class="qk-say" role="status"></p><ul class="qk-list"></ul></section><input type="hidden" name="items">';
+  const form = `<form class="quote" action="/api/quote" method="post" enctype="multipart/form-data"><div class="q3h"><img src="/img/badge.webp" alt="" width="480" height="480"><span>RICHMOND | CHARLOTTESVILLE | DC | BOSTON</span></div><fieldset class="q6s"><legend>Services <span>Select all that apply, or <a href="/catalog">add items from the catalog</a></span></legend><div class="q5g">${tiles}</div></fieldset>${items}<div class="q3g">${fields}${trap}</div><div class="q3f">${turnstile}<p><button class="btn solid" type="submit">Submit</button></p></div></form>`;
   const rvs = `<section class="rvs"><h2>GLOWING REVIEWS</h2><div class="rsl">${QUOTE_REVIEWS.map(([n, q], i) => `<figure class="rs rs${i + 1}"><blockquote><p>${esc(q)}</p></blockquote><figcaption>${STARS}<span>${esc(n)}</span></figcaption></figure>`).join('')}</div><div class="rvd">${QUOTE_REVIEWS.map((_, i) => `<input type="radio" name="rvs" id="rv${i + 1}" aria-label="Review ${i + 1} of ${QUOTE_REVIEWS.length}"${i === 0 ? ' checked' : ''}>`).join('')}<a href="/reviews">Reviews on Google</a></div></section>`;
   const D = cards.filter((c) => QUOTE_SERVICE_PHOTOS[c.name] && photoUrl(QUOTE_SERVICE_PHOTOS[c.name][0])).map((c) => { const [id, alt] = QUOTE_SERVICE_PHOTOS[c.name]; return [photoUrl(id), alt ?? photos[id].alt ?? '', c.name, c.href]; });
   const svs = D.length ? `<section class="svs" data-s="${esc(JSON.stringify(D))}"><h2>Services</h2><div class="svw"><div class="svp"><img src="${D[0][0]}" alt="${esc(D[0][1])}" loading="lazy" decoding="async"><img alt="" decoding="async"><input class="hp" type="checkbox" aria-label="Pause photo changes"></div><p class="svn"><a href="${D[0][3]}">${esc(D[0][2])}</a></p></div></section>` : '';
@@ -759,6 +817,27 @@ export function venuePage(v) {
   return `${pageHead(v.name, trail)}<div class="vg-ven">${figs}</div><p class="kcat-b"><a class="btn" href="/venue">Pictures by Venue</a></p>`;
 }
 
+// ---- String Lighting catalog: drawn strands (src/lib/string-lights.js) with the product photo and, for the kinds
+// named in a photo's own description, photos from events. Those show the kind; the cord colour in them is not known.
+const STRING_EVENTS = {
+  'Edison Bistro': ['337130_0a2bdcd8f5c54caebe9f2a15d412e86d~mv2.jpg', 'a16fb7_b448073eb3e14bfba9dee0caff8bfa06~mv2.jpg', 'a16fb7_bcc4f3ce861c4657abd08d01a89db936~mv2.jpg'],
+  'Globe Bistro': ['a16fb7_0fcb0009bd5441bda4474bcec95e9bd8~mv2.jpg', '337130_7dc34e5d19b2419392266e8c69b8bec0~mv2.jpg', '337130_bcab982e28404d058dfb876710ce419b~mv2.jpg'],
+  'Twinkle Lights': ['337130_fde8d225526d4d359de8ee4c84d318de~mv2.webp', 'a16fb7_75f863ba13194ea79b71c93bb4feefc7~mv2.jpg', 'a16fb7_6150ffea79124935ae9e4716ce539d1f~mv2.jpg'],
+  'Spanish Moss Lighting': ['a16fb7_287fc827f63e4b2ba1617a83371b8211~mv2.jpg'],
+  '/product-page/icicle-twinkle-lights': ['a16fb7_2c75eaa20e434bd5b7d02e63817496cd~mv2.jpg'],
+  '/product-page/drop-down-edison-bistro-rgb': [],
+};
+async function stringCatalog(entry, trail, h) {
+  const entries = await allEntries();
+  const button = (href) => (entries.has(href) ? productButton(entries.get(href), entries, { mini: true }) : '');
+  const pictures = (href, group) => {
+    const own = blocks(entries.get(href)?.body || '').filter((b) => b[0] === 'img').map((b) => [b[1], b[2]]);
+    const events = (STRING_EVENTS[href] || STRING_EVENTS[group] || []).map((id) => [id, photos[id]?.alt || '']);
+    return [...own, ...events].filter(([id]) => photos[id]).map(([id, alt]) => `<figure>${pic(id, { alt: cleanAlt(alt), sizes: '20rem' })}</figure>`).join('');
+  };
+  return { html: `${pageHead(h.text, trail, { tag: h.tag, lede: entry.data.description })}${stringLights(entries, button, pictures)}`, bodyClass: 'slc' };
+}
+
 // ---- photo credit: the photographers' list, then every credited feature photo on one slanted film strip.
 // content/photo-credits.json holds each photographer, their site when we have it, and the photos used on feature pages.
 const CREDITS = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'content/photo-credits.json'), 'utf8'));
@@ -774,8 +853,7 @@ function photoCredit(entry, trail, h) {
 const BY_PATH = {
   '/': home,
   '/services': services,
-  '/drapery': (entry, trail, h) => service(entry, trail, h, { after: drapeSwatchbook() }),
-  '/string-lighting': async (entry, trail, h) => service(entry, trail, h, { below: stringLights(await allEntries()), lead: (p) => p.title === 'String Lighting' }),
+  '/catalog/string-lighting-catalog': stringCatalog,
   '/reviews': reviews,
   '/venue': venues,
   // The old page listed 36 venues by a cover photo each; the previous host no longer serves 31 of those.
@@ -783,17 +861,18 @@ const BY_PATH = {
   '/get-a-quote': quoteWithStage,
   '/catalog': catalog,
   '/chandelier-pendant-catalog': chandeliers,
-  '/hanging-decor': hanging,
   '/led-dance-floor': danceFloor,
-  '/led-lighting-catalog': ledCatalog,
   '/catalog/event-wedding-band-video': videoCatalog,
+  '/hanging-decor': hanging,
+  '/led-lighting-catalog': ledCatalog,
+  [SHOWROOM_PATH]: lampShowroom,
   '/about-wedding-lighting-co': about,
   '/faq': faq,
   '/stages': stages,
   '/wedding-decor-package-cost': packages,
   '/contact-us': contact,
-  '/silk-florals': async (entry, trail, h) => silkFlorals(entry, trail, h, { postCard, entries: await allEntries() }),
   '/photo-credit': photoCredit,
+  '/silk-florals': async (entry, trail, h) => silkFlorals(entry, trail, h, { postCard, entries: await allEntries() }),
 };
 const BY_TEMPLATE = {
   product,
@@ -803,6 +882,9 @@ const BY_TEMPLATE = {
   'blog-tag': postListing,
   'store-category': storeCategory,
 };
+
+// Markup placed under the header of a page that has no template of its own (src/pages/[...slug].astro).
+const AFTER_HEAD = { '/drape-walls-backdrops-canopies': drapeSwatchbook };
 
 export async function renderEntry(entry) {
   const entries = await allEntries();
@@ -816,5 +898,5 @@ export async function renderEntry(entry) {
   const fn = BY_PATH[entry.data.path] || (servicePaths.has(entry.data.path) && entry.data.template === 'page' ? service : BY_TEMPLATE[entry.data.template]);
   let out = fn ? await fn(entry, trail, h) : null;
   if (!out && ['page', 'catalog'].includes(entry.data.template)) out = await productList(entry, trail, h);
-  return { trail, h, ...(out || {}), bespoke: Boolean(out) };
+  return { trail, h, after: AFTER_HEAD[entry.data.path]?.() || '', ...(out || {}), bespoke: Boolean(out) };
 }

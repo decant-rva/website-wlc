@@ -28,6 +28,8 @@ String lighting has become the preferred choice for illuminating event spaces na
 
 ![Bistro Lighting over the wedding reception area at Wintergreen; Nellysford, Virginia](wix:a16fb7_8c8fa4a1d16f4414b4ad9ca16d77ec11~mv2.jpg)
 
+<!-- caption -->
+
 Bistro Lighting over the wedding reception area at Wintergreen; Nellysford, Virginia
 
 The charm that emanates from a sunset wedding adorned with string lights is unparalleled. The warm hues of the setting sun, the gentle sway of trees in the breeze, and the soft glow of classic bistro lights above create a truly enchanting atmosphere. The timeless incandescent glow of Edison bulbs strung throughout the landscape leaves a lasting impression. Many wedding lighting designs in Charlottesville now incorporate twinkle lights and bistro lights, also known as market lights, cafe lights, or Edison lights.
@@ -36,6 +38,8 @@ The charm that emanates from a sunset wedding adorned with string lights is unpa
 
 ![Drape Canopy and bistro lights at Mount Ida Charlottesville Virginia wedding](wix:a16fb7_69230b458d454b9fa56a877b49e68da4~mv2.jpg)
 
+<!-- caption -->
+
 Drape Canopy and bistro lights at Mount Ida
 
 ## Drape Backdrops For Weddings in Charlottesville, Virginia
@@ -43,6 +47,8 @@ Drape Canopy and bistro lights at Mount Ida
 Drapery plays a crucial role in the decor department. When planning your wedding, consider drapery as a versatile element that can serve various purposes. It can be a backdrop, a canopy, or a sun shade. Drapery can also hide imperfections or enhance the beauty of a space. Whether translucent or opaque, drapery comes in a wide range of colors. Brides often opt for white, ivory, or champagne drapery to complement their Charlottesville event.
 
 ![Drape Backdrop Charlottesville Virginia](wix:a16fb7_9887eb88ef87424ba3c5b059c61fb6f4~mv2.jpg)
+
+<!-- caption -->
 
 Drape Backdrops are a great way to accent your wedding reception space
 
@@ -53,6 +59,8 @@ Drapery is suitable for both indoor and outdoor weddings, so feel free to get cr
 Chandeliers remain a popular choice for lighting accents at Charlottesville weddings. The prevalence of chandeliers in Charlottesville wedding lighting designs is due to the stunning venues and event spaces in the area, as well as the picturesque countryside that complements chandelier accents. These lighting fixtures allow for the customization of events with a timeless centerpiece. Furthermore, chandeliers can be grouped together to create stunning centerpieces.
 
 ![Crystal chandeliers for a garden wedding Charlottesville Virginia](wix:a16fb7_f38954bbab5349eca337f08e52b22719~mv2.jpg)
+
+<!-- caption -->
 
 Crystal chandeliers for a garden wedding
 
@@ -65,6 +73,8 @@ High-end lighting companies typically offer a variety of chandeliers in four mai
 2. Inexpensive uplights may lack the brightness required to stand out at an event. They can be suitable for subtle accents, but if you seek impactful lighting, you should avoid relying on a DJ for this service.
 
 ![A Wedding Lighting Co. technicians works on a string lighting design in Charlotteville Virginia](wix:a16fb7_dcfffc99d8d442c1b26bafe58d0f6a10~mv2.jpg)
+
+<!-- caption -->
 
 A Wedding Lighting Co. technicians works on a string lighting design
 

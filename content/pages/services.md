@@ -53,7 +53,7 @@ Custom and texture gobos projected onto the walls at your event. Thousands of go
 
 [ABOUT GOBOS](/gobos)
 
-[![Silk floral rental icon](wix:a16fb7_85a2e9b9f6f04043b7cff141deca3f74~mv2.png)](/catalog/silk-florals-catalog)
+[![Silk floral rental icon](wix:a16fb7_85a2e9b9f6f04043b7cff141deca3f74~mv2.png)](/silk-florals)
 
 ### Silk Florals & Trees
 

@@ -20,6 +20,8 @@ Coving large areas with glorious string lighting is a fantastic way to take your
 
 ![String light canopy for tent](wix:337130_fde8d225526d4d359de8ee4c84d318de~mv2.webp)
 
+<!-- caption -->
+
 A spectacular twinkle light canopy in a 40 x 100 Foot tent photographed by Marie Violet Photography
 
 ###
@@ -32,6 +34,8 @@ A string light curtain is the perfect backdrop for a head table or cocktail bar 
 
 ![sheer and twinkle light backdrop](wix:337130_bf15e184013647b7bc05daf7a8cf46b9~mv2.webp)
 
+<!-- caption -->
+
 A waterfall curtain (or twinkle light backdrop), makes for a phenomenal centerpiece. This setup at The Dominion Club was shot by IYQ Photography.
 
 ### String lighting and drape canopies inside a barn
@@ -41,6 +45,8 @@ One issue many couples report with a barn venue is the repetitive texture the wo
 Even without a drape, the soft glow of a string lighting look can help to break up a barn look.
 
 ![Twinkle lights and drapes](wix:337130_c61730cce61e462f8345b78b70a535e8~mv2.webp)
+
+<!-- caption -->
 
 A sheer white drape canopy flanked by symmetric twinkle lighting lights at Barns of Mattaponi.
 
@@ -53,6 +59,8 @@ All ballrooms are different and offer unique design opportunities. Augmenting ev
 Don’t think you can’t use string lights inside, you can! Even if your venue already has lighting, [string lighting can have a significant effect.](/string-lighting)
 
 ![String lighting dover hall](wix:337130_906294877a4c4369ada8d75ab057f5fe~mv2.webp)
+
+<!-- caption -->
 
 A total drape changeover at Dover Hall shows how a major change can shake new life into an already great venue.
 

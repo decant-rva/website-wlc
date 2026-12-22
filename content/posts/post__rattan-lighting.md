@@ -18,6 +18,8 @@ When it comes to rattan lighting, variety is key.. If you’ve fallen in love wi
 
 ![Rattan Lighting rentals tuckahoe](wix:a16fb7_ff379acf27ab4dfd87d7e3012224507c~mv2.jpg)
 
+<!-- caption -->
+
 [Marshall Arts Photography](https://marshallarts.photography/)
 
 ## About Rattan Lighting
@@ -25,6 +27,8 @@ When it comes to rattan lighting, variety is key.. If you’ve fallen in love wi
 Rattan fixtures are decorative and functional pieces made from the flexible stems of the rattan palm, a climbing plant native to tropical regions. Known for their natural warmth and organic texture, rattan fixtures are commonly used in lighting, furniture, and home accessories. They bring a relaxed, earthy charm to interior spaces, making them a popular choice for bohemian, coastal, and modern rustic styles.
 
 ![Rattan Lighting rentals tuckahoe  chandliers and pendants](wix:a16fb7_d434a33938ca4de6a3f9cbf3ef0d95c9~mv2.jpg)
+
+<!-- caption -->
 
 [Marshall Arts Photography](https://marshallarts.photography/)
 
@@ -42,6 +46,8 @@ In many cases, fixtures are suspended from existing architectural features or fr
 
 ![Rattan lighting rentals linden Row Inn](wix:a16fb7_242ceb82f5d442828866b6aeb5f37a1e~mv2.jpg)
 
+<!-- caption -->
+
 [Photo: James Carroll](https://www.jcphoto.co/)
 
 One practical consideration in these setups is the visibility of power cables, which can detract from the overall aesthetic if left exposed. To maintain a clean, cohesive look, it’s highly recommended to conceal cords using decorative elements, with greenery being a popular and effective option.
@@ -49,6 +55,8 @@ One practical consideration in these setups is the visibility of power cables, w
 Faux or silk greenery is particularly advantageous, as it provides a lush, natural appearance without the higher costs or maintenance requirements of live plants. This approach not only enhances the visual appeal of the installation but also contributes to a polished and professional final presentation.
 
 ![rattan and silk florals maymont nature center](wix:a16fb7_6588838e1b074ab3b534b50f117427c7~mv2.jpg)
+
+<!-- caption -->
 
 [Photo: Alyse Michelle Images](https://alysemichelleimages.com/)
 
@@ -61,6 +69,8 @@ Fortunately, the growing availability of wireless lighting solutions has made it
 Although most battery-powered options currently offer a runtime of around six hours, this duration is ideal for a majority of weddings, private parties, and evening events. For longer occasions or installations that require continuous illumination, a wired setup may still be the more reliable choice. By weighing the needs of your specific event, you can determine the best lighting solution to combine both beauty and practicality.
 
 ![Rattan lighting fixtures and greenery at Tuckahoe](wix:a16fb7_2f5118386824400ebba64ffb26a7f3bc~mv2.jpg)
+
+<!-- caption -->
 
 Photo: [Marshall Arts Photography](https://marshallarts.photography/)
 
@@ -78,6 +88,8 @@ Collaborating with a designer allows you to create breathtaking overhead display
 
 ![silk greenery and rattan lighting fixtures at maymont in richmond virginia](wix:a16fb7_a96549fafe584505a3aa34aac9c65713~mv2.jpg)
 
+<!-- caption -->
+
 [Photo: Alyse Michelle Images](https://alysemichelleimages.com/)
 
 ### [Uplighting](/uplighting)
@@ -87,6 +99,8 @@ Warm uplighting is another powerful design element that works harmoniously with 
 This warm lighting effect not only complements the earthy texture of rattan fixtures but also adds depth and dimension to the entire space, creating a cozy, romantic environment ideal for weddings and special events.
 
 ![uplighting behind stage on sheert curtains for wedding at historic tuckahoe](wix:a16fb7_d132e2a0d31c4665addcbe6a8810b6e3~mv2.jpg)
+
+<!-- caption -->
 
 [Marshall Arts Photography](https://marshallarts.photography/)
 

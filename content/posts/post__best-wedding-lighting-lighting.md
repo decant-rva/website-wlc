@@ -26,11 +26,15 @@ How far along are you in your wedding planning? Let’s imagine that you have bo
 
 ![a picture of what wedding lighting works the best](wix:337130_2fd1435011224e9bbd75b097b116182d~mv2.jpg)
 
+<!-- caption -->
+
 Chandeliers and bistro lighting are great ways to light up any tent! This type of wedding lighting works the best in tents and outdoors.
 
 Our lighting display is a catalyst for building bonds during weddings. The ambience assists in quickening the path to trust and self-disclosure in new relationships and makes us feel more satisfied with our relationships over time. Does your design ensure that the room is styled in an inviting way for your guests? Share your ideas with us and our designers can provide you with a plan that will showcase how each design will fit into your budget.
 
 ![women dancing with uplighting behind them at the hotel john marshall](wix:337130_38be9da391d0477190f26179c6f728b4~mv2.jpg)
+
+<!-- caption -->
 
 Bridesmaids enjoying the lit up dancefloor
 
@@ -41,6 +45,8 @@ We know how to encapsulate indoor lighting effectively, given our background in 
 Outdoor weddings provide amazing ambience with the right weather and lighting. We can instantly adapt to the natural surroundings and form an exquisite design at various heights and distances. We’ll create a seamless transition of lighting across several areas of your wedding venue, if you’d like. For a brief walkthrough on how to obtain ambience and depth in outdoor settings, continue reading with the link provided below!
 
 ![picture of a man and a woman having their first dance as a married couple under a bistro lit tent](wix:337130_6997516dea704a3ea7d64c9261e97734~mv2.jpg)
+
+<!-- caption -->
 
 Bistro Lighting could be the perfect way to illuminate a tent
 

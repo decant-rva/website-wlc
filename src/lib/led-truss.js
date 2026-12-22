@@ -46,6 +46,7 @@ const JS = `<script>(()=>{const s=document.querySelector('.ltr');if(!s)return;s.
  * lights: [{ name, key, href, photo }]
  *   key    the product's URL slug, or slug(name) for a light with no page
  *   href   the product page, or undefined
+ *   add    the "Add to my quote" button's HTML, or ''
  *   photo  the photo's HTML (a <picture> or <img>, alt ""), or ''
  */
 export function ledTruss(lights) {
@@ -58,7 +59,7 @@ export function ledTruss(lights) {
     const label = `${l.name}${type ? `, ${type}` : ''}: show more on its screen`;
     const rest = `<div class="ltr-pg ltr-a"><p class="ltr-top"><span>${esc(type)}</span><span>${String(k + 1).padStart(2, '0')}/${total}</span></p><h3 class="ltr-nm">${esc(l.name)}</h3><p class="ltr-sp">${esc(specs[0] || '')}</p></div>`;
     const more = `<div class="ltr-pg ltr-b">${line ? `<p class="ltr-ln">${esc(line)}</p>` : ''}${specs.length ? `<p class="ltr-sp">${specs.map(esc).join(' / ')}</p>` : ''}${l.href ? `<a href="${l.href}">View product<span class="ltr-sr">: ${esc(l.name)}</span> &gt;</a>` : ''}</div>`;
-    return `<li${info.kind ? ` class="ltr-${info.kind}"` : ''}><button class="ltr-lamp" type="button" aria-pressed="false" aria-label="${esc(label)}"><span class="ltr-rig"></span><span class="ltr-can"></span><span class="ltr-pool"></span>${l.photo || ''}</button><div class="ltr-scr"><div class="ltr-lcd">${rest}${more}</div><span class="ltr-keys"><i></i><i></i><i></i><i></i></span></div></li>`;
+    return `<li${info.kind ? ` class="ltr-${info.kind}"` : ''}><button class="ltr-lamp" type="button" aria-pressed="false" aria-label="${esc(label)}"><span class="ltr-rig"></span><span class="ltr-can"></span><span class="ltr-pool"></span>${l.photo || ''}</button><div class="ltr-scr"><div class="ltr-lcd">${rest}${more}</div><span class="ltr-keys"><i></i><i></i><i></i><i></i></span></div>${l.add || ''}</li>`;
   }).join('');
   return `<section class="ltr" aria-label="LED lighting"><p class="ltr-hint"><span class="ltr-hov">Hover a light to read more on its screen. Click to keep it up, click again to put it back.</span><span class="ltr-tap">Tap a light to read more on its screen. Tap again to put it back.</span></p><ul class="ltr-l">${items}</ul><div class="actions ltr-act"><a class="btn solid" href="/get-a-quote">Get A Quote</a><a class="btn" href="/catalog">Browse Catalog</a></div></section>${JS}`;
 }

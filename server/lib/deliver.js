@@ -17,6 +17,7 @@
 //   QUOTE_EMAIL_TO       inbox that receives the notification
 import nodemailer from 'nodemailer';
 import { quoteEmail } from './quote-email.js';
+import { itemsText, storedItems } from './quote-items.js';
 
 const MAX_ATTACH_BYTES = 9 * 1024 * 1024;
 
@@ -48,6 +49,12 @@ function relay() {
 /** Every email from staging says so in its subject. */
 const stagingTag = () => (process.env.STAGING === '1' ? '[STAGING] ' : '');
 
+/** What GigFriend gets as the details: what the visitor wrote, then the items they picked. */
+export function intakeDetails(row) {
+  const items = itemsText(storedItems(row.items));
+  return [row.details, items && `Items picked on the website:\n${items}`].filter(Boolean).join('\n\n');
+}
+
 export async function postIntake(row, fetchFn = fetch) {
   const url = process.env.LEAD_INTAKE_URL;
   const secret = process.env.LEAD_INTAKE_SECRET;
@@ -62,7 +69,7 @@ export async function postIntake(row, fetchFn = fetch) {
     // The field names gigfriend-server already accepts.
     body: JSON.stringify({
       name: row.name, email: row.email, howDidYouFindUs: row.referral, eventDate: row.event_date,
-      venue: row.venue, details: row.details, submittedAt: row.submitted_on,
+      venue: row.venue, details: intakeDetails(row), submittedAt: row.submitted_on,
     }),
   });
   if (!res.ok) throw new Error(`lead intake answered ${res.status}`);
