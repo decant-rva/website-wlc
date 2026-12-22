@@ -20212,5 +20212,139 @@
    ]
   ],
   "fallback": "f5b740-a1667ad93cd9405f94000319a08951c6-1200.jpg"
+ },
+ "wlc_bistro-dinner-maddie-joey.jpg": {
+  "width": 6511,
+  "height": 4341,
+  "alt": "",
+  "avif": [
+   [
+    480,
+    "wlc-bistro-dinner-maddie-joey-480.avif"
+   ],
+   [
+    800,
+    "wlc-bistro-dinner-maddie-joey-800.avif"
+   ],
+   [
+    1200,
+    "wlc-bistro-dinner-maddie-joey-1200.avif"
+   ],
+   [
+    1600,
+    "wlc-bistro-dinner-maddie-joey-1600.avif"
+   ],
+   [
+    2000,
+    "wlc-bistro-dinner-maddie-joey-2000.avif"
+   ]
+  ],
+  "webp": [
+   [
+    480,
+    "wlc-bistro-dinner-maddie-joey-480.webp"
+   ],
+   [
+    800,
+    "wlc-bistro-dinner-maddie-joey-800.webp"
+   ],
+   [
+    1200,
+    "wlc-bistro-dinner-maddie-joey-1200.webp"
+   ],
+   [
+    1600,
+    "wlc-bistro-dinner-maddie-joey-1600.webp"
+   ],
+   [
+    2000,
+    "wlc-bistro-dinner-maddie-joey-2000.webp"
+   ]
+  ],
+  "fallback": "wlc-bistro-dinner-maddie-joey-1200.jpg"
+ },
+ "wlc_dover-hall-chandeliers.jpg": {
+  "width": 1085,
+  "height": 1600,
+  "alt": "",
+  "avif": [
+   [
+    480,
+    "wlc-dover-hall-chandeliers-480.avif"
+   ],
+   [
+    800,
+    "wlc-dover-hall-chandeliers-800.avif"
+   ],
+   [
+    1085,
+    "wlc-dover-hall-chandeliers-1085.avif"
+   ]
+  ],
+  "webp": [
+   [
+    480,
+    "wlc-dover-hall-chandeliers-480.webp"
+   ],
+   [
+    800,
+    "wlc-dover-hall-chandeliers-800.webp"
+   ],
+   [
+    1085,
+    "wlc-dover-hall-chandeliers-1085.webp"
+   ]
+  ],
+  "fallback": "wlc-dover-hall-chandeliers-1085.jpg"
+ },
+ "wlc_draped-ceremony-strassers.jpg": {
+  "width": 5847,
+  "height": 3898,
+  "alt": "",
+  "avif": [
+   [
+    480,
+    "wlc-draped-ceremony-strassers-480.avif"
+   ],
+   [
+    800,
+    "wlc-draped-ceremony-strassers-800.avif"
+   ],
+   [
+    1200,
+    "wlc-draped-ceremony-strassers-1200.avif"
+   ],
+   [
+    1600,
+    "wlc-draped-ceremony-strassers-1600.avif"
+   ],
+   [
+    2000,
+    "wlc-draped-ceremony-strassers-2000.avif"
+   ]
+  ],
+  "webp": [
+   [
+    480,
+    "wlc-draped-ceremony-strassers-480.webp"
+   ],
+   [
+    800,
+    "wlc-draped-ceremony-strassers-800.webp"
+   ],
+   [
+    1200,
+    "wlc-draped-ceremony-strassers-1200.webp"
+   ],
+   [
+    1600,
+    "wlc-draped-ceremony-strassers-1600.webp"
+   ],
+   [
+    2000,
+    "wlc-draped-ceremony-strassers-2000.webp"
+   ]
+  ],
+  "fallback": "wlc-draped-ceremony-strassers-1200.jpg"
  }
 }

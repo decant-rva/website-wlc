@@ -6,6 +6,7 @@
 export const SERVICE_GROUP = {
   Drapes: 'dr', 'Silk Florals & Trees': 'de', Decor: 'de', 'LED Dance Floor': 'de',
   Video: 'av', 'Live Audio': 'av', 'Special Effects': 'av',
+  Stages: 'av',
 };
 export const serviceGroup = (name) => SERVICE_GROUP[name] || 'li';
 

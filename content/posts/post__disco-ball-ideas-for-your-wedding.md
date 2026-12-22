@@ -18,6 +18,8 @@ Disco balls have made a significant comeback in the wedding scene, adding a touc
 
 ![A disco ball display with mirror balls sizes 6" to 30" hung from the tent above over a dance floor for a wedding in charlottesville](wix:a16fb7_c32b05c40bb04197b254072b3ef6ae61~mv2.jpg)
 
+<!-- caption -->
+
 [Photo By:](https://www.sarahmattozziphoto.com/)[Sarah Mattozzi Photo](https://www.sarahmattozziphoto.com/)
 
 The revival of disco balls at weddings can be attributed to the ongoing trend of blending vintage aesthetics with contemporary style. Many couples seek unique, Instagram-worthy elements to enhance their wedding decor, and disco balls perfectly fit the bill. With their reflective surfaces casting a cascade of light across the dance floor, these iconic fixtures create an enchanting ambiance, encouraging guests to hit the dance floor and make lasting memories.
@@ -26,6 +28,8 @@ Moreover, the resurgence of disco balls is a testament to our collective cultura
 
 ![various sizes of disco mirror balls hang from a freestanding support over a bar for an event](wix:a16fb7_1140c7722ed9401fbc30e0cc9cfc6dcf~mv2.jpg)
 
+<!-- caption -->
+
 Photo by: [Nikki Santerre](https://nikkisanterre.com/)
 
 Creating a dazzling disco ball display is a straightforward task for an experienced team. With numerous ways to use and hang disco balls, you can achieve the look you love, regardless of your venue. Disco balls can even be hung from specialized free-standing supports, giving you the confidence that your wedding decor will be as unique and fun as you envision.
@@ -33,6 +37,8 @@ Creating a dazzling disco ball display is a straightforward task for an experien
 Let's look at some more fun disco ideas for your event!
 
 ![bride and groom kiss under a sparkly disco ball display in a sailcloth tent](wix:a16fb7_0c5d7430c4984e76908834977bbc14b2~mv2.jpg)
+
+<!-- caption -->
 
 Photo by: [Ashley Eagleson Photography](https://ashleyeaglesonphotography.com/)
 
@@ -46,6 +52,8 @@ Using disco balls in a tent for an event is a creative way to enhance the decor.
 
 ![Disco ball display hanging in the middle of a room over the DJ for a freestanding look](wix:a16fb7_258a087a8a324095b11c19529f8938e1~mv2.jpg)
 
+<!-- caption -->
+
 Photo by: [Nikki Santerre](https://nikkisanterre.com/)
 
 ## Disco Balls Hung on Free-Standing Support
@@ -55,6 +63,8 @@ Hanging decor from free-standing supports is a versatile and visually captivatin
 Disco balls can be hung from all types of free-standing supports—sometimes one, sometimes a whole bunch! If you're in the middle of a field or inside a room that doesn't have anything to hang from, you can still have most hanging decor!
 
 ![Disco ball and greenery for wedding](wix:a16fb7_0b76397e4bd640b3a48cfc3b7d77e943~mv2.jpeg)
+
+<!-- caption -->
 
 Photo By: Svenja Bauer Photography
 

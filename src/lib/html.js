@@ -15,15 +15,23 @@ export function inline(s) {
 
 /**
  * Splits a Markdown body into blocks the templates can lay out by hand:
- *   ['img', id, alt, href|null]  ['h', level, text]  ['p', text]
+ *   ['img', id, alt, href|null, caption lines]  ['h', level, text]  ['p', text]
  *   ['ul'|'ol', items]  ['link', label, href]  ['raw', html]
+ * A paragraph under a <!-- caption --> line is the caption of the photo before it, not a paragraph.
  */
 export function blocks(body) {
   const out = [];
+  let caption = false;
   for (const chunk of String(body || '').trim().split(/\n\s*\n/)) {
     const c = chunk.trim();
     if (!c) continue;
+    if (/^<!--\s*caption\s*-->$/.test(c)) { caption = true; continue; }
     if (c.startsWith('<!--')) continue;
+    if (caption) {
+      caption = false;
+      const photo = out.findLast((b) => b[0] === 'img');
+      if (photo) { (photo[4] ||= []).push(c); continue; }
+    }
     if (c.startsWith('<')) { out.push(['raw', c]); continue; }
     let m = c.match(/^\[!\[([^\]]*)\]\(wix:([^)]+)\)\]\(([^)]+)\)$/);
     if (m) { out.push(['img', decodeURIComponent(m[2]), m[1], m[3]]); continue; }
@@ -61,12 +69,15 @@ export function pic(id, { alt, sizes = '(min-width: 62rem) 50vw, 100vw', eager =
   return `<picture><source type="image/avif" srcset="${p.avif}" sizes="${p.sizes}"><source type="image/webp" srcset="${p.webp}" sizes="${p.sizes}"><img${c} src="${p.fallback}" alt="${text}" width="${p.width}" height="${p.height}" ${load} decoding="async"></picture>`;
 }
 
+/** Go Back, at the end of the breadcrumb. Without scripting it goes up one page (src/scripts/go-back.js). */
+export const goBack = (up = '/') => `<a class="gobk" href="${up}"><span aria-hidden="true">\u2190</span>Go Back</a>`;
+
 /** Breadcrumb: string lights. trail is [{ name, path }], home first. */
 export function crumbs(trail) {
   if (!trail.length) return '';
   const last = trail[trail.length - 1];
   const links = trail.slice(0, -1).map((c) => `<li><a href="${c.path}">${esc(c.name)}</a></li>`).join('');
-  return `<nav class="crumbs bc bc7" aria-label="Breadcrumb"><ol>${links}<li><span aria-current="page">${esc(last.name)}</span></li></ol></nav>`;
+  return `<nav class="crumbs bc bc7" aria-label="Breadcrumb"><ol>${links}<li><span aria-current="page">${esc(last.name)}</span></li></ol>${goBack(trail.at(-2)?.path)}</nav>`;
 }
 
 /** Navy page header with the breadcrumb, the H1 and an optional lede. */
@@ -84,6 +95,20 @@ export const cta = () => `<section class="cta"><h2>Tell us about your event!</h2
 /** Closing band on the blog and About. */
 export const friends = (heading = "Let's be friends!") => `<section class="cta ctaf"><h2>${esc(heading)}</h2><div class="actions"><a class="btn solid" href="sms:${site.phone}">Text Us</a><a class="btn" href="tel:${site.phone}">Call us</a><a class="btn" href="mailto:${site.email}">Email us</a><a class="btn" href="${site.social[0].href}">Tag us on Instagram</a></div></section>`;
 
+/** A photo's caption, with the photographer on a small line of its own. Empty when it has none: alt text is never a caption. */
+const CREDIT = /^\W*photo\b|(?:Photography|Photo|Images)\W*$/i;
+export function caption(lines = []) {
+  const out = [];
+  for (const raw of lines) {
+    const line = raw.replace(/:\](\([^)]*\))\[/g, ':]$1 [');
+    const m = line.match(/^(.*\S)[;,]?\s+(photo (?:by:? )?[A-Z].*)$/) || line.match(/^(.*\S)\s+(Photo:? (?:by:? )?[A-Z].*)$/);
+    const parts = m && !/^\W*photo\b/i.test(line) ? [m[1].replace(/[;,]$/, ''), m[2][0].toUpperCase() + m[2].slice(1)] : [line];
+    parts.forEach((p) => out.push((/^\W*photo/i.test(plain(p)) || (p.length < 120 && plain(p).length < 45 && CREDIT.test(plain(p)))) ? `<span class="fc-cr">${inline(p)}</span>` : `<span class="fc-t">${inline(p)}</span>`));
+  }
+  return out.length ? `<figcaption>${out.join('')}</figcaption>` : '';
+}
+const plain = (s) => s.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1');
+
 /** Lays out a run of blocks as ordinary prose: galleries, figures, buttons, headings, lists. */
 export function prose(bl, { skipH1 = true } = {}) {
   let o = '';
@@ -93,8 +118,8 @@ export function prose(bl, { skipH1 = true } = {}) {
       let j = i;
       while (j < bl.length && bl[j][0] === 'img') j++;
       const g = bl.slice(i, j);
-      if (g.length >= 3) o += `<div class="gal">${g.map((x) => pic(x[1], { alt: x[2], sizes: '(min-width: 62rem) 25vw, 50vw' })).join('')}</div>`;
-      else o += g.map((x) => `<figure class="fig">${pic(x[1], { alt: x[2], sizes: '(min-width: 62rem) 46rem, 100vw' })}</figure>`).join('');
+      if (g.length >= 3 && !g.some((x) => x[4])) o += `<div class="gal">${g.map((x) => pic(x[1], { alt: x[2], sizes: '(min-width: 62rem) 25vw, 50vw' })).join('')}</div>`;
+      else o += g.map((x) => `<figure class="fig">${pic(x[1], { alt: x[2], sizes: '(min-width: 62rem) 46rem, 100vw' })}${caption(x[4])}</figure>`).join('');
       i = j - 1;
       continue;
     }

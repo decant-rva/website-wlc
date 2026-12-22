@@ -22,6 +22,8 @@ Dover Hall is one of Virginia’s premier wedding venues. Many high-end events t
 
 ![Best wedding lighting company at dover hall](wix:337130_906294877a4c4369ada8d75ab057f5fe~mv2.webp)
 
+<!-- caption -->
+
 Uplighting around the ballroom at Dover Hall
 
 ### What’s the best lighting & drape at Dover Hall?

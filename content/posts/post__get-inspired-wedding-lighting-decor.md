@@ -24,6 +24,8 @@ Show off your “just married” status with romantic colors. Shower your weddin
 
 ![Wedding Lighting Inspiration for string lighting canopy at Virginia House in Richmond, VA.](wix:337130_d9c5fe50e0ef442ba5aed99638ab54a6~mv2.webp)
 
+<!-- caption -->
+
 Guests enjoy a mini-string lighting canopy under a clear-top tent. Lighting canopies can be dimmed to your perfect lighting left.
 
 Lighting allows us to marvel at the dramatic topiary centerpieces. Chances are that your tablescape inspiration didn’t come from glow-in-the-dark centerpieces. Our lighting services complement your style with the highlight it deserves. Bright and guests are eager to experience pure romance at your wedding. beautiful, dim and rustic, or warm and intimate, each style benefits from an appropriate level of light that catalyzes the status update of “just married.” Let’s process a lighting strategy that refracts each principle you feel is most unique or authentic about your style!
@@ -37,6 +39,8 @@ Some ways to get wedding lighting inspiration are simply by observing the world 
 ## Lightening up the mood: a euphoric, less stress, trusting, happy mood.
 
 ![Sometimes the best wedding lighting inspiration is something simple](wix:337130_bfb990c0fadb46be8706ed3a1d7d8a48~mv2.webp)
+
+<!-- caption -->
 
 A bride & groom enjoy their first dance under a beautiful bistro lighting canopy.
 

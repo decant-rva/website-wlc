@@ -32,6 +32,8 @@ By using drapery to cover walls, you can instantly add a touch of luxury to your
 
 [![Uplighting used on drape wall transformation at dover hall in virginia](wix:a16fb7_0193324518b440b6b77e41ed1db29286~mv2.jpg)](/uplighting)
 
+<!-- caption -->
+
 Uplighting on drapes will add even more control of your ambience. Learn more about uplighting.
 
 Drape walls use free-standing supports and can be 10' to 22' tall! Additionally, draping walls can help define different areas within your venue, such as framing the head table at a wedding reception, demarcating a stage for performances or speeches, and creating a stunning backdrop for your ceremony. Changing the drapes entirely in a space like [Dover Hall](https://www.doverhall.com/) is a common request.

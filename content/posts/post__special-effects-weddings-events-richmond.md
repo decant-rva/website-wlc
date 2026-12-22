@@ -22,6 +22,8 @@ Here are some of the best special effects options for weddings and events in Ric
 
 ![onfetti and streamer Special effects for New Years event in Richmond, Virginia](wix:a16fb7_363f8ce031654de28cf7712a93935ce9~mv2.jpg)
 
+<!-- caption -->
+
 Confetti and streamers for New Years event in Richmond, Virginia
 
 Confetti is a classic special effect that can be used in various ways to enhance the celebratory ambiance of a wedding.
@@ -38,6 +40,8 @@ Confetti cannons can really be filled with anything. They can be operated remote
 
 ![Outdoor Special effects cold sparks for bride and groom epic picture](wix:a16fb7_34a5cfc8873941538e28d8e2e8842e4d~mv2.jpg)
 
+<!-- caption -->
+
 Outdoor Cold Sparks effects, photo by Brant Bender
 
 Cold sparks, also known as indoor fireworks or fountain sparklers, are a special type of pyrotechnic effect commonly used in indoor events such as weddings, concerts, and celebrations. Unlike traditional pyrotechnics that use gunpowder, cold sparks are created using a machine that heats up a special granulate to a high temperature, which then causes the particles to release sparks when they come into contact with the air. Since cold sparks don't produce flames or smoke, they are safe to use near people, buildings, and other sensitive areas. The result is a beautiful and mesmerizing display of sparkling lights that can add a magical touch to any event.
@@ -47,6 +51,8 @@ Cold sparks can be used for many different areas of your weddings. Many people l
 ### CO2 Cannons and Blasters for Big Moments
 
 ![Special effects CO2 cannons and blasters used by bride](wix:a16fb7_ad26bc4256774c588cbb3e44ac0f8413~mv2.jpg)
+
+<!-- caption -->
 
 CO2 cannons are great for adding some fun. Photo by Party Harty
 
@@ -60,6 +66,8 @@ The sudden burst of CO2 creates a stunning visual effect and a sensory experienc
 
 ![Special effects low fog for bride and groom first dance](wix:a16fb7_5b5b16f8d500444aaf09cd24bad3e1ce~mv2.jpg)
 
+<!-- caption -->
+
 Floating in the low for for a first dance
 
 Low foggers are a popular choice for adding a touch of enchantment and romance to wedding ceremonies and receptions. These specialized machines create a stunning visual effect by producing a dense and lingering cloud of low-lying fog that adds an ethereal ambiance to the venue.
@@ -69,6 +77,8 @@ The fog gracefully hugs the ground, it creates a mystical atmosphere, giving cou
 ### Bubble Hazers Will Delight Your Guests
 
 ![Bubble hazer special effects bride and friend pop bubbles happily](wix:a16fb7_7351b6cd90a3455eb0edb9004f6950d9~mv2.jpg)
+
+<!-- caption -->
 
 Bubble hazer fills the entrance area of the Virginia house with haze-filled bubbles. Photo by Nikki Santerre
 

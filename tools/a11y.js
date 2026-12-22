@@ -21,7 +21,7 @@ const base = args[0] || 'http://localhost:8080';
 const PAGES = ['/', '/services', '/uplighting', '/catalog', '/chandelier-pendant-catalog', '/catalog/silk-florals-catalog',
   '/product-page/adj-jolt', '/blog', '/category/chandeliers', '/post/rattan-lighting', '/about-wedding-lighting-co',
   '/contact-us', '/faq', '/wedding-decor-package-cost', '/reviews', '/get-a-quote', '/portfolio', '/venue',
-  '/venue/dover-hall', '/subscribe', '/privacy-policy', '/drapery', '/no-such-page'];
+  '/venue/dover-hall', '/subscribe', '/privacy-policy', '/drapery', '/drape-walls-backdrops-canopies', '/no-such-page'];
 const WIDTHS = [['phone', { width: 390, height: 844 }], ['desktop', { width: 1366, height: 900 }]];
 
 // Known, accepted results. Each entry must say why.

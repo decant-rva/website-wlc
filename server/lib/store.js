@@ -35,6 +35,9 @@ export async function migrate(db) {
   }
 }
 
+// The items a visitor picked, as the JSON kept in the items column. Empty when there are none.
+const itemsColumn = (s) => (s.items?.length ? JSON.stringify(s.items) : '');
+
 export function quoteStore(db) {
   /**
    * Runs fn inside BEGIN/COMMIT. A pg Pool lends one of its connections for it; a single
@@ -66,10 +69,10 @@ export function quoteStore(db) {
     async save(s, files, now = new Date()) {
       return inTransaction(async (c) => {
         const { rows } = await c.query(
-          `INSERT INTO quote_submissions (submitted_on, name, email, event_date, referral, venue, details, services, ip, next_try_at)
-           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) RETURNING id`,
+          `INSERT INTO quote_submissions (submitted_on, name, email, event_date, referral, venue, details, services, ip, next_try_at, items)
+           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING id`,
           [s.submittedAt, s.name, s.email, s.eventDate, s.howDidYouFindUs, s.venue, s.details, s.services.join(', '), s.ip,
-            new Date(now.getTime() + LEASE_MS)],
+            new Date(now.getTime() + LEASE_MS), itemsColumn(s)],
         );
         const id = rows[0].id;
         for (const f of files) {
@@ -152,14 +155,14 @@ export function quoteStore(db) {
     },
     /**
      * The id of a request from the same person, saved in the last two minutes, with the same
-     * name, event date, details and services: a double click or a resubmitted page.
+     * name, event date, details, services and items: a double click or a resubmitted page.
      */
     async findRepeat(s, now = new Date()) {
       const { rows } = await db.query(
-        'SELECT id, name, event_date, venue, referral, details, services FROM quote_submissions WHERE email = $1 AND created_at >= $2 ORDER BY id DESC',
+        'SELECT id, name, event_date, venue, referral, details, services, items FROM quote_submissions WHERE email = $1 AND created_at >= $2 ORDER BY id DESC',
         [s.email, new Date(now.getTime() - 2 * 60 * 1000)]);
       const services = s.services.join(', ');
-      const same = rows.find((r) => r.name === s.name && r.event_date === s.eventDate && r.venue === s.venue && r.referral === s.howDidYouFindUs && r.details === s.details && r.services === services);
+      const same = rows.find((r) => r.name === s.name && r.event_date === s.eventDate && r.venue === s.venue && r.referral === s.howDidYouFindUs && r.details === s.details && r.services === services && r.items === itemsColumn(s));
       return same ? same.id : null;
     },
     /** True for the first caller on a given day; later callers (a restart, a second machine) get false. */

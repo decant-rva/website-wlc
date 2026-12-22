@@ -32,6 +32,8 @@ No matter where your heart takes your wedding design, there are decor and lighti
 
 ![Twinkle fairy lighting canopy christmas light ceiling in tent Richmond Virginia](wix:a16fb7_6150ffea79124935ae9e4716ce539d1f~mv2.jpg)
 
+<!-- caption -->
+
 A twinkle light canopy makes this couple's private dance a moment that will live on in beautiful splendor. Crystal chandeliers sparkle in the lights.
 
 Twinkle-lighting canopies are one of the best ways to elevate your event in Richmond. They can stand on their own or be added to tents and structures. They can serve as a canopy over the event area or line the walls to add even more to the design. The best part about using twinkle lights? They are impossible to miss. They add so much to the ambiance, in person, and in every single picture. The soft glow is easy on the eyes and adds magic to the affair.
@@ -60,6 +62,8 @@ Large floral displays are great in many Richmond and surrounding venues. They al
 
 ![Wisteria and Ivy silk florals combined with rattan wicker lighting for a beautiful garden wedding tent transformation at Maymont in Richmond.](wix:a16fb7_39f6788216f541f190cc706c4a94b236~mv2.jpg)
 
+<!-- caption -->
+
 Wisteria and Ivy silk florals combined with rattan wicker lighting for a beautiful garden wedding tent transformation at Maymont in Richmond.
 
 Creating floral displays from realistic silk flowers is also a possibility. Many times, silk flowers are indistinguishable from real flowers at a distance. They also cost a lot less. In addition to being more budget-friendly, silk flowers add a lot more flexibility for setup. Try hanging real flowers out in the hot sun days before the event. It's not going to work.
@@ -78,6 +82,8 @@ Disco never dies, and disco ball rentals were incredibly popular for weddings an
 
 ![star lanterns for wedding](wix:a16fb7_658d4affc4394a08b3828bd90716f6c0~mv2.jpg)
 
+<!-- caption -->
+
 Star Lanterns provide a unique focal point for the tented wedding. A sheer canopy lined with twinkle lights serves a stunning backdrop and covers the tent features. Finally, uplighting helps control the feel of the space.
 
 Putting together a successful event or wedding design calls for a creative designer and a practiced approach. It's more complicated than a simple event rental. Working with a classically trained designer ensure that the right questions are asked about the other elements of your event. Drapes are always an excellent way to break up a space. However, adding additional features is where the event starts to come together. Ideally, this style has many of the same elements, just in different flavors. Again, these designs are successful as they have a focal point, and a significant design element to break up the space. And don't forget, lighting controls the ambiance of the room. Without control of the lighting ambiance, other event decor might not read as well as it could.
@@ -85,6 +91,8 @@ Putting together a successful event or wedding design calls for a creative desig
 ## Freestanding Bistro Lighting
 
 ![father daughter dance lighting for wedding freestanding bistro lights](wix:337130_76566ee56b004436a4e0c3f6ee6e392b~mv2.jpg)
+
+<!-- caption -->
 
 Simple is often good. Bistro lighting hung over an outdoor event looks great in pictures. It also provides intimate lighting for the entire space.
 

@@ -22,6 +22,8 @@ What kind of outdoor environment does your wedding have? A bit of decor can make
 
 ![best wedding lighting company at wintergreen resort with string lighting](wix:337130_e35a899d3905404d833204be3fc3ccc1~mv2.jpg)
 
+<!-- caption -->
+
 Outdoor weddings provide amazing ambience with the right weather and lighting
 
 ### **Why have outdoor weddings become so popular?**
@@ -38,6 +40,8 @@ Don’t overthink it. Sometimes all you need for your tent is a well-designed bi
 
 ![Large 5' foot love marquee in a tent surrounded by aesthetic sparkling bistro lighting](wix:337130_1dbd3bae4aaa49c1916df980f9a03608~mv2.jpg)
 
+<!-- caption -->
+
 Bistro lighting is a great aesthetic look on its own or with other features such as this gorgeous 5 Foot Marquee Sign
 
 ###
@@ -47,6 +51,8 @@ Bistro lighting is a great aesthetic look on its own or with other features such
 Outdoor bistro lighting displays dovetail incredibly well when tied into a tented dinner party featuring a series of chandeliers and pendants. This uniform design curtails any confusion guests might have related to walkable pathways leading to designated restrooms and parking areas, especially once the sun sets. Finding a focal point and highlighting a naturally pleasing detail of landscape can capture the most photogenic moments of your special evening!
 
 ![Bride dances on an outdoor wood dance floor under warm globe string lights](wix:337130_bcab982e28404d058dfb876710ce419b~mv2.jpg)
+
+<!-- caption -->
 
 Bistro Lighting could be the perfect way to illuminate a tent
 
